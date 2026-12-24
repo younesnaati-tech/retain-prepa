@@ -7,7 +7,7 @@
     {
       "id": "qcm_math_mpsi_sommes_produits_01",
       "difficulte": "Facile",
-      "enonce": "Soit (ai)i∈I une famille de nombres complexes indexée par un ensemble fini non vide I. Quelle est la valeur de la somme X i∈I ai si I est l'ensemble vide ?",
+      "enonce": "Soit (ai)i∈I une famille de nombres complexes indexée par un ensemble fini non vide I. Quelle est la valeur de la somme ∑ i∈I ai si I est l'ensemble vide ?",
       "choix": [
         "0",
         "1",
@@ -29,7 +29,7 @@
     {
       "id": "qcm_math_mpsi_sommes_produits_02",
       "difficulte": "Moyen",
-      "enonce": "Soit (ai)i∈I une famille de nombres complexes indexée par un ensemble fini non vide I. Quelle est la valeur du produit Y i∈I ai si I est l'ensemble vide ?",
+      "enonce": "Soit (ai)i∈I une famille de nombres complexes indexée par un ensemble fini non vide I. Quelle est la valeur du produit ∏ i∈I ai si I est l'ensemble vide ?",
       "choix": [
         "0",
         "1",
