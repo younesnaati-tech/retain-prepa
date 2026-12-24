@@ -3,6 +3,7 @@ import '../data/models.dart';
 import '../data/pack_store.dart';
 import '../theme/retain_theme_tokens.dart';
 import '../widgets/math_text.dart';
+import 'dart:math';
 
 typedef QuizSessionFinishedCallback = void Function(
   String? packId,
@@ -87,6 +88,16 @@ class _QuizScreenState extends State<QuizScreen> {
         ? filteredPacks
         : (hasExplicitFilter ? const <QCMPack>[] : packs);
     var all = targetPacks.expand((p) => p.questions).toList();
+    final seen = <String>{};
+    final deduped = <Question>[];
+    for (final q in all) {
+      final normEnonce = q.enonce.trim().toLowerCase().replaceAll(RegExp(r"\s+"), " ");
+      if (seen.add(normEnonce)) {
+        deduped.add(q);
+      }
+    }
+    deduped.shuffle(Random());
+    all = deduped;
 
     if (widget.catchupQuestionIds != null &&
         widget.catchupQuestionIds!.isNotEmpty) {
