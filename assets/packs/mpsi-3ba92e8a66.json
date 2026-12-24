@@ -1,0 +1,97 @@
+{
+  "pack_id": "mpsi-3ba92e8a66",
+  "matiere": "Maths",
+  "chapitre": "Sommes et produits",
+  "source_pdf": "Chapitre 2 _ Sommes et produits.pdf",
+  "questions": [
+    {
+      "id": "qcm_math_mpsi_sommes_produits_01",
+      "difficulte": "Facile",
+      "enonce": "Soit (ai)i∈I une famille de nombres complexes indexée par un ensemble fini non vide I. Quelle est la valeur de la somme X i∈I ai si I est l'ensemble vide ?",
+      "choix": [
+        "0",
+        "1",
+        "n",
+        "n(n+1)/2"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Par convention, la somme sur un ensemble vide vaut 0.",
+      "points_cles_pieges": "Les options 1, n, et n(n+1)/2 sont des valeurs courantes pour des sommes mais ne s'appliquent pas à un ensemble vide.",
+      "tags": [
+        "sommes",
+        "conventions",
+        "ensemble vide"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "qcm_math_mpsi_sommes_produits_02",
+      "difficulte": "Moyen",
+      "enonce": "Soit (ai)i∈I une famille de nombres complexes indexée par un ensemble fini non vide I. Quelle est la valeur du produit Y i∈I ai si I est l'ensemble vide ?",
+      "choix": [
+        "0",
+        "1",
+        "n",
+        "n!"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Par convention, le produit sur un ensemble vide vaut 1.",
+      "points_cles_pieges": "Les options 0, n, et n! sont des valeurs courantes pour des produits mais ne s'appliquent pas à un ensemble vide.",
+      "tags": [
+        "produits",
+        "conventions",
+        "ensemble vide"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Q1",
+      "difficulte": "Facile",
+      "enonce": "Calculer la somme suivante : \\( \\sum_{k=0}^{n} \\left( \\frac{1}{2} \\right)^k \\)",
+      "choix": [
+        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n+1}}{1 - \\frac{1}{2}} \\)",
+        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n}}{1 - \\frac{1}{2}} \\)",
+        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n+1}}{1 - \\frac{1}{2}} - 1 \\)",
+        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n}}{1 - \\frac{1}{2}} - 1 \\)"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La somme \\( \\sum_{k=0}^{n} q^k \\) pour \\( q = \\frac{1}{2} \\) est donnée par la formule \\( \\frac{1 - q^{n+1}}{1 - q} \\).",
+      "points_cles_pieges": "Les options incorrectes modifient légèrement la formule donnée pour induire en erreur.",
+      "tags": [
+        "Sommes",
+        "Progression géométrique",
+        "Formules"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Q2",
+      "difficulte": "Moyen",
+      "enonce": "Factoriser \\( x^4 - y^4 \\) en utilisant l'identité de Bernoulli.",
+      "choix": [
+        "\\( (x - y)(x^3 + x^2y + xy^2 + y^3) \\)",
+        "\\( (x - y)(x^3 + xy^2 + y^3) \\)",
+        "\\( (x - y)(x^3 + x^2y + xy^2) \\)",
+        "\\( (x - y)(x^3 + x^2y + xy^2 + y^3 - y^3) \\)"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "L'identité de Bernoulli \\( a^n - b^n = (a - b) \\sum_{k=0}^{n-1} a^{n-1-k}b^k \\) permet de factoriser \\( x^4 - y^4 \\) en \\( (x - y)(x^3 + x^2y + xy^2 + y^3) \\).",
+      "points_cles_pieges": "Les options incorrectes modifient légèrement le nombre de termes ou la forme des termes pour induire en erreur.",
+      "tags": [
+        "Factorisation",
+        "Identité de Bernoulli",
+        "Formules"
+      ],
+      "source_pages": [
+        4
+      ]
+    }
+  ],
+  "sha256": "3ba92e8a668cd7f308948a36a5ec80b10fc3807c25e48114ff840c1b9076f360"
+}

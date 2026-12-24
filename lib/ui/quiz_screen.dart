@@ -1,0 +1,525 @@
+import 'package:material_ui/material_ui.dart';
+import '../data/models.dart';
+import '../data/pack_store.dart';
+import '../theme/retain_theme_tokens.dart';
+import '../widgets/math_text.dart';
+
+typedef QuizSessionFinishedCallback = void Function(
+  String? packId,
+  String matiere,
+  String chapitre,
+  int score,
+  int total,
+  List<String> missedIds,
+);
+
+class QuizScreen extends StatefulWidget {
+  const QuizScreen({
+    super.key,
+    required this.store,
+    required this.isDark,
+    required this.onToggleTheme,
+    this.filterMatiere,
+    this.filterChapitre,
+    this.filterPackId,
+    this.catchupQuestionIds,
+    this.onSessionFinished,
+  });
+
+  final PackStore store;
+  final bool isDark;
+  final VoidCallback onToggleTheme;
+  final String? filterMatiere;
+  final String? filterChapitre;
+  final String? filterPackId;
+  final Set<String>? catchupQuestionIds;
+  final QuizSessionFinishedCallback? onSessionFinished;
+
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
+
+class _QuizScreenState extends State<QuizScreen> {
+  List<Question> _allQuestions = const [];
+  List<Question> _questions = const [];
+  final List<Question> _missed = [];
+  int _index = 0;
+  int? _selected;
+  int _score = 0;
+  bool _loading = true;
+  bool _reviewMode = false;
+  bool _reportedFinished = false;
+  String? _resolvedPackId;
+  String _resolvedMatiere = 'Maths';
+  String _resolvedChapitre = 'Session';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final packs = await widget.store.loadPacks();
+    String norm(String s) => s.trim().toLowerCase();
+    final hasExplicitFilter = widget.filterPackId != null ||
+        (widget.filterMatiere != null && widget.filterMatiere!.trim().isNotEmpty) ||
+        (widget.filterChapitre != null && widget.filterChapitre!.trim().isNotEmpty);
+
+    final filteredPacks = packs.where((p) {
+      if (widget.filterPackId != null && p.id != widget.filterPackId) {
+        return false;
+      }
+      if (widget.filterMatiere != null &&
+          widget.filterMatiere!.trim().isNotEmpty &&
+          norm(p.matiere) != norm(widget.filterMatiere!)) {
+        return false;
+      }
+      if (widget.filterChapitre != null &&
+          widget.filterChapitre!.trim().isNotEmpty &&
+          norm(p.chapitre) != norm(widget.filterChapitre!)) {
+        return false;
+      }
+      return true;
+    }).toList();
+
+    final targetPacks = filteredPacks.isNotEmpty
+        ? filteredPacks
+        : (hasExplicitFilter ? const <QCMPack>[] : packs);
+    var all = targetPacks.expand((p) => p.questions).toList();
+
+    if (widget.catchupQuestionIds != null &&
+        widget.catchupQuestionIds!.isNotEmpty) {
+      final ids = widget.catchupQuestionIds!;
+      all = all
+          .where(
+            (q) =>
+                ids.contains(q.questionHash) || ids.contains('${q.id}'),
+          )
+          .toList();
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _resolvedPackId = widget.filterPackId ??
+          (targetPacks.length == 1 ? targetPacks.first.id : null);
+      _resolvedMatiere = widget.filterMatiere ??
+          (targetPacks.isNotEmpty ? targetPacks.first.matiere : 'Maths');
+      _resolvedChapitre = widget.filterChapitre ??
+          (targetPacks.isNotEmpty ? targetPacks.first.chapitre : 'Session');
+      _allQuestions = all;
+      _questions = all;
+      _missed.clear();
+      _index = 0;
+      _selected = null;
+      _score = 0;
+      _reviewMode = false;
+      _reportedFinished = false;
+      _loading = false;
+    });
+  }
+
+  void _selectChoice(Question q, int i) {
+    if (_selected != null) return;
+    final isCorrect = i == q.bonneReponseIndex;
+    setState(() {
+      _selected = i;
+      if (isCorrect) {
+        _score += 1;
+      } else if (!_missed.any(
+        (m) => m.questionHash == q.questionHash && m.id == q.id,
+      )) {
+        _missed.add(q);
+      }
+    });
+  }
+
+  void _next() {
+    if (_index + 1 < _questions.length) {
+      setState(() {
+        _index += 1;
+        _selected = null;
+      });
+    } else {
+      setState(() {
+        _index = _questions.length;
+        _selected = null;
+      });
+      _notifyFinishedIfNeeded();
+    }
+  }
+
+  void _notifyFinishedIfNeeded() {
+    if (_reportedFinished || _questions.isEmpty) return;
+    _reportedFinished = true;
+    final missedIds = _missed
+        .map((m) => m.questionHash.isNotEmpty ? m.questionHash : '${m.id}')
+        .toList();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onSessionFinished?.call(
+        _resolvedPackId,
+        _resolvedMatiere,
+        _resolvedChapitre,
+        _score,
+        _questions.length,
+        missedIds,
+      );
+    });
+  }
+
+  void _restartAll() {
+    setState(() {
+      _questions = List<Question>.from(_allQuestions);
+      _missed.clear();
+      _index = 0;
+      _selected = null;
+      _score = 0;
+      _reviewMode = false;
+      _reportedFinished = false;
+    });
+  }
+
+  void _startMissedReview() {
+    if (_missed.isEmpty) return;
+    setState(() {
+      _questions = List<Question>.from(_missed);
+      _index = 0;
+      _selected = null;
+      _score = 0;
+      _reviewMode = true;
+      _reportedFinished = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = Theme.of(context).extension<RetainThemeTokens>() ?? RetainThemeTokens.light;
+    final total = _questions.length;
+    final remaining = total == 0
+        ? 0
+        : (total - _index - (_selected != null ? 1 : 0)).clamp(0, total);
+    final completed = total == 0 ? 0.0 : (total - remaining) / total;
+    final isFinished = !_loading && total > 0 && _index >= total;
+    if (isFinished) {
+      _notifyFinishedIfNeeded();
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _reviewMode ? 'Revue des erreurs' : 'Retain MPSI',
+              style: theme.textTheme.titleMedium,
+            ),
+            Text(
+              total == 0 ? 'Session offline' : 'Score $_score/$total',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: tokens.metadataSlate,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Recommencer',
+            onPressed: _restartAll,
+            icon: const Icon(Icons.refresh_rounded),
+          ),
+          IconButton(
+            tooltip: widget.isDark ? 'Mode clair' : 'Mode sombre',
+            onPressed: widget.onToggleTheme,
+            icon: Icon(
+              widget.isDark
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          _buildRemainingProgressHeader(
+            context,
+            theme,
+            tokens,
+            total,
+            remaining,
+            completed,
+          ),
+          Expanded(
+            child: _loading
+                ? const Center(child: CircularProgressIndicator())
+                : total == 0
+                    ? const Center(child: Text('Aucune question disponible.'))
+                    : isFinished
+                        ? _buildSummary(context, theme)
+                        : _buildQuestionView(context, theme, tokens),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRemainingProgressHeader(
+    BuildContext context,
+    ThemeData theme,
+    RetainThemeTokens tokens,
+    int total,
+    int remaining,
+    double completed,
+  ) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        border: Border(
+          bottom: BorderSide(color: theme.dividerColor.withValues(alpha: 0.25)),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.layers_outlined,
+                size: 16,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                total == 0
+                    ? '0 question restante'
+                    : remaining == 1
+                        ? '1 question restante'
+                        : '$remaining questions restantes',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                total == 0
+                    ? '0 / 0'
+                    : '${(_index + 1).clamp(1, total)} / $total',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: tokens.metadataSlate,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              minHeight: 8,
+              value: completed,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              valueColor: AlwaysStoppedAnimation<Color>(
+                theme.colorScheme.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuestionView(
+    BuildContext context,
+    ThemeData theme,
+    RetainThemeTokens tokens,
+  ) {
+    final q = _questions[_index];
+    final letters = ['A', 'B', 'C', 'D', 'E'];
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            Chip(label: Text(q.difficulte)),
+            if (q.sourcePages.isNotEmpty)
+              Chip(label: Text('p. ${q.sourcePages.join(', ')}')),
+            for (final tag in q.tags.take(3)) Chip(label: Text('#$tag')),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border(
+              left: BorderSide(color: theme.colorScheme.primary, width: 4),
+            ),
+          ),
+          child: MathText(q.enonce,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        for (var i = 0; i < q.choix.length; i++) ...[
+          _buildChoiceTile(context, theme, q, i, letters[i % letters.length]),
+          const SizedBox(height: 10),
+        ],
+        if (_selected != null) ...[
+          const SizedBox(height: 8),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _selected == q.bonneReponseIndex
+                        ? 'Bonne réponse'
+                        : 'Réponse attendue : ${letters[q.bonneReponseIndex % letters.length]}',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: _selected == q.bonneReponseIndex
+                          ? tokens.success
+                          : tokens.error,
+                    ),
+                  ),
+                  if (q.explication.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(q.explication),
+                  ],
+                  if (q.pointsClesPieges.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Piège : ${q.pointsClesPieges}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: tokens.trapAmber,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: _next,
+            icon: Icon(
+              _index + 1 < _questions.length
+                  ? Icons.arrow_forward_rounded
+                  : Icons.flag_rounded,
+            ),
+            label: Text(
+              _index + 1 < _questions.length
+                  ? 'Question suivante'
+                  : 'Terminer la session',
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildChoiceTile(
+    BuildContext context,
+    ThemeData theme,
+    Question q,
+    int i,
+    String letter,
+  ) {
+    final tokens = Theme.of(context).extension<RetainThemeTokens>() ?? RetainThemeTokens.light;
+    final answered = _selected != null;
+    final isSelected = _selected == i;
+    final isCorrect = i == q.bonneReponseIndex;
+
+    Color? borderColor;
+    if (answered) {
+      if (isCorrect) {
+        borderColor = tokens.success;
+      } else if (isSelected) {
+        borderColor = tokens.error;
+      }
+    }
+
+    return InkWell(
+      onTap: answered ? null : () => _selectChoice(q, i),
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: borderColor ?? theme.dividerColor.withValues(alpha: 0.35),
+            width: borderColor != null ? 1.8 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 14,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              child: Text(
+                letter,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: MathText(q.choix[i])),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSummary(BuildContext context, ThemeData theme) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Session terminee — Score : $_score / ${_questions.length}',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (_missed.isNotEmpty) ...[
+              FilledButton.icon(
+                onPressed: _startMissedReview,
+                icon: const Icon(Icons.replay_rounded),
+                label: Text('Revoir les ${_missed.length} erreurs'),
+              ),
+              const SizedBox(height: 10),
+            ],
+            OutlinedButton.icon(
+              onPressed: _restartAll,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Recommencer le pack'),
+            ),
+            const SizedBox(height: 10),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Retour à l\'accueil'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
