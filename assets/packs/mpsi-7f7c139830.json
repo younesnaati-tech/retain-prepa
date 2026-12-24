@@ -7,7 +7,7 @@
     {
       "id": "qcm_math_mpsi_sommes_produits_01",
       "difficulte": "Facile",
-      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme X i∈I ai.",
+      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme ∑ i∈I ai.",
       "choix": [
         "2 + e + π",
         "2eπ",
@@ -15,7 +15,7 @@
         "2e - π"
       ],
       "bonne_reponse_index": 0,
-      "explication": "La somme X i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",
+      "explication": "La somme ∑ i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",
       "points_cles_pieges": "Les pièges peuvent être de confondre la somme avec le produit ou de faire une erreur dans l'addition des termes.",
       "tags": [
         "Sommes",
@@ -29,7 +29,7 @@
     {
       "id": "qcm_math_mpsi_sommes_produits_02",
       "difficulte": "Moyen",
-      "enonce": "Soit n un entier naturel non nul. Que vaut la somme X k=0^n k^2?",
+      "enonce": "Soit n un entier naturel non nul. Que vaut la somme ∑ k=0^n k^2?",
       "choix": [
         "n(n+1)/2",
         "n(n+1)(2n+1)/6",
