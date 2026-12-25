@@ -32,6 +32,20 @@ class PackResult {
   double get ratio => total == 0 ? 0 : score / total;
 }
 
+class _MergedChapter {
+  final String matiere;
+  final String chapitre;
+  final List<String> packIds;
+  final int questionCount;
+
+  const _MergedChapter({
+    required this.matiere,
+    required this.chapitre,
+    required this.packIds,
+    required this.questionCount,
+  });
+}
+
 class HomeScreen extends StatelessWidget {
   final List<PackSummary> packs;
   final Map<String, PackResult> results;
@@ -48,6 +62,8 @@ class HomeScreen extends StatelessWidget {
     required this.onStartCatchup,
   });
 
+  String _norm(String s) => s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+
   @override
   Widget build(BuildContext context) {
     final matieres = <String>{for (final p in packs) p.matiere}.toList()
@@ -58,7 +74,59 @@ class HomeScreen extends StatelessWidget {
       return r != null && r.ratio < 0.70;
     }).toList();
 
-    final mathsPacks = packs.where((p) => p.matiere == 'Maths').toList();
+    final grouped = <String, _MergedChapter>{};
+    for (final p in packs) {
+      final key = '${_norm(p.matiere)}::${_norm(p.chapitre)}';
+      final existing = grouped[key];
+      if (existing == null) {
+        grouped[key] = _MergedChapter(
+          matiere: p.matiere,
+          chapitre: p.chapitre,
+          packIds: [p.packId],
+          questionCount: p.questionCount,
+        );
+      } else {
+        grouped[key] = _MergedChapter(
+          matiere: existing.matiere,
+          chapitre: existing.chapitre,
+          packIds: [...existing.packIds, p.packId],
+          questionCount: existing.questionCount + p.questionCount,
+        );
+      }
+    }
+
+    int tierFor(_MergedChapter item) {
+      final matched = [
+        for (final id in item.packIds)
+          if (results[id] != null) results[id]!,
+      ];
+      if (matched.isEmpty) return 0; // Nouveau / jamais entraine
+      final minRatio = matched.map((r) => r.ratio).reduce((a, b) => a < b ? a : b);
+      if (minRatio < 0.70) return 1; // Peu reussi (< 70 %)
+      return 2; // Deja entraine
+    }
+
+    double bestOrMinRatio(_MergedChapter item) {
+      final matched = [
+        for (final id in item.packIds)
+          if (results[id] != null) results[id]!,
+      ];
+      if (matched.isEmpty) return -1;
+      return matched.map((r) => r.ratio).reduce((a, b) => a < b ? a : b);
+    }
+
+    final prioritized = grouped.values.toList()
+      ..sort((a, b) {
+        final ta = tierFor(a);
+        final tb = tierFor(b);
+        if (ta != tb) return ta.compareTo(tb);
+        final ra = bestOrMinRatio(a);
+        final rb = bestOrMinRatio(b);
+        if (ra != rb) return ra.compareTo(rb);
+        final mc = a.matiere.compareTo(b.matiere);
+        if (mc != 0) return mc;
+        return a.chapitre.compareTo(b.chapitre);
+      });
 
     return Scaffold(
       appBar: AppBar(
@@ -113,17 +181,19 @@ class HomeScreen extends StatelessWidget {
               ),
           const SizedBox(height: 24),
           const Text(
-            'Cours de Maths (prioritaires)',
+            'QCM prioritaires & nouveaux (Maths & PC)',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          for (final p in mathsPacks)
+          for (final item in prioritized)
             Card(
               child: ListTile(
-                title: Text(p.chapitre),
-                subtitle: Text('${p.questionCount} questions · ${p.packId}'),
+                title: Text('${item.matiere} · ${item.chapitre}'),
+                subtitle: Text(
+                  '${item.questionCount} questions · ${item.packIds.join(', ')}',
+                ),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => onStartQuiz('Maths', p.chapitre),
+                onTap: () => onStartQuiz(item.matiere, item.chapitre),
               ),
             ),
         ],
