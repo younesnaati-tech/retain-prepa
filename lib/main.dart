@@ -80,8 +80,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   final ProgressStore _progressStore = ProgressStore('retain_mpsi_progress.json');
 
   static const List<String> _packAssets = [
-    'assets/packs/mpsi-3ba92e8a66.json',
-    'assets/packs/mpsi-7f7c139830.json',
+    'assets/packs/mpsi-chap2-curated.json',
   ];
 
   final _store = AssetPackStore(
@@ -130,8 +129,8 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
             questionCount: uniqueCount,
           ),
         );
-      } catch (_) {
-        // Ignore un pack illisible ou absent au démarrage
+      } catch (e, st) {
+        debugPrint('PACK_LOAD_ERR $path: $e\n$st');
       }
     }
     return summaries;

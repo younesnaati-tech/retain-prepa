@@ -12,3 +12,6 @@ build/
 # Local backups & tooling
 assets/packs/_bak/
 *.bak
+
+*.bak*
+assets/packs/_backups/
