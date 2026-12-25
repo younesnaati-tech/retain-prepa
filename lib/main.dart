@@ -90,8 +90,13 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
   late final Future<List<PackSummary>> _summariesFuture = _loadSummaries();
 
+  String _normEnonce(String s) {
+    return s.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
+  }
+
   Future<List<PackSummary>> _loadSummaries() async {
     final summaries = <PackSummary>[];
+    final seenByChapter = <String, Set<String>>{};
     for (final path in _packAssets) {
       try {
         final raw = await rootBundle.loadString(path);
@@ -101,15 +106,28 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
         final packId = (decoded['pack_id'] ?? decoded['id'] ?? path.split('/').last.replaceAll('.json', '')).toString();
         final matiere = (decoded['matiere'] ?? decoded['subject'] ?? 'Maths').toString();
         final chapitre = (decoded['chapitre'] ?? decoded['chapter'] ?? packId).toString();
+        final chapterKey = '$matiere::$chapitre';
+        final seen = seenByChapter.putIfAbsent(chapterKey, () => <String>{});
         final questions = decoded['questions'];
-        final count = questions is List ? questions.length : 0;
+        var uniqueCount = 0;
+        if (questions is List) {
+          for (var idx = 0; idx < questions.length; idx++) {
+            final item = questions[idx];
+            final rawEnonce = item is Map
+                ? (item['enonce'] ?? item['question'] ?? '').toString()
+                : '';
+            final norm = _normEnonce(rawEnonce);
+            final key = norm.isNotEmpty ? norm : '$packId#$idx';
+            if (seen.add(key)) uniqueCount++;
+          }
+        }
 
         summaries.add(
           PackSummary(
             packId: packId,
             matiere: matiere,
             chapitre: chapitre,
-            questionCount: count,
+            questionCount: uniqueCount,
           ),
         );
       } catch (_) {
@@ -117,7 +135,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       }
     }
     return summaries;
-  }
+}
 
   void _openQuiz(BuildContext context, {String? matiere, String? chapitre, bool catchup = false}) {
     Navigator.of(context).push(
