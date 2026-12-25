@@ -5,50 +5,6 @@
   "source_pdf": "Chapitre 2 _ Sommes et produits.pdf",
   "questions": [
     {
-      "id": "qcm_math_mpsi_sommes_produits_01",
-      "difficulte": "Facile",
-      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme X i∈I ai.",
-      "choix": [
-        "2 + e + π",
-        "2eπ",
-        "2 + e - π",
-        "2e - π"
-      ],
-      "bonne_reponse_index": 0,
-      "explication": "La somme X i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",
-      "points_cles_pieges": "Les pièges peuvent être de confondre la somme avec le produit ou de faire une erreur dans l'addition des termes.",
-      "tags": [
-        "Sommes",
-        "Familles indexées",
-        "Notation somme"
-      ],
-      "source_pages": [
-        1
-      ]
-    },
-    {
-      "id": "qcm_math_mpsi_sommes_produits_02",
-      "difficulte": "Moyen",
-      "enonce": "Soit n un entier naturel non nul. Que vaut la somme X k=0^n k^2?",
-      "choix": [
-        "n(n+1)/2",
-        "n(n+1)(2n+1)/6",
-        "n(n+1)^2/2",
-        "n^2(n+1)/2"
-      ],
-      "bonne_reponse_index": 1,
-      "explication": "La formule pour la somme des carrés des entiers de 0 à n est donnée par n(n+1)(2n+1)/6.",
-      "points_cles_pieges": "Les pièges peuvent être de confondre avec la formule pour la somme des entiers ou des cubes.",
-      "tags": [
-        "Sommes",
-        "Formules de sommation",
-        "Somme des carrés"
-      ],
-      "source_pages": [
-        1
-      ]
-    },
-    {
       "id": "Q2",
       "difficulte": "Moyen",
       "enonce": "Factoriser \\( a^3 - b^3 \\) en utilisant l'identité de Bernoulli.",
@@ -71,5 +27,5 @@
       ]
     }
   ],
-  "sha256": "d0bbbd6d9686ddc24a9e4ef91997ec513f0f7820cdbf1ab43170fd83397ec194"
+  "sha256": "95ab98110601ecf699e749f346e78853d44667362be26a8934b77bdb64035446"
 }
