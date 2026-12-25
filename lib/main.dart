@@ -143,7 +143,13 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
                 score: score,
                 total: total,
               );
-              _missedQuestionIds.addAll(missedIds);
+              if (catchup) {
+                _missedQuestionIds
+                  ..clear()
+                  ..addAll(missedIds);
+              } else {
+                _missedQuestionIds.addAll(missedIds);
+              }
             });
             _saveProgress();
           },
