@@ -15,3 +15,6 @@ assets/packs/_bak/
 
 *.bak*
 assets/packs/_backups/
+
+*.bak*
+assets/packs/_backups/

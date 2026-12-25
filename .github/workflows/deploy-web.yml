@@ -1,4 +1,4 @@
-name: Deploy Retain MPSI Web
+name: Deploy Retain Prepa Web
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
           channel: stable
 
       - run: flutter pub get
-      - run: flutter build web --release
+      - run: flutter build web --release --base-href /retain-prepa/
 
       - uses: actions/upload-pages-artifact@v3
         with:
