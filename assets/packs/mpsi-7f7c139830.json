@@ -7,7 +7,7 @@
     {
       "id": "qcm_math_mpsi_sommes_produits_01",
       "difficulte": "Facile",
-      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme ∑ i∈I ai.",
+      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme X i∈I ai.",
       "choix": [
         "2 + e + π",
         "2eπ",
@@ -15,7 +15,7 @@
         "2e - π"
       ],
       "bonne_reponse_index": 0,
-      "explication": "La somme ∑ i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",
+      "explication": "La somme X i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",
       "points_cles_pieges": "Les pièges peuvent être de confondre la somme avec le produit ou de faire une erreur dans l'addition des termes.",
       "tags": [
         "Sommes",
@@ -29,7 +29,7 @@
     {
       "id": "qcm_math_mpsi_sommes_produits_02",
       "difficulte": "Moyen",
-      "enonce": "Soit n un entier naturel non nul. Que vaut la somme ∑ k=0^n k^2?",
+      "enonce": "Soit n un entier naturel non nul. Que vaut la somme X k=0^n k^2?",
       "choix": [
         "n(n+1)/2",
         "n(n+1)(2n+1)/6",
@@ -46,28 +46,6 @@
       ],
       "source_pages": [
         1
-      ]
-    },
-    {
-      "id": "Q1",
-      "difficulte": "Facile",
-      "enonce": "Calculer la somme suivante : \\( \\sum_{k=0}^{n} \\left( \\frac{1}{2} \\right)^k \\)",
-      "choix": [
-        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n+1}}{1 - \\frac{1}{2}} \\)",
-        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n}}{1 - \\frac{1}{2}} \\)",
-        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n+1}}{1 - \\frac{1}{2}} + n \\)",
-        "\\( \\frac{1 - \\left( \\frac{1}{2} \\right)^{n}}{1 - \\frac{1}{2}} + n \\)"
-      ],
-      "bonne_reponse_index": 0,
-      "explication": "La somme \\( \\sum_{k=0}^{n} \\left( \\frac{1}{2} \\right)^k \\) est une progression géométrique de raison \\( q = \\frac{1}{2} \\) et de premier terme \\( q^0 = 1 \\). La formule pour la somme d'une telle progression est \\( \\frac{1 - q^{n+1}}{1 - q} \\).",
-      "points_cles_pieges": "Les options 1 et 2 sont proches, mais la formule correcte utilise \\( q^{n+1} \\) et non \\( q^n \\).",
-      "tags": [
-        "Progression géométrique",
-        "Somme",
-        "Formule"
-      ],
-      "source_pages": [
-        4
       ]
     },
     {
@@ -93,5 +71,5 @@
       ]
     }
   ],
-  "sha256": "7f7c13983022ec076e183d6de9118d1b0cc64264693a44fb6d15d2bf885bf9d3"
+  "sha256": "d0bbbd6d9686ddc24a9e4ef91997ec513f0f7820cdbf1ab43170fd83397ec194"
 }
