@@ -199,7 +199,7 @@ class HomeScreen extends StatelessWidget {
               ),
           const SizedBox(height: 24),
           const Text(
-            'QCM prioritaires & nouveaux (Maths & PC)',
+            'QCM prioritaires & nouveaux (Maths)',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
