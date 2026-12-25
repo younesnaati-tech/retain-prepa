@@ -203,6 +203,29 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
           },
         ),
       ),
-    );
+    
+      // mobile_frame_builder
+      builder: (context, child) {
+        final content = child ?? const SizedBox.shrink();
+        final w = MediaQuery.sizeOf(context).width;
+        if (w <= 600) return content;
+        return ColoredBox(
+          color: const Color(0xFF070B12),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.symmetric(
+                    vertical: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+                  ),
+                ),
+                child: content,
+              ),
+            ),
+          ),
+        );
+      },
+);
   }
 }
