@@ -73,10 +73,20 @@ class HomeScreen extends StatelessWidget {
       return results[pack.packId] ?? results['${pack.matiere}::${pack.chapitre}'];
     }
 
-    final weakPacks = packs.where((p) {
+    final weakByChapter = <String, PackSummary>{};
+    for (final p in packs) {
       final r = resultForPack(p);
-      return r != null && r.ratio < 0.70;
-    }).toList();
+      if (r == null || r.ratio >= 0.70) continue;
+      final key = '${p.matiere}::${p.chapitre}';
+      final prev = weakByChapter[key];
+      if (prev == null) {
+        weakByChapter[key] = p;
+      } else {
+        final prevR = resultForPack(prev)!;
+        if (r.ratio < prevR.ratio) weakByChapter[key] = p;
+      }
+    }
+    final weakPacks = weakByChapter.values.toList();
 
     final grouped = <String, _MergedChapter>{};
     for (final p in packs) {
