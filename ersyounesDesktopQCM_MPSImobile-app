@@ -1,0 +1,31 @@
+[1mdiff --git a/assets/packs/mpsi-7f7c139830.json b/assets/packs/mpsi-7f7c139830.json[m
+[1mindex a61f416..e5ce1a0 100644[m
+[1m--- a/assets/packs/mpsi-7f7c139830.json[m
+[1m+++ b/assets/packs/mpsi-7f7c139830.json[m
+[36m@@ -7,7 +7,7 @@[m
+     {[m
+       "id": "qcm_math_mpsi_sommes_produits_01",[m
+       "difficulte": "Facile",[m
+[31m-      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme ∑ i∈I ai.",[m
+[32m+[m[32m      "enonce": "Soit la famille de nombres complexes (ai)i∈I où I = {1, 2, 3} et a1 = 2, a2 = e, a3 = π. Calculer la somme X i∈I ai.",[m
+       "choix": [[m
+         "2 + e + π",[m
+         "2eπ",[m
+[36m@@ -15,7 +15,7 @@[m
+         "2e - π"[m
+       ],[m
+       "bonne_reponse_index": 0,[m
+[31m-      "explication": "La somme ∑ i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",[m
+[32m+[m[32m      "explication": "La somme X i∈I ai est la somme des éléments de la famille (ai)i∈I, c'est-à-dire a1 + a2 + a3 = 2 + e + π.",[m
+       "points_cles_pieges": "Les pièges peuvent être de confondre la somme avec le produit ou de faire une erreur dans l'addition des termes.",[m
+       "tags": [[m
+         "Sommes",[m
+[36m@@ -29,7 +29,7 @@[m
+     {[m
+       "id": "qcm_math_mpsi_sommes_produits_02",[m
+       "difficulte": "Moyen",[m
+[31m-      "enonce": "Soit n un entier naturel non nul. Que vaut la somme ∑ k=0^n k^2?",[m
+[32m+[m[32m      "enonce": "Soit n un entier naturel non nul. Que vaut la somme X k=0^n k^2?",[m
+       "choix": [[m
+         "n(n+1)/2",[m
+         "n(n+1)(2n+1)/6",[m

@@ -80,8 +80,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   final ProgressStore _progressStore = ProgressStore('retain_mpsi_progress.json');
 
   static const List<String> _packAssets = [
-    'assets/packs/mpsi-0a6fee024a.json',
-    'assets/packs/mpsi-31c3178cd6.json',
     'assets/packs/mpsi-3ba92e8a66.json',
     'assets/packs/mpsi-7f7c139830.json',
   ];
