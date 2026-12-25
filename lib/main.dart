@@ -159,13 +159,18 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
                 score: score,
                 total: total,
               );
-              if (catchup) {
-                _missedQuestionIds
-                  ..clear()
-                  ..addAll(missedIds);
-              } else {
-                _missedQuestionIds.addAll(missedIds);
-              }
+              final missedSet = missedIds.toSet();
+                if (catchup) {
+                  final sessionIds = _missedQuestionIds.toSet();
+                  for (final id in sessionIds) {
+                    if (!missedSet.contains(id)) {
+                      _missedQuestionIds.remove(id);
+                    }
+                  }
+                  _missedQuestionIds.addAll(missedSet);
+                } else {
+                  _missedQuestionIds.addAll(missedSet);
+                }
             });
             _saveProgress();
           },
