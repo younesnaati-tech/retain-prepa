@@ -69,8 +69,12 @@ class HomeScreen extends StatelessWidget {
     final matieres = <String>{for (final p in packs) p.matiere}.toList()
       ..sort((a, b) => a == 'Maths' ? -1 : (b == 'Maths' ? 1 : a.compareTo(b)));
 
+    PackResult? resultForPack(PackSummary pack) {
+      return results[pack.packId] ?? results['${pack.matiere}::${pack.chapitre}'];
+    }
+
     final weakPacks = packs.where((p) {
-      final r = results[p.packId];
+      final r = resultForPack(p);
       return r != null && r.ratio < 0.70;
     }).toList();
 
@@ -171,9 +175,13 @@ class HomeScreen extends StatelessWidget {
               Card(
                 child: ListTile(
                   title: Text('${p.matiere} · ${p.chapitre}'),
-                  subtitle: Text(
-                    'Score : ${results[p.packId]!.score}/${results[p.packId]!.total} '
-                    '(${(results[p.packId]!.ratio * 100).round()}%)',
+                  subtitle: Builder(
+                    builder: (_) {
+                      final r = resultForPack(p)!;
+                      return Text(
+                        'Score : ${r.score}/${r.total} (${(r.ratio * 100).round()}%)',
+                      );
+                    },
                   ),
                   trailing: const Icon(Icons.play_arrow),
                   onTap: () => onStartQuiz(p.matiere, p.chapitre),
