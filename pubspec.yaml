@@ -59,7 +59,6 @@ flutter:
 
     - assets/packs/mpsi-7f7c139830.json
     - assets/packs/mpsi-3ba92e8a66.json
-    - assets/packs/mpsi-chap2-merged.json
     - assets/packs/mpsi-chap2-curated.json
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
