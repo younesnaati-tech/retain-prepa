@@ -6,3 +6,9 @@ build/
 .dart_tool/
 .flutter-plugins*
 mobile-app/assets/packs/_quarantine/*.rejected.json
+*.bak
+rag-engine/app/dist/
+rag-engine/app/_backups/
+mobile-app/assets/packs/_backups/
+mobile-app/assets/packs/_bak/
+work/
