@@ -26,6 +26,15 @@
       "count": 4,
       "bytes": 3398,
       "sha256": "75b5929bb30bf2c959077fda506072f3f7292bf485d3af8eece9f6f005cf6f74"
+    },
+    {
+      "file": "mpsi-dbc21312d9.json",
+      "pack_id": "mpsi-dbc21312d9",
+      "matiere": "Maths",
+      "chapitre": "Nombres réels",
+      "count": 4,
+      "bytes": 3578,
+      "sha256": "344fa3135956a46d63eaecbfa09a87c869decb8d8f330124f27952d6508b69e1"
     }
   ]
 }

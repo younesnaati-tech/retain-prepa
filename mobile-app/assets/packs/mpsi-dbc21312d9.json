@@ -1,0 +1,73 @@
+{
+  "pack_id": "mpsi-dbc21312d9",
+  "matiere": "Maths",
+  "chapitre": "Nombres réels",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "Nombres réels-31e228e49d",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f$ une fonction dérivable en $a$ avec $f'(a) \\neq 0$. On a alors $f(x) - f(a) \\thicksim f'(a)(x - a)$ au voisinage de $a$. Quelle est la condition nécessaire pour que cette équivalence soit vraie?",
+      "choix": [
+        "$f$ est continue en $a$",
+        "$f$ est dérivable en $a$ et $f'(a) \\neq 0$",
+        "$f$ est dérivable en $a$ et $f'(a) = 0$",
+        "$f$ est continue et dérivable en $a$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La condition nécessaire pour que l'équivalence $f(x) - f(a) \\thicksim f'(a)(x - a)$ soit vraie est que $f$ soit dérivable en $a$ et que $f'(a) \\neq 0$. Si $f'(a) = 0$, l'équivalence ne peut pas être déduite de la proposition 8.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Nombres réels-1b5c54d826",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f(x) = (1 + x)^\\beta - 1$. Quel est l'équivalent de $f(x)$ au voisinage de $0$ pour tout $\\beta \\neq 0$?",
+      "choix": [
+        "$\\beta x$",
+        "$x^2$",
+        "$x$",
+        "$\\beta x^2$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "D'après la proposition 8, pour toute fonction $f(x) = (1 + x)^\\beta - 1$ avec $\\beta \\neq 0$, on a $(1 + x)^\\beta - 1 \\thicksim \\beta x$ au voisinage de $0$. Cette équivalence est directement tirée de l'exemple donné dans le texte.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Nombres réels-5e51f3c260",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f(x) = x - x^2 + 2x^3 + x^3 \\ln(1 + x)$. Quel est le développement limité à l'ordre 3 de $f$ en 0?",
+      "choix": [
+        "$f(x) = x - x^2 + 2x^3 + o(x^3)$",
+        "$f(x) = x - x^2 + 2x^3 + x^3 \\ln(1 + x)$",
+        "$f(x) = x - x^2 + 2x^3 + x^3 + o(x^3)$",
+        "$f(x) = x - x^2 + 2x^3 + x^3 \\ln(1 + x) + o(x^3)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $f(x) = x - x^2 + 2x^3 + x^3 \\ln(1 + x)$ admet un développement limité à l'ordre 3 en 0. Comme $x^3 \\ln(1 + x) = o(x^3)$, on peut écrire $f(x) = x - x^2 + 2x^3 + o(x^3)$. La réponse correcte est donc la première option.",
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Nombres réels-35aa39958f",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $g(x) = \\frac{1}{1 - x}$. Quel est le développement limité à l'ordre 2 de $g$ en 0?",
+      "choix": [
+        "$g(x) = 1 + x + x^2 + o(x^2)$",
+        "$g(x) = 1 + x + x^2 + x^3 + o(x^3)$",
+        "$g(x) = 1 + x + x^2 + \\frac{x^3}{1 - x} + o(x^3)$",
+        "$g(x) = 1 + x + x^2 + \\frac{x^3}{1 - x} + o(x^2)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $g(x) = \\frac{1}{1 - x}$ admet un développement limité à tout ordre en 0. Pour l'ordre 2, on a $g(x) = 1 + x + x^2 + \\frac{x^3}{1 - x}$. Comme $\\frac{x^3}{1 - x} = x^3 \\cdot \\frac{x}{1 - x} \\rightarrow 0$ quand $x \\rightarrow 0$, on a $\\frac{x^3}{1 - x} = o(x^3)$. Donc, le développement limité à l'ordre 2 est $g(x) = 1 + x + x^2 + o(x^2)$. La réponse correcte est donc la première option.",
+      "source_pages": [
+        11
+      ]
+    }
+  ],
+  "sha256": "ddd205fb100cee83196a054588c7239b5b7caf709234e9f2431014fbe7c7c380"
+}
