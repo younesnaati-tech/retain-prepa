@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.py[cod]
+venv/
+.venv/
+build/
+.dart_tool/
+.flutter-plugins*
+mobile-app/assets/packs/_quarantine/*.rejected.json
