@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'settings_screen.dart';
 
@@ -76,6 +76,8 @@ class HomeScreen extends StatelessWidget {
   final Map<String, PackResult> results;
   final Map<String, PackResult>? bestResults;
   final bool useBestScore;
+  final String initialManifestUrl;
+  final VoidCallback? onPacksUpdated;
   final ValueChanged<bool>? onToggleUseBestScore;
   final Set<String> missedQuestionIds;
   final void Function(String? matiere, String? chapitre, {int? maxQuestions}) onStartQuiz;
@@ -91,6 +93,8 @@ class HomeScreen extends StatelessWidget {
     required this.results,
     this.bestResults,
     this.useBestScore = true,
+    this.initialManifestUrl = '',
+    this.onPacksUpdated,
     this.onToggleUseBestScore,
     required this.missedQuestionIds,
     required this.onStartQuiz,
@@ -281,6 +285,8 @@ class HomeScreen extends StatelessWidget {
                     results: results,
                     missedQuestionIds: missedQuestionIds,
                     chapters: targets,
+                    initialManifestUrl: initialManifestUrl,
+                    onPacksUpdated: onPacksUpdated,
                     onResetChapter: onResetChapter,
                     onClearMissedOnly: onClearMissedOnly,
                     onResetAll: onResetAll,

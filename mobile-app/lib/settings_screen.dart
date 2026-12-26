@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'home_screen.dart';
+import 'widgets/transfer_tab.dart';
 
 class ChapterResetTarget {
   final String matiere;
@@ -30,6 +31,8 @@ class SettingsScreen extends StatefulWidget {
   final Future<void> Function(String rawJson) onImportProgressJson;
   final bool useBestScore;
   final ValueChanged<bool>? onToggleUseBestScore;
+  final String initialManifestUrl;
+  final VoidCallback? onPacksUpdated;
 
   const SettingsScreen({
     super.key,
@@ -44,6 +47,8 @@ class SettingsScreen extends StatefulWidget {
     required this.onImportProgressJson,
     this.useBestScore = true,
     this.onToggleUseBestScore,
+    this.initialManifestUrl = '',
+    this.onPacksUpdated,
   });
 
   @override
@@ -147,12 +152,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final totalQuestions = widget.packs.fold<int>(0, (s, p) => s + p.questionCount);
-    final completedResults = widget.results.values.where((r) => r.total > 0).length;
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('Paramètres')),
-      body: ListView(
+    final totalQuestions = widget.packs.fold<int>(0, (sum, p) => sum + p.questionCount);
+    final completedResults = widget.results.values.length;
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Paramètres'),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'Réglages'),
+              Tab(text: 'Transfert'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
@@ -266,6 +282,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ],
+            ),
+            TransferTab(
+              initialManifestUrl: widget.initialManifestUrl,
+              onPacksUpdated: widget.onPacksUpdated,
+            ),
+          ],
+        ),
       ),
     );
   }

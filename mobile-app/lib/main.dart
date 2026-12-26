@@ -184,7 +184,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
     remoteBaseUrl: _packsBaseUrl,
   );
 
-  late final Future<List<PackSummary>> _summariesFuture = _loadSummaries();
+  late Future<List<PackSummary>> _summariesFuture = _loadSummaries();
 
   String scopedQuestionId(String packId, Object rawId) => '$packId:$rawId';
 
@@ -358,6 +358,8 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
               results: _results,
               bestResults: _bestResults,
               useBestScore: _useBestScore,
+              initialManifestUrl: '$_packsBaseUrl/manifest.json',
+              onPacksUpdated: () => setState(() => _summariesFuture = _loadSummaries()),
               onToggleUseBestScore: (v) => setState(() => _useBestScore = v),
               missedQuestionIds: _missedQuestionIds,
               onStartQuiz: (matiere, chapitre, {maxQuestions}) =>
