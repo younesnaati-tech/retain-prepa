@@ -9,7 +9,7 @@ from pack_validator import compute_canonical_sha256, validate_pack
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--packs-dir", default=str(ROOT / "mobile-app/assets/packs"))
-    parser.add_argument("--file", default="mpsi-chap2-merged.json")
+    parser.add_argument("--file", required=True)
     parser.add_argument("--pack-id", default=None)
     args = parser.parse_args()
 
