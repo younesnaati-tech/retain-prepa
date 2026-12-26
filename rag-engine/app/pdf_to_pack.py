@@ -157,6 +157,10 @@ _MISSING_SLASH_RE = re.compile(
 def repair_latex_commands(text: str) -> str:
     if not text:
         return text
+    # R?pare les s?quences tronqu?es issues d'?chappements JSON/LLM mang?s
+    text = re.sub(r"(?<!\\)\brac\{", r"\\frac{", text)
+    text = re.sub(r"(?<!\\)\bext\{", r"\\text{", text)
+    text = re.sub(r"(?<!\\)\bhicksim\b", r"\\thicksim", text)
     text = _MISSING_SLASH_RE.sub(r"\\\1", text)
     text = re.sub(r"\\displaystyle\s+", r"\\displaystyle ", text)
     return text
