@@ -1,0 +1,13 @@
+{
+  "packs": [
+    {
+      "file": "mpsi-1c36ceafd9.json",
+      "pack_id": "mpsi-1c36ceafd9",
+      "matiere": "Physique",
+      "chapitre": "Optique géométrique",
+      "count": 5,
+      "bytes": 4958,
+      "sha256": "603549d04ebed534f0079aa451732fb57b06101b3a8b7382a237f8463da951d1"
+    }
+  ]
+}
