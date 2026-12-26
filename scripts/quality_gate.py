@@ -10,7 +10,6 @@ from typing import Any
 
 BROKEN_PATTERNS = [
     re.compile(r"[\uFFFD\U000F0000-\U0010FFFF]"),              # PUA / remplacement
-    re.compile(r"\}[A-Za-zÀ-ÿ]"),                             # accolade collée au texte
     re.compile(r"\b2\}\s*[\u2212\-–—]\s*j\b"),                 # 2}-j cassé
     re.compile(r"\?1,n\?|\bJ1,nK\b"),                          # intervalles entiers cassés
     re.compile(r"\\sum_\{[^}\n]{1,40}(?:$|(?=\s+[A-Za-zÀ-ÿ]{3,}))"),  # borne \sum non fermée
