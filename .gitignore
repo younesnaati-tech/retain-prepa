@@ -12,3 +12,7 @@ rag-engine/app/_backups/
 mobile-app/assets/packs/_backups/
 mobile-app/assets/packs/_bak/
 work/
+*.spec
+*.bak
+mobile-app/assets/packs/_quarantine/
+rag-engine/notes_optique_test.txt
