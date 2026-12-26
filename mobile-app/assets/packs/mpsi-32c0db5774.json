@@ -1,0 +1,89 @@
+{
+  "pack_id": "mpsi-32c0db5774",
+  "matiere": "Maths",
+  "chapitre": "Nombres réels",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "Nombres réels-91d139a853",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f$ une fonction dérivable en $a$ avec $f'(a) \\neq 0$. Alors, au voisinage de $a$, on a :",
+      "choix": [
+        "$f(x) - f(a) \\sim f'(a)(x - a)$",
+        "$f(x) - f(a) \\sim (x - a)^2$",
+        "$f(x) - f(a) \\sim (x - a)^3$",
+        "$f(x) - f(a) \\sim (x - a)^4$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La proposition indique que si $f$ est dérivable en $a$ et $f'(a) \\neq 0$, alors $f(x) - f(a) \\sim f'(a)(x - a)$ au voisinage de $a$. Les autres options ne sont pas correctes car elles ne respectent pas la condition de la proposition.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Nombres réels-b508511ecc",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f(x) = \frac{1}{1 + x}$. Alors, au voisinage de $0$, on a :",
+      "choix": [
+        "$f(x) \\thicksim 1$",
+        "$f(x) \\thicksim x$",
+        "$f(x) \\thicksim 1 - x$",
+        "$f(x) \\thicksim 1 - x^2$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $f(x) = \frac{1}{1 + x}$ est dérivable en $0$ et $f'(0) = -1$. Donc, d'après la proposition 8, $f(x) - f(0) \\thicksim f'(0)(x - 0)$, ce qui donne $f(x) - 1 \\thicksim -x$ ou $f(x) \\thicksim 1 - x$.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Nombres réels-3cffc256f9",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f : ]-1, +∞[ o \text{IR}$ définie par $f(x) = x - x^2 + 2x^3 + x^3 \text{ln}(1 + x)$. Quel est le développement limité de $f$ à l'ordre 3 en 0?",
+      "choix": [
+        "$f(x) = x - x^2 + 2x^3 + o(x^3)$",
+        "$f(x) = x - x^2 + 2x^3 + x^3 \text{ln}(1 + x)$",
+        "$f(x) = x - x^2 + 2x^3 + x^3 \text{ln}(1 + x) + o(x^4)$",
+        "$f(x) = x - x^2 + 2x^3 + x^3 \text{ln}(1 + x) + o(x^5)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $f(x) = x - x^2 + 2x^3 + x^3 \text{ln}(1 + x)$ admet un développement limité à l'ordre 3 en 0. En effet, comme $\\text{ln}(1+x) \\rightarrow 0$ quand $x \\rightarrow 0$, on a $x^3 \\text{ln}(1 + x) = o(x^3)$. Donc, $f(x) = x - x^2 + 2x^3 + o(x^3)$.",
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Nombres réels-94b189916b",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $g : \text{IR} \\setminus \\{1\\} \\to \text{IR}$ définie par $g(x) = \\frac{1}{1-x}$. Quel est le développement limité de $g$ à l'ordre 2 en 0?",
+      "choix": [
+        "$g(x) = 1 + x + x^2 + o(x^2)$",
+        "$g(x) = 1 + x + x^2 + o(x^3)$",
+        "$g(x) = 1 + x + x^2 + \\frac{x^3}{1-x} + o(x^3)$",
+        "$g(x) = 1 + x + x^2 + \\frac{x^3}{1-x} + o(x^4)$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour $n = 2$, on a $\\sum_{k=0}^{2} x^k = \\frac{1 - x^3}{1 - x}$, ce qui s'écrit aussi $\\frac{1}{1-x} = \\sum_{k=0}^{2} x^k + \\frac{x^3}{1-x}$. Comme $\\frac{x^3}{1-x} = x^3 \\cdot \\frac{x}{1-x} \\rightarrow 0$ quand $x \\rightarrow 0$, on a $\\frac{x^3}{1-x} = o(x^3)$. Donc, $g(x) = 1 + x + x^2 + o(x^3)$.",
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Nombres réels-deb60a2ade",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $h : \text{IR}^* \\to \text{IR}$ définie par $h(x) = e^{-1/x^2}$. Quel est le développement limité de $h$ à l'ordre 1 en 0?",
+      "choix": [
+        "$h(x) = o(x)$",
+        "$h(x) = o(x^2)$",
+        "$h(x) = o(x^3)$",
+        "$h(x) = o(x^4)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $h(x) = e^{-1/x^2}$ possède un développement limité en 0 à tout ordre $n$ (avec tous les coefficients $a_0, \\ldots, a_n$ nuls), puisque par croissances comparées, on a $e^{-1/x^2} = o(x^n)$. Donc, pour $n = 1$, $h(x) = o(x)$.",
+      "source_pages": [
+        11
+      ]
+    }
+  ],
+  "sha256": "fef63c48cc90a6668fdb57e11b5720e081fb8eecbf0d0068c64c0c0025d53760"
+}
