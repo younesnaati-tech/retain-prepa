@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -9,7 +9,7 @@ class AssetPackStore implements PackStore {
   const AssetPackStore({
     required this.assetPaths,
     this.fallbackStore = const _EmptyPackStore(),
-    this.remoteBaseUrl = 'http://127.0.0.1:8765',
+    this.remoteBaseUrl = 'https://github.com/younesnaati-tech/retain-prepa/releases/download/packs-latest',
     this.remoteManifestPath = 'manifest.json',
   });
 
