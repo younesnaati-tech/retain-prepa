@@ -16,3 +16,8 @@ work/
 *.bak
 mobile-app/assets/packs/_quarantine/
 rag-engine/notes_optique_test.txt
+
+rag-engine/packs_out/
+ota_release/
+quarantine_packs/
+rag-engine/app/pack_history.json
