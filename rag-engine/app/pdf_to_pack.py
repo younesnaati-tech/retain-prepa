@@ -6,6 +6,63 @@ import urllib.request
 from pathlib import Path
 import pymupdf
 
+# === TOPIC_FILTER_START ===
+import unicodedata as _unicodedata
+
+def _topic_norm(text: str) -> str:
+    decomposed = _unicodedata.normalize("NFKD", (text or "").lower())
+    no_accents = "".join(ch for ch in decomposed if not _unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", no_accents).strip()
+
+def _extract_topic_terms(topic: str | None) -> list[str]:
+    if not topic:
+        return []
+    terms: list[str] = []
+    for part in re.split(r"[,;/|]+", topic):
+        norm = _topic_norm(part)
+        if norm and norm not in terms:
+            terms.append(norm)
+        for tok in re.findall(r"[a-z0-9]{3,}", norm):
+            if tok not in terms:
+                terms.append(tok)
+    return terms
+
+def _score_chunk_topic(chunk, terms: list[str]) -> float:
+    if not terms:
+        return 0.0
+    if isinstance(chunk, tuple) and len(chunk) == 2:
+        _, text = chunk
+        head = ""
+    elif isinstance(chunk, dict):
+        text = str(chunk.get("text") or chunk.get("content") or "")
+        head = str(chunk.get("heading") or chunk.get("title") or "")
+    else:
+        text, head = str(chunk), ""
+    nt, nh = _topic_norm(text), _topic_norm(head)
+    score = 0.0
+    for t in terms:
+        w = 3.0 if " " in t else 1.0
+        score += nt.count(t) * w + nh.count(t) * w * 2.5
+    first_lines = "\n".join(nt.splitlines()[:3])
+    for t in terms:
+        if t in first_lines:
+            score += 1.5
+    return score
+
+def _select_chunks_by_topic(chunks: list, topic: str | None, mode: str = "rerank", min_score: float = 1.0, max_chunks: int | None = None) -> list:
+    terms = _extract_topic_terms(topic)
+    if not terms:
+        return chunks[:max_chunks] if max_chunks else chunks
+    scored = sorted(((_score_chunk_topic(c, terms), i, c) for i, c in enumerate(chunks)), key=lambda x: (-x[0], x[1]))
+    if mode == "strict":
+        matched = [c for s, _, c in scored if s >= min_score]
+        chosen = matched if matched else [c for _, _, c in scored[: max_chunks or len(scored)]]
+    else:
+        chosen = [c for _, _, c in scored]
+    return chosen[:max_chunks] if max_chunks else chosen
+# === TOPIC_FILTER_END ===
+
+
 
 def extract_pdf_chunks(pdf_path: Path, max_chars: int = 4500) -> list[tuple[int, str]]:
     doc = pymupdf.open(pdf_path)
@@ -237,6 +294,40 @@ def reject_reason(q: object) -> str | None:
         return "duplicate_choices"
     if has_math_corruption(enonce):
         return "math_corruption"
+    if has_math_corruption(explication):
+        return "math_corruption_expl"
+    expl_compact = re.sub(r"\s+", "", explication.lower())
+    ans_compact = re.sub(r"\s+", "", repaired_choices[ans].lower())
+    if ("e^{2a}-1" in expl_compact or "e^a+1" in expl_compact) and ("frac{2}{a}" in expl_compact or "2/a" in ans_compact):
+        if "tanh" not in ans_compact and "th(" not in ans_compact:
+            return "contradictory_explanation"
+    # 1. Fonction plate / non-DSE exp(-1/x^2) en 0 : DL nul / coeff 0 attendu
+    if re.search(r"(?:1/x\^2|1/x\^\{2\}|e\^\{-1/x\^2\})", expl_compact + enonce.lower().replace(" ", "")):
+        if re.search(r"(?:développementlimité|coefficient|o\(x\^n\)|o\(x\^\{n\}\))", explication.lower().replace(" ", "")):
+            if ans_compact not in ("0", "$0$", "o(x^n)", "$o(x^n)$", "o(x^{n})", "$o(x^{n})$"):
+                return "flat_exp_dl_mismatch"
+
+    # 2. Coherence ordre du DL annonce vs reste o(x^m)
+    m_order = re.search(r"ordre\s*\$?(\d+)\$?", explication, re.IGNORECASE)
+    m_rem = re.search(r"o\s*\(\s*x\s*\^\s*\{?(\d+)\}?\s*\)", explication + " " + repaired_choices[ans], re.IGNORECASE)
+    if m_order and m_rem:
+        if int(m_rem.group(1)) != int(m_order.group(1)):
+            return "dl_order_remainder_mismatch"
+
+    # 3. Contradiction explicite entre valeur/coeff final annonce dans l'explication et choix[ans]
+    m_coeff = re.search(r"(?:est|vaut)\s+(?:[eé]gal\s+[àa]\s+)?\$?\s*([-+]?\d+(?:[./]\d+)?)\s*\$?\s*[.?!]?\s*$", explication.strip(), re.IGNORECASE)
+    if m_coeff:
+        exp_val = re.sub(r"\s+", "", m_coeff.group(1))
+        if ans_compact != exp_val:
+            return "explanation_choice_mismatch"
+
+    try:
+        import math_verifier as _mv
+        _dl_err = _mv.check_dl_question(q)
+        if _dl_err:
+            return _dl_err
+    except Exception:
+        pass
     q["enonce"] = enonce
     q["explication"] = explication
     q["choix"] = repaired_choices
@@ -261,6 +352,9 @@ def main() -> int:
     parser.add_argument("--model", default="mpsi-qcm")
     parser.add_argument("--questions-per-chunk", type=int, default=3)
     parser.add_argument("--max-chunks", type=int, default=4)
+    parser.add_argument("--topic", "--sujet", default=None, help="Sujet ou mots-cles pour filtrer/prioriser les chunks")
+    parser.add_argument("--topic-mode", choices=["rerank", "strict"], default="rerank", help="Mode de filtrage par sujet")
+    parser.add_argument("--min-topic-score", type=float, default=1.0, help="Score minimal en mode strict")
     parser.add_argument("--out-dir", required=True)
     args = parser.parse_args()
 
@@ -269,9 +363,12 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     all_chunks = extract_pdf_chunks(pdf_path)
-    ranked = sorted(enumerate(all_chunks), key=lambda kv: (-_chunk_score(kv[1][1]), kv[0]))
-    picked_idx = sorted(i for i, _ in ranked[: args.max_chunks])
-    chunks = [all_chunks[i] for i in picked_idx]
+    if getattr(args, "topic", None):
+        chunks = _select_chunks_by_topic(all_chunks, args.topic, mode=args.topic_mode, min_score=args.min_topic_score, max_chunks=args.max_chunks)
+    else:
+        ranked = sorted(enumerate(all_chunks), key=lambda kv: (-_chunk_score(kv[1][1]), kv[0]))
+        picked_idx = sorted(i for i, _ in ranked[: args.max_chunks])
+        chunks = [all_chunks[i] for i in picked_idx]
     if not chunks:
         raise RuntimeError("Aucun texte exploitable extrait du PDF (PDF scanne sans OCR ?).")
 
@@ -287,6 +384,8 @@ def main() -> int:
             f"Ajoute 'source_pages': [{page_num}] sur chaque question.\n\n"
             f"EXTRAIT:\n{chunk_text}"
         )
+        if getattr(args, "topic", None):
+            prompt += f"\nSujet cible: {args.topic} (priorise strictement cet axe)."
         try:
             data = call_ollama_json(args.model, prompt)
         except Exception as exc:
@@ -329,6 +428,7 @@ def main() -> int:
             return cand
 
         seen_hashes = set()
+        seen_stems = set()
         gated_questions = []
         rejected_questions = []
         chapter_tag = str(getattr(args, "chapitre", None) or "chapX")
@@ -349,6 +449,17 @@ def main() -> int:
                 res = validate_and_normalize_question(cur, chapter_tag, seen_hashes)
 
             if res.ok:
+                _stem = ""
+                try:
+                    import math_verifier as _mv
+                    _stem = _mv.canonical_stem(res.question.get("enonce", ""))
+                except Exception:
+                    _stem = ""
+                if _stem and _stem in seen_stems:
+                    rejected_questions.append({"attempts": attempts, "reasons": ["duplicate_canonical_stem"], "question": res.question})
+                    continue
+                if _stem:
+                    seen_stems.add(_stem)
                 seen_hashes.add(canonical_question_hash(res.question))
                 gated_questions.append(res.question)
             else:
@@ -365,6 +476,18 @@ def main() -> int:
 
     if not all_questions:
         raise RuntimeError("Aucune question valide produite.")
+
+    # Reequilibrage deterministe de bonne_reponse_index apres validation
+    import random as _random
+    _rng = _random.Random(f"{args.chapitre}:{pdf_path.name}:{len(all_questions)}")
+    for _q in all_questions:
+        _choix = _q.get("choix")
+        _ans = _q.get("bonne_reponse_index")
+        if isinstance(_choix, list) and len(_choix) == 4 and isinstance(_ans, int) and 0 <= _ans < 4:
+            _paired = list(enumerate(_choix))
+            _rng.shuffle(_paired)
+            _q["choix"] = [txt for _, txt in _paired]
+            _q["bonne_reponse_index"] = next(i for i, (orig_i, _) in enumerate(_paired) if orig_i == _ans)
 
     try:
         import sys as _sys

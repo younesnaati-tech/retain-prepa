@@ -1,0 +1,248 @@
+{
+  "pack_id": "mpsi-8973fb8a23",
+  "matiere": "Maths",
+  "chapitre": "chap13",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "chap13-7d0b9d2744",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f(x) = \\ln(1 + x)$. Quel est l'équivalent de $f(x)$ au voisinage de 0 ?",
+      "choix": [
+        "$x^2$",
+        "$\\frac{1}{x}$",
+        "$x$",
+        "$\\frac{1}{x^2}$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La proposition 8 indique que si $f$ est dérivable en $0$ et $f'(0) = 1$, alors $f(x) \\sim x$ au voisinage de $0$. Ici, $f'(x) = \\frac{1}{1+x}$ et $f'(0) = 1$.",
+      "points_cles_pieges": "Les options $x^2$ et $\\frac{1}{x}$ sont des tentatives d'équivalents incorrects.",
+      "tags": [
+        "equivalent",
+        "fonction logarithme",
+        "derivee"
+      ],
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "chap13-e3d8ca3422",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f(x) = (1 + x)^\\alpha$ avec $\\alpha \\neq 0$. Quel est l'équivalent de $f(x) - 1$ au voisinage de 0 ?",
+      "choix": [
+        "$\\alpha x$",
+        "$\\frac{1}{\\alpha x^2}$",
+        "$\\frac{1}{\\alpha x}$",
+        "$\\alpha x^2$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "D'après la proposition 8, si $f(x) = (1 + x)^\\alpha$ est dérivable en $0$ et $f'(0) = \\alpha$, alors $(1 + x)^\\alpha - 1 \\sim \\alpha x$ au voisinage de $0$. Ici, $f'(x) = \\alpha (1 + x)^{\\alpha - 1}$ et $f'(0) = \\alpha$.",
+      "points_cles_pieges": "Les options $\\alpha x^2$ et $\\frac{1}{\\alpha x}$ sont des tentatives d'équivalents incorrects.",
+      "tags": [
+        "equivalent",
+        "fonction exponentielle",
+        "derivee"
+      ],
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "chap13-0a2b21bbaf",
+      "difficulte": "Difficile",
+      "enonce": "Soit la fonction $f(x) = \\cos(x) - 1$. Quel est l'équivalent de $f(x)$ au voisinage de 0 ?",
+      "choix": [
+        "$-x$",
+        "$-\\frac{x^2}{2}$",
+        "$x$",
+        "$x^2$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La proposition 8 ne s'applique pas ici car $f'(0) = 0$. On utilise donc la remarque qui donne $\\cos(x) - 1 \\sim -\\frac{x^2}{2}$ au voisinage de $0$.",
+      "points_cles_pieges": "Les options $x$ et $x^2$ sont des tentatives d'équivalents incorrects.",
+      "tags": [
+        "equivalent",
+        "fonction cosinus",
+        "derivee"
+      ],
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "chap13-d9cc9ff00b",
+      "difficulte": "Facile",
+      "enonce": "Soit la fonction $f(x) = \\sin(x)$. Quel est l'équivalent de $f(x)$ au voisinage de 0 ?",
+      "choix": [
+        "$x$",
+        "$x^2$",
+        "$\\frac{1}{x}$",
+        "$\\frac{1}{x^2}$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La proposition 8 indique que si $f(x) = \\sin(x)$ est dérivable en $0$ et $f'(0) = 1$, alors $\\sin(x) \\sim x$ au voisinage de $0$. Ici, $f'(x) = \\cos(x)$ et $f'(0) = 1$.",
+      "points_cles_pieges": "Les options $x^2$, $\\frac{1}{x}$ et $\\frac{1}{x^2}$ sont des tentatives d'équivalents incorrects.",
+      "tags": [
+        "equivalent",
+        "fonction sinus",
+        "derivee"
+      ],
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "chap13-02a2a7f592",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f(x) = x - x^2 + 2x^3 + x^3 \\ln(1 + x)$. Quel est le développement limité à l'ordre 3 de $f$ en 0 ?",
+      "choix": [
+        "$x - x^2 + 2x^3 + x^3 \\ln(1 + x) + o(x^4)$",
+        "$x - x^2 + 2x^3 + x^3 \\ln(1 + x) + o(x^3)$",
+        "$x - x^2 + 2x^3 + x^3 \\ln(1 + x)$",
+        "$x - x^2 + 2x^3 + o(x^3)$"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Le développement limité à l'ordre 3 de $f(x)$ en 0 est obtenu en négligeant les termes de l'ordre supérieur à $x^3$. Comme $x^3 \\ln(1 + x) = o(x^3)$, on a $f(x) = x - x^2 + 2x^3 + o(x^3)$.",
+      "points_cles_pieges": "Les options incorrectes incluent des termes supplémentaires ou des termes de l'ordre supérieur à $x^3$ qui ne sont pas négligeables.",
+      "tags": [
+        "Développement limité",
+        "Ordre de négligeabilité",
+        "Symbole o"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "chap13-68b8aa13b0",
+      "difficulte": "Facile",
+      "enonce": "La fonction $g(x) = \\frac{1}{1 - x}$ admet-elle un développement limité à l'ordre 2 en 0 ?",
+      "choix": [
+        "Non",
+        "Oui, à l'ordre 2",
+        "Oui, à tout ordre",
+        "Oui, mais seulement à l'ordre 1"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La fonction $g(x)$ admet un développement limité à tout ordre en 0 car pour tout $n \\in \\mathbb{N}$, on a $g(x) = \\sum_{k=0}^{n} x^k + x^{n+1} \\frac{1}{1-x}$ avec $x^{n+1} \\frac{1}{1-x} = o(x^n)$.",
+      "points_cles_pieges": "Les options incorrectes sous-estiment l'ordre du développement limité.",
+      "tags": [
+        "Développement limité",
+        "Ordre de négligeabilité",
+        "Symbole o"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "chap13-58b39591e2",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f(x) = \\sum_{k=0}^{n} a_k x^k + o(x^n)$ et $g(x) = \\sum_{k=0}^{n} b_k x^k + o(x^n)$ deux développements limités de la même fonction $h$ à l'ordre $n$ en 0. Quelle est la conséquence de la proposition 17 ?",
+      "choix": [
+        "$a_k = b_k$ pour un certain $k \\leq n$",
+        "$a_k = b_k$ pour un certain $k > n$",
+        "$a_k = b_k$ pour tout $k \\leq n$",
+        "$a_k \\neq b_k$ pour tout $k \\leq n$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La proposition 17 affirme que si deux développements limités de la même fonction à l'ordre $n$ en 0 sont donnés, alors les coefficients des deux développements sont identiques. C'est la conséquence de l'unicité du développement limité.",
+      "points_cles_pieges": "Les options incorrectes suggèrent que les coefficients peuvent être différents ou que l'unicité ne concerne pas tous les coefficients.",
+      "tags": [
+        "Développement limité",
+        "Unicité",
+        "Proposition 17"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "chap13-a6f2f9f487",
+      "difficulte": "Facile",
+      "enonce": "Quelle est la partie régulière du développement limité de $f(x) = x - x^2 + 2x^3 + o(x^3)$ à l'ordre 3 en 0 ?",
+      "choix": [
+        "$o(x^3)$",
+        "$x - x^2 + 2x^3 + o(x^3)$",
+        "$x - x^2 + 2x^3$",
+        "$x$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La partie régulière du développement limité de $f$ à l'ordre 3 en 0 est la fonction polynomiale $x - x^2 + 2x^3$.",
+      "points_cles_pieges": "Les options incorrectes incluent des termes de l'ordre supérieur à $x^3$ ou des termes de l'ordre $o(x^3)$ qui ne sont pas la partie régulière.",
+      "tags": [
+        "Développement limité",
+        "Partie régulière"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "chap13-aa77c91f6e",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f(x) = e^{-x}$. Quel est le développement limité à l'ordre 3 en $0$ de $f(x)$ ?",
+      "choix": [
+        "$1 - x + \\frac{x^2}{2} - \\frac{x^3}{6} + o(x^3)$",
+        "$1 + x + \\frac{x^2}{2} - \\frac{x^3}{6} + o(x^3)$",
+        "$1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$",
+        "$1 - x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Le développement limité à l'ordre 3 en 0 de $e^{-x}$ est obtenu en substituant $-x$ à $u$ dans le développement limité de $e^u$. On obtient $e^{-x} = 1 - x + \\frac{x^2}{2} - \\frac{x^3}{6} + o(x^3)$.",
+      "source_pages": [
+        33
+      ]
+    },
+    {
+      "id": "chap13-ec6e517eef",
+      "difficulte": "Difficile",
+      "enonce": "Soit $g(x) = \\ln(1 + \\sin x)$. Quel est le développement limité à l'ordre 4 en $0$ de $g(x)$ ?",
+      "choix": [
+        "$x + \\frac{x^2}{2} + \\frac{x^3}{6} - \\frac{x^4}{12} + o(x^4)$",
+        "$x - \\frac{x^2}{2} + \\frac{x^3}{6} - \\frac{x^4}{12} + o(x^4)$",
+        "$x + \\frac{x^2}{2} - \\frac{x^3}{6} + \\frac{x^4}{12} + o(x^4)$",
+        "$x - \\frac{x^2}{2} - \\frac{x^3}{6} + \\frac{x^4}{12} + o(x^4)$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Le développement limité à l'ordre 4 en 0 de $\\ln(1 + \\sin x)$ est obtenu en substituant $\\sin x$ à $u$ dans le développement limité de $\\ln(1 + u)$. On obtient $\\ln(1 + \\sin x) = x - \\frac{x^2}{2} + \\frac{x^3}{6} - \\frac{x^4}{12} + o(x^4)$.",
+      "source_pages": [
+        33
+      ]
+    },
+    {
+      "id": "chap13-267c53cf1a",
+      "difficulte": "Moyen",
+      "enonce": "Soit $h(x) = \\ln(1 + e^x)$. Quel est le développement limité à l'ordre 3 en $0$ de $h(x)$ ?",
+      "choix": [
+        "$\\ln 2 + x + \\frac{x^2}{2} - \\frac{x^3}{3} + o(x^3)$",
+        "$\\ln 2 + \\frac{x}{2} + \\frac{x^2}{8} + o(x^3)$",
+        "$\\ln 2 + x - \\frac{x^2}{2} - \\frac{x^3}{3} + o(x^3)$",
+        "$\\ln 2 + x + \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "En 0, $\\ln(1 + e^x) = \\ln 2 + \\frac{x}{2} + \\frac{x^2}{8} + o(x^3)$ (dérivées successives de (x)=\\ln(1+e^x)$ : (0)=\\ln 2$, '(0)=\\frac{1}{2}$, ''(0)=\\frac{1}{4}$).",
+      "source_pages": [
+        33
+      ]
+    },
+    {
+      "id": "chap13-ae09c13e87",
+      "difficulte": "Facile",
+      "enonce": "Soit $f(x) = e^{-x}$. Quel est le terme d'erreur dans le développement limité à l'ordre 3 en $0$ de $f(x)$ ?",
+      "choix": [
+        "$-x^3 \\varepsilon(x)$",
+        "$x^3 \\varepsilon(x)$",
+        "$x^3 \\varepsilon(-x)$",
+        "$-x^3 \\varepsilon(-x)$"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Le terme d'erreur dans le développement limité à l'ordre 3 en 0 de $e^{-x}$ est $-x^3 \\varepsilon(-x)$ où $\\varepsilon$ est une fonction qui tend vers 0 en 0.",
+      "source_pages": [
+        33
+      ]
+    }
+  ],
+  "sha256": "42b0a95f8e9c93f6fa4b251a8308c06130d8cf6c779c1a5917f662956ef49443"
+}

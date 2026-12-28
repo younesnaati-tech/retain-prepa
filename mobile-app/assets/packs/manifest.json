@@ -1,13 +1,13 @@
 {
   "packs": [
     {
-      "file": "mpsi-1c36ceafd9.json",
-      "pack_id": "mpsi-1c36ceafd9",
-      "matiere": "Physique",
-      "chapitre": "Optique géométrique",
-      "count": 5,
-      "bytes": 4958,
-      "sha256": "603549d04ebed534f0079aa451732fb57b06101b3a8b7382a237f8463da951d1"
+      "file": "mpsi-10948df05f.json",
+      "pack_id": "mpsi-10948df05f",
+      "matiere": "Maths",
+      "chapitre": "Chapitre 3 _ Exponentielle et trigonométrie",
+      "count": 17,
+      "bytes": 17491,
+      "sha256": "f125c9058be8f2c7f7b178691b7ced490103c0b6346c169d63ce9fd7b0b7f11d"
     },
     {
       "file": "mpsi-32c0db5774.json",
@@ -19,22 +19,58 @@
       "sha256": "936dbb38b6f742db64d2076cef0b300ed08f98b9ce23e8268a695d4b2da9add9"
     },
     {
-      "file": "mpsi-437dfc9e84.json",
-      "pack_id": "mpsi-437dfc9e84",
+      "file": "mpsi-3be05e96c9.json",
+      "pack_id": "mpsi-3be05e96c9",
       "matiere": "Maths",
-      "chapitre": "Nombres réels",
-      "count": 4,
-      "bytes": 3398,
-      "sha256": "75b5929bb30bf2c959077fda506072f3f7292bf485d3af8eece9f6f005cf6f74"
+      "chapitre": "Chapitre 1 _ Logique et ensembles",
+      "count": 34,
+      "bytes": 33428,
+      "sha256": "1b0a91fb210b8a7bbf8a7c5dba1b94c37fc37e2e7b2b383a9cfea033080a3949"
     },
     {
-      "file": "mpsi-dbc21312d9.json",
-      "pack_id": "mpsi-dbc21312d9",
+      "file": "mpsi-86230531cb.json",
+      "pack_id": "mpsi-86230531cb",
       "matiere": "Maths",
-      "chapitre": "Nombres réels",
-      "count": 4,
-      "bytes": 3578,
-      "sha256": "344fa3135956a46d63eaecbfa09a87c869decb8d8f330124f27952d6508b69e1"
+      "chapitre": "chap13",
+      "count": 2,
+      "bytes": 1534,
+      "sha256": "fb2b4cf8c3ab3b13ccb7aa45b18aad30db27e38ec439bb297ccd77b2ede71adc"
+    },
+    {
+      "file": "mpsi-892516c538.json",
+      "pack_id": "mpsi-892516c538",
+      "matiere": "Maths",
+      "chapitre": "Chapitre 6 _ Nombres complexes",
+      "count": 11,
+      "bytes": 10379,
+      "sha256": "953cf443b8dd40e6e7af9fc07e93a81f3ad7ab902fb68fbb7ebc2a69ca402648"
+    },
+    {
+      "file": "mpsi-8973fb8a23.json",
+      "pack_id": "mpsi-8973fb8a23",
+      "matiere": "Maths",
+      "chapitre": "chap13",
+      "count": 12,
+      "bytes": 10543,
+      "sha256": "6a86ea662fc7de08156bc918ae6c9766cb549f320ddbdb99331bec2f9a08a46e"
+    },
+    {
+      "file": "mpsi-b2e43a831e.json",
+      "pack_id": "mpsi-b2e43a831e",
+      "matiere": "Maths",
+      "chapitre": "Chapitre 10 _ Relations binaires",
+      "count": 6,
+      "bytes": 6547,
+      "sha256": "1ee727bd515f379ac5d227f7923f27cf0388bd87eccadd4d6576ff0c5e5a2f5f"
+    },
+    {
+      "file": "mpsi-c52625006e.json",
+      "pack_id": "mpsi-c52625006e",
+      "matiere": "Maths",
+      "chapitre": "Chapitre 12 _ Suites",
+      "count": 33,
+      "bytes": 31166,
+      "sha256": "aed49aa6525201042291e9c980d5ee7e09bac0ab0bb7199b89674e774b2f9c51"
     }
   ]
 }
