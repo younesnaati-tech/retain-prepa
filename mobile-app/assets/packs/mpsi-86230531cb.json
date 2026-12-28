@@ -1,0 +1,41 @@
+{
+  "pack_id": "mpsi-86230531cb",
+  "matiere": "Maths",
+  "chapitre": "chap13",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "chap13-7566db437d",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f(x) = (1 + x)^{\\alpha} - 1$ avec $\\alpha \\neq 0$. Quel est l'équivalent de $f(x)$ au voisinage de $0$ ?",
+      "choix": [
+        "$\\alpha^2 x$",
+        "$\\frac{1}{\\alpha} x$",
+        "$\\alpha x$",
+        "$x^2$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "D'après la proposition 8, si $f$ est dérivable en $0$ et $f'(0) \\neq 0$, alors $f(x) - f(0) \\sim f'(0)(x - 0)$. Ici, $f'(x) = \\alpha (1 + x)^{\\alpha - 1}$, donc $f'(0) = \\alpha$. Donc $(1 + x)^{\\alpha} - 1 \\sim \\alpha x$ au voisinage de $0$.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "chap13-89a440656b",
+      "difficulte": "Difficile",
+      "enonce": "Soit la fonction $g(x) = \\cos(x) - 1$. Quel est l'équivalent de $g(x)$ au voisinage de $0$ ?",
+      "choix": [
+        "$x$",
+        "$-\\frac{x}{2}$",
+        "$-x^2$",
+        "$-\\frac{x^2}{2}$"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "La proposition 8 ne s'applique pas ici car $g'(0) = 0$. On utilise donc la remarque qui précède la proposition 8 : $\\cos(x) - 1 \\sim -\\frac{x^2}{2}$ au voisinage de $0$.",
+      "source_pages": [
+        3
+      ]
+    }
+  ],
+  "sha256": "aeb5e3db005b7302af5664a493c77982a33cdc082a56afe13e4548d7a9377301"
+}

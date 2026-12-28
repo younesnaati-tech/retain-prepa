@@ -1,0 +1,722 @@
+{
+  "pack_id": "mpsi-3be05e96c9",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 1 _ Logique et ensembles",
+  "questions": [
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-cc37cdf296",
+      "difficulte": "Moyen",
+      "enonce": "Soit l'assertion P : '1 + 1 = 2'. Quelle est la négation de P ?",
+      "choix": [
+        "1 + 1 = 3",
+        "1 + 1 = 2",
+        "1 + 1 = 1",
+        "1 + 1 = 0"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La négation d'une assertion P est l'assertion qui est vraie lorsque P est fausse et fausse lorsque P est vraie. Donc, la négation de l'assertion '1 + 1 = 2' est '1 + 1 = 3'.",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-dff99068d7",
+      "difficulte": "Moyen",
+      "enonce": "Soient P, Q et R trois assertions. Considérons les expressions logiques A(P, Q, R) = (P ∧ Q) ∨ R et B(P, Q, R) = P ∧ (Q ∨ R). Les expressions A et B sont-elles synonymes ?",
+      "choix": [
+        "Oui, A(P, Q, R) ≡ B(P, Q, R)",
+        "Non, A(P, Q, R) n'est pas synonyme de B(P, Q, R)",
+        "Oui, mais seulement pour certaines valeurs de P, Q et R",
+        "Non, et la négation de A(P, Q, R) est une implication"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Selon la proposition 1, la conjonction et la disjonction sont associatives, c'est-à-dire que (P ∧ Q) ∨ R ≡ P ∧ (Q ∨ R) n'est pas vraie. En effet, la proposition 1 indique que (P ∧ Q) ∨ R ≡ (P ∧ (Q ∨ R)) n'est pas une régle de la logique classique.",
+      "points_cles_pieges": "Confondre associativité de la conjonction et de la disjonction avec la distributivité.",
+      "tags": [
+        "Logique",
+        "Conjonction",
+        "Disjonction",
+        "Associativité"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-39c1628f2a",
+      "difficulte": "Moyen",
+      "enonce": "Soient P et Q deux assertions. Quelle est la négation de l'assertion P ⇒ Q ?",
+      "choix": [
+        "P ∧ Q",
+        "P ∨ Q",
+        "P ∧ (\\neg Q)",
+        "P ∨ (\\neg Q)"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "Selon la proposition 6, la négation d'une implication P ⇒ Q est P ∧ (\\neg Q).",
+      "points_cles_pieges": "Confondre la négation d'une implication avec une autre forme logique.",
+      "tags": [
+        "Logique",
+        "Implication",
+        "Négation"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-786f0cffe4",
+      "difficulte": "Facile",
+      "enonce": "Soient P et Q deux assertions. Quelle est la valeur de vérité de l'assertion P ⇒ Q lorsque P est vraie et Q est fausse ?",
+      "choix": [
+        "Vraie",
+        "Fausse",
+        "Indéterminée",
+        "Négative"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Selon la table de vérité de l'implication, lorsque P est vraie et Q est fausse, l'assertion P ⇒ Q est fausse.",
+      "points_cles_pieges": "Confondre la table de vérité de l'implication avec celle de la conjonction ou de la disjonction.",
+      "tags": [
+        "Logique",
+        "Implication",
+        "Table de vérité"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-9559754d87",
+      "difficulte": "Difficile",
+      "enonce": "Soient P, Q et R trois assertions. Quelle est la valeur de vérité de l'assertion (P ∧ Q) ⇒ R lorsque P est vraie, Q est fausse et R est vraie ?",
+      "choix": [
+        "Vraie",
+        "Fausse",
+        "Indéterminée",
+        "Négative"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Selon la table de vérité de l'implication, lorsque P est vraie et Q est fausse, P ∧ Q est fausse. Donc (P ∧ Q) ⇒ R est vraie car une implication est vraie lorsque son antécédent est faux.",
+      "points_cles_pieges": "Confondre la table de vérité de l'implication avec celle de la conjonction.",
+      "tags": [
+        "Logique",
+        "Implication",
+        "Conjonction",
+        "Table de vérité"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-58aa50ad3b",
+      "difficulte": "Moyen",
+      "enonce": "Soient P et Q deux assertions. Quelle est la négation de l'assertion P ∨ Q ?",
+      "choix": [
+        "\\neg P ∧ \\neg Q",
+        "P ∧ Q",
+        "\\neg P ∨ \\neg Q",
+        "P ∨ Q"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Selon la proposition 2, la négation de la disjonction P ∨ Q est \\neg P ∧ \\neg Q.",
+      "points_cles_pieges": "Confondre la négation de la disjonction avec la négation de la conjonction.",
+      "tags": [
+        "Logique",
+        "Disjonction",
+        "Négation"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-9a47c6f793",
+      "difficulte": "Moyen",
+      "enonce": "Soient P et Q deux assertions telles que P =⇒Q est vraie. Laquelle des propositions suivantes est équivalente à P =⇒Q ?",
+      "choix": [
+        "(¬Q) =⇒(¬P)",
+        "P ⇐⇒Q",
+        "(¬P) =⇒(¬Q)",
+        "Q =⇒P"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La contraposée d'une implication P =⇒Q est (¬Q) =⇒(¬P) et ces deux assertions sont équivalentes selon le théorème 7.",
+      "points_cles_pieges": "Les options (P ⇐⇒Q) et (Q =⇒P) sont des pièges car elles ne sont pas équivalentes à P =⇒Q.",
+      "tags": [
+        "Logique",
+        "Contraposée",
+        "Implication"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-e8adbba3c7",
+      "difficulte": "Moyen",
+      "enonce": "Soient P, Q et R trois assertions telles que (P =⇒Q) et (Q =⇒R) sont vraies. Que peut-on en déduire ?",
+      "choix": [
+        "P =⇒R est vraie",
+        "P ⇐⇒R est vraie",
+        "Q =⇒P est vraie",
+        "R =⇒P est vraie"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "L'implication est transitif, donc si (P =⇒Q) et (Q =⇒R) sont vraies, alors (P =⇒R) est vraie.",
+      "points_cles_pieges": "Les options (P ⇐⇒R est vraie), (Q =⇒P est vraie) et (R =⇒P est vraie) sont des pièges car elles ne sont pas nécessairement vraies.",
+      "tags": [
+        "Logique",
+        "Transitivité",
+        "Implication"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-dce17048f3",
+      "difficulte": "Moyen",
+      "enonce": "Soit la proposition $P(n)$ : 'La fonction $f : \\mathbb{R} \\to \\mathbb{R}$ est constante égale à 1 ou constante égale à -1 pour tout $n \\geq n_0$.' Écrire la négation de cette proposition.",
+      "choix": [
+        "$\\exists n \\geq n_0, f(n) \\neq 1 \\text{ et } f(n) \\neq -1$",
+        "$\\forall n \\geq n_0, f(n) \\neq 1 \\text{ ou } f(n) \\neq -1$",
+        "$\\exists n \\geq n_0, f(n) \\neq 1 \\text{ ou } f(n) \\neq -1$",
+        "$\\forall n \\geq n_0, f(n) \\neq 1 \\text{ et } f(n) \\neq -1$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La négation de 'la fonction $f$ est constante égale à 1 ou constante égale à -1' est 'il existe un $n$ tel que $f(n) \\neq 1$ ou $f(n) \\neq -1$'. La négation de $\\forall n \\geq n_0, P(n)$ est $\\exists n \\geq n_0, \\neg P(n)$.",
+      "points_cles_pieges": "Les options 1 et 3 sont trompeuses car elles changent l'ordre des quantificateurs. L'option 4 est incorrecte car elle négative de manière trop restrictive.",
+      "tags": [
+        "logique",
+        "negation",
+        "quantificateurs"
+      ],
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-e79a318886",
+      "difficulte": "Moyen",
+      "enonce": "Soit A un ensemble de réels. On dit qu'un réel M est un maximum de A si M ∈ A et ∀x ∈ A, x ≤ M. Prouver l'unicité du maximum pour une partie A de ℙ.",
+      "choix": [
+        "Soient M1 et M2 deux maximums de A. On montre que M1 ≤ M2 et M2 ≤ M1, donc M1 = M2.",
+        "Soient M1 et M2 deux maximums de A. On montre que M1 ≤ M2 et M2 ≥ M1, donc M1 = M2.",
+        "Soient M1 et M2 deux maximums de A. On montre que M1 ≥ M2 et M2 ≤ M1, donc M1 = M2.",
+        "Soient M1 et M2 deux maximums de A. On montre que M1 ≥ M2 et M2 ≥ M1, donc M1 = M2."
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour prouver l'unicité du maximum, on considère deux maximums M1 et M2. Puisque M1 est un maximum, on a M1 ≥ M2. Puisque M2 est un maximum, on a M2 ≥ M1. Par antisymétrie, on conclut que M1 = M2.",
+      "source_pages": [
+        8
+      ],
+      "points_cles_pieges": "Les options incorrectes inversent ou modifient les inégalités de manière à ce que l'argument de l'antisymétrie ne soit pas correctement appliqué.",
+      "tags": [
+        "Logique",
+        "Ensembles",
+        "Unicité",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-d6674f939c",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$ une fonction telle que $\\forall x, y \\in \\mathbb{R}, f(x + y) = x + f(y)$. Quelle est la forme générale de $f$ ?",
+      "choix": [
+        "$f(x) = x + c$ avec $c \\in \\mathbb{R}$",
+        "$f(x) = cx$ avec $c \\in \\mathbb{R}$",
+        "$f(x) = x^2 + c$ avec $c \\in \\mathbb{R}$",
+        "$f(x) = \\sin(x) + c$ avec $c \\in \\mathbb{R}$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "On peut démontrer que la fonction $f$ doit être de la forme $f(x) = x + c$ avec $c \\in \\mathbb{R}$. En effet, en posant $y = 0$, on obtient $f(x) = x + f(0)$. On peut donc identifier $c = f(0)$.",
+      "points_cles_pieges": "Les options $f(x) = cx$, $f(x) = x^2 + c$ et $f(x) = \\sin(x) + c$ ne vérifient pas la condition donnée dans l'énoncé.",
+      "tags": [
+        "fonctionnelle",
+        "fonction",
+        "équation"
+      ],
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-3345b22d20",
+      "difficulte": "Moyen",
+      "enonce": "Toute fonction $f : \\mathbb{R} \\to \\mathbb{R}$ peut s'exprimer comme la somme d'une fonction paire et d'une fonction impaire. Quelle est la forme générale de ces fonctions ?",
+      "choix": [
+        "$g(x) = \\frac{1}{2}(f(x) + f(-x))$ et $h(x) = \\frac{1}{2}(f(x) - f(-x))$",
+        "$g(x) = f(x) + f(-x)$ et $h(x) = f(x) - f(-x)$",
+        "$g(x) = f(x) + f(-x)$ et $h(x) = \\frac{1}{2}(f(x) - f(-x))$",
+        "$g(x) = \\frac{1}{2}(f(x) + f(-x))$ et $h(x) = f(x) - f(-x)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La décomposition d'une fonction $f$ en somme d'une fonction paire $g$ et d'une fonction impaire $h$ est donnée par $g(x) = \\frac{1}{2}(f(x) + f(-x))$ et $h(x) = \\frac{1}{2}(f(x) - f(-x))$.",
+      "points_cles_pieges": "Les options qui ne respectent pas cette décomposition ne sont pas correctes.",
+      "tags": [
+        "fonction",
+        "paire",
+        "impaire",
+        "décomposition"
+      ],
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-603108dbeb",
+      "difficulte": "Moyen",
+      "enonce": "Soit l'équation (E2) : x = x + 1. Quelle est la nature de cette équation ?",
+      "choix": [
+        "L'équation possède une unique solution.",
+        "L'équation possède une infinité de solutions.",
+        "L'équation n'a pas de solution.",
+        "L'équation est indéterminée."
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "L'équation x = x + 1 est une égalité qui est toujours fausse, car elle équivaut à 0 = 1, ce qui est une contradiction. Donc, cette équation n'a pas de solution.",
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-596d166c06",
+      "difficulte": "Moyen",
+      "enonce": "Soit l'équation $x = \\sqrt{1 - x^2}$. On considère que $x$ est une solution. Après avoir passé au carré, on obtient $x^2 = 1 - x^2$. Quelle est la valeur de $x$ qui est une solution de l'équation originale ?",
+      "choix": [
+        "$\\frac{\\sqrt{2}}{2}$",
+        "$-\\frac{\\sqrt{2}}{2}$",
+        "$\\frac{\\sqrt{2}}{2}$ et $-\\frac{\\sqrt{2}}{2}$",
+        "Aucune des réponses ci-dessus"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Après avoir passé au carré l'équation $x = \\sqrt{1 - x^2}$, on obtient $x^2 = 1 - x^2$. En résolvant cette équation, on trouve $x^2 = \\frac{1}{2}$, donc $x = \\pm \\frac{\\sqrt{2}}{2}$. Cependant, en vérifiant les solutions, on constate que $-\\frac{\\sqrt{2}}{2}$ n'est pas une solution car $\\sqrt{1 - x^2}$ est toujours positif.",
+      "points_cles_pieges": "Les étudiants peuvent oublier de vérifier si les solutions obtenues après avoir passé au carré sont effectivement des solutions de l'équation originale.",
+      "tags": [
+        "Logique",
+        "Équations",
+        "Ensembles"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-0ad7c9785c",
+      "difficulte": "Facile",
+      "enonce": "Soit l'équation $x - 1 = \\sqrt{1 + x^2}$. Après avoir passé au carré, on obtient $x^2 - 2x + 1 = 1 + x^2$. Quelle est la conclusion de cette résolution ?",
+      "choix": [
+        "L'équation a une unique solution $x = 0$",
+        "L'équation n'a pas de solution",
+        "L'équation a deux solutions",
+        "L'équation a une infinité de solutions"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "En résolvant l'équation $x^2 - 2x + 1 = 1 + x^2$, on trouve $x = 0$. Cependant, en vérifiant cette solution dans l'équation originale, on constate que $0 - 1 = \\sqrt{1 + 0^2}$ est faux, donc l'équation n'a pas de solution.",
+      "points_cles_pieges": "Les étudiants peuvent oublier de vérifier si la solution obtenue est effectivement une solution de l'équation originale.",
+      "tags": [
+        "Logique",
+        "Équations",
+        "Ensembles"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-9acdb45a16",
+      "difficulte": "Difficile",
+      "enonce": "Soit l'équation $x = \\sqrt{1 - x^2}$. On considère que $x$ est une solution. Après avoir passé au carré, on obtient $x^2 = 1 - x^2$. Quelle est la condition nécessaire pour que $x$ soit une solution de l'équation originale ?",
+      "choix": [
+        "$x \\geq 0$",
+        "$x \\leq 0$",
+        "$x = 0$",
+        "Aucune des réponses ci-dessus"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour que $x = \\sqrt{1 - x^2}$ soit une équation valide, $x$ doit être positif ou nul car la racine carrée est toujours positive. Donc, la condition nécessaire pour que $x$ soit une solution est $x \\geq 0$.",
+      "points_cles_pieges": "Les étudiants peuvent oublier que la racine carrée est toujours positive.",
+      "tags": [
+        "Logique",
+        "Équations",
+        "Ensembles"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-cbcec40e17",
+      "difficulte": "Moyen",
+      "enonce": "Soient A, B et C trois parties d'un ensemble E. La proposition suivante est vraie : A \\ (B \\cap C) = (A \\ B) \\cup (A \\ C).",
+      "choix": [
+        "Vraie",
+        "Fausse",
+        "Vraie si A est vide",
+        "Vraie si B et C sont disjoints"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La proposition est vraie et peut être démontrée en utilisant les propriétés de la différence et de l'union. En effet, pour tout élément x de E, x appartient à A \\ (B \\cap C) si et seulement s'il appartient à A et n'appartient pas à B \\cap C. Cela signifie qu'il appartient à A et n'appartient pas à B ou n'appartient pas à C. C'est équivalent à dire qu'il appartient à (A \\ B) \\cup (A \\ C).",
+      "source_pages": [
+        12
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-6ef692b4ae",
+      "difficulte": "Moyen",
+      "enonce": "Soient A et B deux ensembles. On considère la proposition suivante : 'Si A ∩ B = ∅, alors A ⊂ B^c'. Cette proposition est :",
+      "choix": [
+        "Vraie",
+        "Fausse",
+        "Vraie si A est vide",
+        "Vraie si B est vide"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La proposition est fausse car si A ∩ B = ∅, cela ne signifie pas nécessairement que tous les éléments de A sont dans B^c. Par exemple, si A et B sont deux ensembles disjoints non vides, il existe des éléments dans A qui ne sont pas dans B^c.",
+      "source_pages": [
+        14
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-e730213158",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini et A une partie de E. Si A est égale à E, alors on a :",
+      "choix": [
+        "|A| < |E|",
+        "|A| > |E|",
+        "|A| = |E|",
+        "|A| = 0"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "D'après la proposition 30, si A est une partie de E et que |A| = |E|, alors A = E. Donc si A est égale à E, alors |A| = |E|.",
+      "source_pages": [
+        16
+      ],
+      "points_cles_pieges": "Il est important de noter que |A| ≤ |E| pour toute partie A de E, mais l'égalité |A| = |E| signifie que A = E.",
+      "tags": [
+        "ensemble fini",
+        "cardinal",
+        "partie",
+        "égalité"
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-5f2864bc6a",
+      "difficulte": "Moyen",
+      "enonce": "Soit (un)n∈N une suite de réels. La phrase “un -→ n→+∞ +∞” est définie par l'assertion ∀M ∈R ∃p ∈N ∀n ∈N n ≥p =⇒un ≥M. Quelle est la négation de cette assertion?",
+      "choix": [
+        "∃M ∈R ∀p ∈N ∃n ∈N n ≥p ∧un <M",
+        "∀M ∈R ∃p ∈N ∀n ∈N n ≥p ∧un <M",
+        "∃M ∈R ∀p ∈N ∃n ∈N n <p ∧un ≥M",
+        "∃M ∈R ∀p ∈N ∀n ∈N n ≥p ∧un ≥M"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La négation d'une assertion universelle est une assertion existentielle. On doit négationner l'assertion ∀M ∈R ∃p ∈N ∀n ∈N n ≥p =⇒un ≥M. La négation de ∀M ∈R est ∃M ∈R, et la négation de ∀n ∈N n ≥p =⇒un ≥M est ∃n ∈N n ≥p ∧un <M.",
+      "points_cles_pieges": "Les options 1 et 2 sont les plus proches de la réponse correcte, mais l'option 1 est la seule qui respecte correctement la négation de l'implication.",
+      "tags": [
+        "Logique",
+        "Négation",
+        "Suites"
+      ],
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Chapitre 1 _ Logique et ensembles-ef997c5708",
+      "difficulte": "Moyen",
+      "enonce": "Soient A, B et C trois parties d'un ensemble E. On suppose que A \\cap B = A \\cap C. Laquelle des propositions suivantes est vraie ?",
+      "choix": [
+        "A \\cap B = B \\cap C",
+        "A \\cap C = B \\cap C",
+        "A \\cap B = A \\cap C",
+        "A \\cup B = A \\cup C"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La proposition correcte est A \\cap B = A \\cap C car c'est l'hypothèse de départ. Les autres options ne sont pas nécessairement vraies.",
+      "points_cles_pieges": "Les options incorrectes peuvent sembler logiques mais ne sont pas déduites de l'hypothèse donnée.",
+      "tags": [
+        "Logique",
+        "Ensembles",
+        "Intersection"
+      ],
+      "source_pages": [
+        20
+      ]
+    },
+    {
+      "id": "Logique et ensembles-6dcd4b7f42",
+      "difficulte": "Moyen",
+      "enonce": "Soit l'assertion P : '1 + 1 = 2'. Quelle est la négation de cette assertion ?",
+      "choix": [
+        "1 + 1 = 3",
+        "1 + 1 = 1",
+        "1 + 1 = 0",
+        "1 + 1 = 4"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La négation d'une assertion P est l'assertion qui est vraie lorsque P est fausse et fausse lorsque P est vraie. Donc, la négation de '1 + 1 = 2' est '1 + 1 \\neq 2'. Parmi les options proposées, '1 + 1 = 3' est la seule qui est fausse lorsque '1 + 1 = 2' est vraie.",
+      "points_cles_pieges": "Il est important de ne pas confondre la négation avec une autre assertion qui pourrait sembler logique mais qui n'est pas la négation formelle.",
+      "tags": [
+        "Logique",
+        "Négation",
+        "Assertion"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Logique et ensembles-5ca7f04bee",
+      "difficulte": "Moyen",
+      "enonce": "Soient P et Q deux assertions. Quelle est la négation de l'implication P =⇒Q ?",
+      "choix": [
+        "¬P ou Q",
+        "P et ¬Q",
+        "¬P et Q",
+        "P ou ¬Q"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La négation d'une implication P =⇒Q est donnée par la proposition ¬ (P =⇒Q) ≡P et (¬Q).",
+      "points_cles_pieges": "Les options 0 et 2 sont des pièges car elles sont proches de la formule de Morgan et de la définition de l'implication.",
+      "tags": [
+        "Logique",
+        "Implication",
+        "Négation"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Logique et ensembles-1939e9a6d6",
+      "difficulte": "Moyen",
+      "enonce": "Soient P et Q deux assertions telles que P =⇒ Q est vraie. Laquelle des propositions suivantes est équivalente à P =⇒ Q ?",
+      "choix": [
+        "(¬P) =⇒ (¬Q)",
+        "(¬Q) =⇒ (¬P)",
+        "P ⇐⇒ Q",
+        "Q =⇒ P"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après la définition de la contraposée, l'implication P =⇒ Q est équivalente à (¬Q) =⇒ (¬P).",
+      "points_cles_pieges": "Les options (¬P) =⇒ (¬Q) et P ⇐⇒ Q sont des pièges car elles ne sont pas équivalentes à P =⇒ Q.",
+      "tags": [
+        "Logique",
+        "Contraposée",
+        "Implication"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Logique et ensembles-9565ba10cf",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f : \\sum_{o} extbf{R}$ une fonction définie sur une partie $X$ de $ extbf{R}$. On considère l'assertion : “La fonction $f$ est majorée.”. Quelle est la négation de cette assertion ?",
+      "choix": [
+        "La fonction $f$ est minorée.",
+        "Il existe un réel $M$ tel que $f(x) > M$ pour tout $x \\text{ dans } X$.",
+        "Pour tout réel $M$, il existe $x \\text{ dans } X$ tel que $f(x) > M$.",
+        "La fonction $f$ est constante."
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La négation de l'assertion “La fonction $f$ est majorée” est “Pour tout réel $M$, il existe $x \\text{ dans } X$ tel que $f(x) > M$”. Cela signifie que pour tout réel $M$, on peut trouver un élément $x$ dans $X$ tel que la valeur de $f(x)$ dépasse $M$.",
+      "points_cles_pieges": "Les options 1 et 2 sont trompeuses car elles ne sont pas la négation directe de l'assertion donnée. L'option 3 est incorrecte car elle ne correspond pas à la négation de la majoration.",
+      "tags": [
+        "Logique",
+        "Négation",
+        "Quantificateurs"
+      ],
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "id": "Logique et ensembles-4f2601ac49",
+      "difficulte": "Moyen",
+      "enonce": "Soit $f : \\text{R} o \\text{R}$ une fonction telle que $\\forall x, y \\text{ réels}, f(x + y) = x + f(y)$. Quelle est la forme générale de $f$ ?",
+      "choix": [
+        "$f(x) = x + c$ avec $c \\text{ réel}$",
+        "$f(x) = cx$ avec $c \\text{ réel}$",
+        "$f(x) = x^2 + c$ avec $c \\text{ réel}$",
+        "$f(x) = c$ avec $c \\text{ réel}$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "En utilisant l'analyse et la synthèse de l'exemple donné, on montre que la fonction $f$ doit être de la forme $f(x) = x + c$ avec $c$ réel. En effet, en posant $y = 0$, on obtient $f(x) = x + f(0)$, ce qui montre que $f$ est affine de pente 1.",
+      "source_pages": [
+        9
+      ],
+      "points_cles_pieges": "Les options $f(x) = cx$, $f(x) = x^2 + c$ et $f(x) = c$ ne satisfont pas l'équation fonctionnelle donnée.",
+      "tags": [
+        "fonctionnelle",
+        "équation",
+        "analyse",
+        "synthèse"
+      ]
+    },
+    {
+      "id": "Logique et ensembles-7de1df2477",
+      "difficulte": "Moyen",
+      "enonce": "Soit l'équation $2x = x + 1$. Quelle est la solution de cette équation ?",
+      "choix": [
+        "$x = 0$",
+        "$x = 1$",
+        "$x = -1$",
+        "$x = 2$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour résoudre l'équation $2x = x + 1$, on peut soustraire $x$ de chaque côté, ce qui donne $x = 1$. Donc, la solution est $x = 1$.",
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "id": "Logique et ensembles-b77dc7dea0",
+      "difficulte": "Moyen",
+      "enonce": "Soit l'équation $x = \\sqrt{1 - x^2}$. Quelle est la solution de cette équation ?",
+      "choix": [
+        "$\\sqrt{\\frac{1}{2}}$",
+        "$-\\sqrt{\\frac{1}{2}}$",
+        "$\\sqrt{\\frac{1}{2}}$ et $-\\sqrt{\\frac{1}{2}}$",
+        "Aucune solution"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "L'équation $x = \\sqrt{1 - x^2}$ est équivalente à $x^2 = \\frac{1}{2}$. On trouve alors $x = \\sqrt{\\frac{1}{2}}$ et $x = -\\sqrt{\\frac{1}{2}}$. Cependant, en revenant à l'équation initiale, on constate que $x = -\\sqrt{\\frac{1}{2}}$ n'est pas solution car la racine carrée est positive. Donc la seule solution est $x = \\sqrt{\\frac{1}{2}}$.",
+      "points_cles_pieges": "Il est important de vérifier que chaque solution trouvée est effectivement une solution de l'équation initiale.",
+      "tags": [
+        "Logique",
+        "Ensembles",
+        "Équations"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Logique et ensembles-2aad752075",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble et A, B deux parties de E. Laquelle des propositions suivantes est fausse ?",
+      "choix": [
+        "A ∪ B = B ∪ A",
+        "A ∩ B = B ∩ A",
+        "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+        "A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La proposition A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) est fausse. Selon la proposition 22, la distributivité correcte est A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), mais la proposition proposée est incorrecte car elle inverse la réunion et l'intersection.",
+      "points_cles_pieges": "Confusion entre les lois de De Morgan et la distributivité.",
+      "tags": [
+        "ensembles",
+        "intersection",
+        "union",
+        "distributivité"
+      ],
+      "source_pages": [
+        12
+      ]
+    },
+    {
+      "id": "Logique et ensembles-8ae3c70576",
+      "difficulte": "Moyen",
+      "enonce": "Soient A et B deux ensembles. On consid\bere que A \\\\subset B. Quelle proposition est vraie ?",
+      "choix": [
+        "A \\\\cap B = A",
+        "A \\\\cup B = B",
+        "A \\\\cap B = B",
+        "A \\\\cup B = A"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'apr es la proposition 27, si A \\\\subset B, alors A \\\\cap B = A et A \\\\cup B = B. Donc la proposition A \\\\cup B = B est vraie.",
+      "source_pages": [
+        14
+      ]
+    },
+    {
+      "id": "Logique et ensembles-42fd095b21",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini non vide et A une partie de E. Si A est égale à E, alors :",
+      "choix": [
+        "|A| < |E|",
+        "|A| = |E|",
+        "|A| > |E|",
+        "|A| = 0"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Selon la proposition 30, si A est une partie de E et que |A| = |E|, alors A = E. Donc si A est égale à E, alors |A| = |E|.",
+      "source_pages": [
+        16
+      ]
+    },
+    {
+      "id": "Logique et ensembles-f8e417e147",
+      "difficulte": "Moyen",
+      "enonce": "Soit (un)n∈N une suite de réels. Plus tard dans l'année, nous définirons la phrase $u_n \\to +\\infty$ par l'assertion $\\forall M \\in \\mathbb{R}, \\exists p \\in \\mathbb{N}, \\forall n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n \\geq M$. Écrire la négation de cette assertion.",
+      "choix": [
+        "$\\exists M \\in \\mathbb{R}, \\forall p \\in \\mathbb{N}, \\exists n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n < M$",
+        "$\\forall M \\in \\mathbb{R}, \\exists p \\in \\mathbb{N}, \\forall n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n < M$",
+        "$\\exists M \\in \\mathbb{R}, \\forall p \\in \\mathbb{N}, \\exists n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n \\leq M$",
+        "$\\forall M \\in \\mathbb{R}, \\exists p \\in \\mathbb{N}, \\forall n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n \\leq M$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La négation d'une assertion universelle est une assertion existentielle. La négation de $\\forall M \\in \\mathbb{R}, \\exists p \\in \\mathbb{N}, \\forall n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n \\geq M$ est $\\exists M \\in \\mathbb{R}, \\forall p \\in \\mathbb{N}, \\exists n \\in \\mathbb{N}, n \\geq p \\Rightarrow u_n < M$.",
+      "points_cles_pieges": "Les options 1 et 3 sont les seules qui respectent la structure de la négation d'une assertion universelle. L'option 1 est la bonne réponse car elle négative correctement l'inégalité $u_n \\geq M$ par $u_n < M$.",
+      "tags": [
+        "Logique",
+        "Négation",
+        "Suites"
+      ],
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Logique et ensembles-6c27de6282",
+      "difficulte": "Moyen",
+      "enonce": "Soient A, B, C trois parties d'un ensemble E. Démontrer que $(A \\setminus C) \\setminus (B \\setminus C) = A \\setminus (B \\cup C)$.",
+      "choix": [
+        "$A \\setminus C$ est inclus dans $A \\setminus (B \\cup C)$",
+        "$A \\setminus (B \\cup C)$ est inclus dans $A \\setminus C$",
+        "$A \\setminus C$ est inclus dans $B \\setminus C$",
+        "$A \\setminus (B \\cup C)$ est inclus dans $B \\setminus C$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour démontrer l'égalité des ensembles, il faut montrer que chaque ensemble est inclus dans l'autre. On montre d'abord que $(A \\setminus C) \\setminus (B \\setminus C) \\subseteq A \\setminus (B \\cup C)$ et ensuite que $A \\setminus (B \\cup C) \\subseteq (A \\setminus C) \\setminus (B \\setminus C)$.",
+      "points_cles_pieges": "Les options 0 et 2 sont des assertions partielles et ne démontrent pas l'égalité des ensembles. L'option 1 est la bonne réponse car elle montre l'inclusion dans un sens qui est nécessaire pour l'égalité.",
+      "tags": [
+        "Ensembles",
+        "Inclusion",
+        "Égalité"
+      ],
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Logique et ensembles-bd8336b53f",
+      "difficulte": "Moyen",
+      "enonce": "Soient A, B, C trois parties d'un ensemble E. Démontrer que $A \\setminus (B \\cap C) = (A \\setminus B) \\cup (A \\setminus C)$.",
+      "choix": [
+        "$A \\setminus (B \\cap C)$ est inclus dans $(A \\setminus B) \\cup (A \\setminus C)$",
+        "$(A \\setminus B) \\cup (A \\setminus C)$ est inclus dans $A \\setminus (B \\cap C)$",
+        "$A \\setminus (B \\cap C)$ est inclus dans $A \\setminus B$",
+        "$(A \\setminus B) \\cup (A \\setminus C)$ est inclus dans $A \\setminus C$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour démontrer l'égalité des ensembles, il faut montrer que chaque ensemble est inclus dans l'autre. On montre d'abord que $A \\setminus (B \\cap C) \\subseteq (A \\setminus B) \\cup (A \\setminus C)$ et ensuite que $(A \\setminus B) \\cup (A \\setminus C) \\subseteq A \\setminus (B \\cap C)$.",
+      "points_cles_pieges": "Les options 1 et 3 sont des assertions partielles et ne démontrent pas l'égalité des ensembles. L'option 0 est la bonne réponse car elle montre l'inclusion dans un sens qui est nécessaire pour l'égalité.",
+      "tags": [
+        "Ensembles",
+        "Inclusion",
+        "Égalité"
+      ],
+      "source_pages": [
+        18
+      ]
+    }
+  ],
+  "sha256": "e7a39e9335dcefe8792386c061f826940669193210b6fd7a8ad29760157f904f",
+  "source_pdf": "Chapitre 1 _ Logique et ensembles.pdf"
+}

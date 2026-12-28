@@ -1,0 +1,232 @@
+{
+  "pack_id": "mpsi-892516c538",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 6 _ Nombres complexes",
+  "source_pdf": "Chapitre 6 _ Nombres complexes.pdf",
+  "questions": [
+    {
+      "id": "Chapitre 6 _ Nombres complexes-99f0606281",
+      "difficulte": "Moyen",
+      "enonce": "Soit $z = a + ib$ un nombre complexe non nul. Quelle est la forme de l'inverse de $z$ ?",
+      "choix": [
+        "$\\frac{a - ib}{a^2 + b^2}$",
+        "$\\frac{a + ib}{a^2 + b^2}$",
+        "$\\frac{a - ib}{a^2 - b^2}$",
+        "$\\frac{a + ib}{a^2 - b^2}$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "L'inverse d'un nombre complexe $z = a + ib$ est donné par $z^{-1} = \\frac{a - ib}{a^2 + b^2}$. Cette formule est obtenue en multipliant le nombre complexe par son conjugué et en divisant par le module au carré.",
+      "points_cles_pieges": "Les options incorrectes sont des variations sur la formule correcte, en modifiant le signe ou le dénominateur.",
+      "tags": [
+        "Nombres complexes",
+        "Inverse",
+        "Conjugué"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-e32a2052ee",
+      "difficulte": "Moyen",
+      "enonce": "Soit z un nombre complexe. Quelle est la valeur de z + z ?",
+      "choix": [
+        "2Re(z)",
+        "2iIm(z)",
+        "z^2",
+        "z"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "D'après la proposition 6, pour tout z $\\in$ C, on a z + z = 2Re(z).",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-7157e02f30",
+      "difficulte": "Moyen",
+      "enonce": "Soit $z$ un nombre complexe tel que $|z| = 3$. Quelle est la valeur de $|z^2|$ ?",
+      "choix": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "D'après la propriété b) de la proposition 9, on a $|z^2| = |z| \\times |z| = 3 \\times 3 = 9$.",
+      "source_pages": [
+        8
+      ],
+      "tags": [
+        "Module",
+        "Multiplicativité du module",
+        "Propriétés du module"
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-e7fde82dd4",
+      "difficulte": "Moyen",
+      "enonce": "Soient $z$ et $z'$ deux nombres complexes non nuls tels que $z'z \\in \\mathbb{R}^+$. Quelle est la condition nécessaire et suffisante pour que $|z + z'| = |z| + |z'|$ ?",
+      "choix": [
+        "$z = 0$",
+        "$z' = \\lambda z$ avec $\\lambda \\in \\mathbb{R}^+$",
+        "$z = \\lambda z'$ avec $\\lambda \\in \\mathbb{R}^+$",
+        "$z' = \\lambda z$ avec $\\lambda \\in \\mathbb{R}$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La condition nécessaire et suffisante pour que $|z + z'| = |z| + |z'|$ est que $z'z \\in \\mathbb{R}^+$. D'après la proposition donnée, cela équivaut à $z' = \\lambda z$ avec $\\lambda \\in \\mathbb{R}^+$.",
+      "points_cles_pieges": "Les options $z = 0$ et $z = \\lambda z'$ avec $\\lambda \\in \\mathbb{R}^+$ sont des pièges car elles ne couvrent pas tous les cas possibles.",
+      "tags": [
+        "Nombres complexes",
+        "Inégalité triangulaire",
+        "Forme trigonométrique"
+      ],
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-3a78bdead8",
+      "difficulte": "Moyen",
+      "enonce": "Soit $z = e^{i\\theta}$. Quelle est la valeur de $\\cos(\\theta)$ et $\\sin(\\theta)$ en fonction de $z$ ?",
+      "choix": [
+        "$\\cos(\\theta) = \\text{Re}(z)$ et $\\sin(\\theta) = \\text{Im}(z)$",
+        "$\\cos(\\theta) = \\text{Im}(z)$ et $\\sin(\\theta) = \\text{Re}(z)$",
+        "$\\cos(\\theta) = \\text{Re}(z^2)$ et $\\sin(\\theta) = \\text{Im}(z^2)$",
+        "$\\cos(\\theta) = \\text{Im}(z^2)$ et $\\sin(\\theta) = \\text{Re}(z^2)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Par définition, $e^{i\\theta} = \\cos(\\theta) + i\\sin(\\theta)$. Donc $\\cos(\\theta) = \\text{Re}(z)$ et $\\sin(\\theta) = \\text{Im}(z)$.",
+      "points_cles_pieges": "Les options $\\cos(\\theta) = \\text{Im}(z)$ et $\\sin(\\theta) = \\text{Re}(z)$ et $\\cos(\\theta) = \\text{Re}(z^2)$ et $\\sin(\\theta) = \\text{Im}(z^2)$ sont des pièges car elles inversent les rôles de la partie réelle et imaginaire.",
+      "tags": [
+        "Nombres complexes",
+        "Forme trigonométrique",
+        "Propriétés"
+      ],
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-dde117443e",
+      "difficulte": "Facile",
+      "enonce": "Quelle est la forme trigonométrique de $i$ ?",
+      "choix": [
+        "$e^{i\\pi}$",
+        "$e^{i\\pi/2}$",
+        "$e^{i\\pi/4}$",
+        "$e^{i\\pi/3}$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La forme trigonométrique de $i$ est $e^{i\\pi/2}$ car $i = \\cos(\\pi/2) + i\\sin(\\pi/2) = e^{i\\pi/2}$.",
+      "points_cles_pieges": "Les options $e^{i\\pi}$, $e^{i\\pi/4}$ et $e^{i\\pi/3}$ sont des pièges car elles correspondent à d'autres valeurs notables.",
+      "tags": [
+        "Nombres complexes",
+        "Forme trigonométrique",
+        "Valeurs notables"
+      ],
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-53910649f4",
+      "difficulte": "Difficile",
+      "enonce": "Soit $z = \\cos(\\theta) + i\\sin(\\theta)$. Quelle est la condition nécessaire et suffisante pour que $z$ appartienne à l'ensemble $U$ des nombres complexes de module 1 ?",
+      "choix": [
+        "$|z| = 1$",
+        "$z = e^{i\\theta}$",
+        "$z = \\overline{z}$",
+        "$z = \\frac{1}{z}$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La condition nécessaire et suffisante pour que $z$ appartienne à l'ensemble $U$ des nombres complexes de module 1 est que $z = e^{i\\theta}$. Par définition, $U = \\{\\omega \\in \\mathbb{C} : |\\omega| = 1\\}$ et $e^{i\\theta} = \\cos(\\theta) + i\\sin(\\theta)$ a un module égal à 1.",
+      "points_cles_pieges": "Les options $|z| = 1$, $z = \\overline{z}$ et $z = \\frac{1}{z}$ sont des pièges car elles ne sont pas nécessairement vraies pour tous les $z \\in U$.",
+      "tags": [
+        "Nombres complexes",
+        "Forme trigonométrique",
+        "Module"
+      ],
+      "source_pages": [
+        10
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-a36b365c5e",
+      "difficulte": "Moyen",
+      "enonce": "Soit $z = 1 + i$. Quelle est la forme trigonométrique de $z$ ?",
+      "choix": [
+        "$\\sqrt{2}e^{i\\frac{\\pi}{4}}$",
+        "$\\sqrt{2}e^{i\\frac{3\\pi}{4}}$",
+        "$2e^{i\\frac{\\pi}{4}}$",
+        "$2e^{i\\frac{3\\pi}{4}}$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Le module de $1 + i$ est $\\sqrt{1^2 + 1^2} = \\sqrt{2}$. L'argument est $\\frac{\\pi}{4}$ car le nombre complexe se situe dans le premier quadrant et forme un angle de $\\frac{\\pi}{4}$ avec l'axe des réels.",
+      "points_cles_pieges": "Les options 1 et 2 sont des formes trigonométriques correctes mais pour des nombres complexes différents. Les options 3 et 4 ont des modules incorrects.",
+      "tags": [
+        "Nombres complexes",
+        "Forme trigonométrique",
+        "Module et argument"
+      ],
+      "source_pages": [
+        12
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-137fe81026",
+      "difficulte": "Moyen",
+      "enonce": "Soit $z = 2i$. Quelle est l'effet de la multiplication par $z$ sur un nombre complexe $a = re^{i\\alpha}$ ?",
+      "choix": [
+        "Applique une homothétie de rapport 2 et une rotation d'angle $\\frac{\\pi}{2}$.",
+        "Applique une homothétie de rapport 2 et une rotation d'angle $\\pi$.",
+        "Applique une homothétie de rapport 2 et une rotation d'angle $\\frac{\\pi}{4}$.",
+        "Applique une homothétie de rapport 1 et une rotation d'angle $\\frac{\\pi}{2}$."
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La multiplication par $2i$ équivaut à une homothétie de rapport 2 et une rotation d'angle $\\frac{\\pi}{2}$ car $2i = 2e^{i\\frac{\\pi}{2}}$.",
+      "source_pages": [
+        16
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-4458b398c5",
+      "difficulte": "Moyen",
+      "enonce": "Linéariser l'expression $(\\cos \\theta)^3 \\sin \\theta$ en utilisant les formules d'Euler.",
+      "choix": [
+        "$\\frac{1}{8}(3\\cos(4\\theta) + 4\\cos(2\\theta) + 3)$",
+        "$\\frac{1}{4}(\\sin(\\theta) - \\sin(3\\theta))$",
+        "$\\frac{1}{8}(\\cos(4\\theta) + 4\\cos(2\\theta) + 3)$",
+        "$\\frac{1}{8}(\\cos(4\\theta) - 4\\cos(2\\theta) + 3)$"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Pour linéariser $(\\cos \\theta)^3 \\sin \\theta$, on utilise les formules d'Euler : $\\cos \\theta = \\frac{e^{i\\theta} + e^{-i\\theta}}{2}$ et $\\sin \\theta = \\frac{e^{i\\theta} - e^{-i\\theta}}{2i}$. En développant et en regroupant les termes, on obtient l'expression linéarisée.",
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Chapitre 6 _ Nombres complexes-2c28c67418",
+      "difficulte": "Moyen",
+      "enonce": "Soit $z = a + bi$ un nombre complexe non nul. On pose $A = \\frac{a^2 + b^2}{2}$. Quelle est la valeur de $A$ en fonction de $z$ ?",
+      "choix": [
+        "$|z|^2$",
+        "$ \\frac{|z|^2}{2}$",
+        "$ \\frac{|z|}{2}$",
+        "$ \\frac{1}{2|z|^2}$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La valeur de $A$ est donnée par $A = \\frac{a^2 + b^2}{2}$. Or, on sait que $|z|^2 = a^2 + b^2$ pour $z = a + bi$. Donc, $A = \\frac{|z|^2}{2}$.",
+      "source_pages": [
+        20
+      ],
+      "points_cles_pieges": "Les options $|z|^2$ et $\frac{|z|}{2}$ sont des pièges car elles ne correspondent pas à la formule donnée pour $A$. L'option $\frac{1}{2|z|^2}$ est incorrecte car elle ne respecte pas la relation entre $A$ et $|z|^2$.",
+      "tags": [
+        "Nombres complexes",
+        "Formule d'Euler",
+        "Amplitude et retard de phase"
+      ]
+    }
+  ],
+  "sha256": "84dedfe22c2e4f4c421fc5f74ed22c1a736e68135c36089c256ec460e91649b2"
+}

@@ -1,0 +1,115 @@
+{
+  "pack_id": "mpsi-b2e43a831e",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 10 _ Relations binaires",
+  "source_pdf": "Chapitre 10 _ Relations binaires.pdf",
+  "questions": [
+    {
+      "id": "Chapitre 10 _ Relations binaires-3583a8cea2",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble et R une relation binaire sur E. La relation R est dite symétrique si :",
+      "choix": [
+        "\\forall x \\in E, x R x",
+        "\\forall (x, y) \\in E^2, x R y \\Rightarrow y R x",
+        "\\forall (x, y) \\in E^2, (x R y \\text{ et } y R x) \\Rightarrow x = y",
+        "\\forall (x, y, z) \\in E^3, (x R y \\text{ et } y R z) \\Rightarrow x R z"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La définition de la symétrie d'une relation binaire est donnée par \\(\\forall (x, y) \\in E^2, x R y \\Rightarrow y R x\\).",
+      "source_pages": [
+        1
+      ],
+      "points_cles_pieges": "Les autres options correspondent respectivement à la réflexivité, l'antisymétrie et la transitivité.",
+      "tags": [
+        "relation binaire",
+        "symétrie"
+      ]
+    },
+    {
+      "id": "Chapitre 10 _ Relations binaires-4c5c53525a",
+      "difficulte": "Difficile",
+      "enonce": "Soit E un ensemble et R une relation d'équivalence sur E. Quelle proposition est vraie pour toute classe d'équivalence [x] ?",
+      "choix": [
+        "\\forall x, x' \\in E, x R x' \\Leftrightarrow x' \\in [x] \\Leftrightarrow [x] = [x']",
+        "\\forall x, x' \\in E, x R x' \\Rightarrow x' \\in [x] \\Rightarrow [x] = [x']",
+        "\\forall x, x' \\in E, x R x' \\Leftrightarrow x' \\notin [x] \\Leftrightarrow [x] \\neq [x']",
+        "\\forall x, x' \\in E, x R x' \\Rightarrow x' \\notin [x] \\Rightarrow [x] \\neq [x']"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La proposition \\(\\forall x, x' \\in E, x R x' \\Leftrightarrow x' \\in [x] \\Leftrightarrow [x] = [x']\\) est vraie car elle définit la relation d'équivalence et les classes d'équivalence.",
+      "source_pages": [
+        1
+      ],
+      "points_cles_pieges": "Les autres options sont incorrectes car elles introduisent des implications ou des égalités qui ne sont pas vraies pour toute relation d'équivalence.",
+      "tags": [
+        "relation d'équivalence",
+        "classe d'équivalence"
+      ]
+    },
+    {
+      "id": "Chapitre 10 _ Relations binaires-ce7c7b6689",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble et P(E) l'ensemble des parties de E. La relation d'inclusion ⊂ est une relation d'ordre sur P(E). Quelle est la nature de cette relation d'ordre ?",
+      "choix": [
+        "Totale",
+        "Partielle",
+        "Non ordonnée",
+        "Equivalente"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La relation d'inclusion ⊂ est une relation d'ordre partielle sur P(E) car elle n'est pas totale. Il existe des sous-ensembles A et B de P(E) tels que ni A ⊂ B ni B ⊂ A.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Chapitre 10 _ Relations binaires-9a1d373bfc",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble et P(E) l'ensemble des parties de E. Considérons l'ensemble ordonné (P(E), ⊂). Quelle est la nature de la borne inférieure inf(A) pour une partie A de P(E) ?",
+      "choix": [
+        "La réunion de tous les éléments de A",
+        "L'intersection de tous les éléments de A",
+        "Le complémentaire de A",
+        "Le produit cartésien de tous les éléments de A"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La borne inférieure inf(A) pour une partie A de P(E) est l'intersection de tous les éléments de A. Cela est dû à la définition de la borne inférieure dans le contexte de la relation d'inclusion.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Chapitre 10 _ Relations binaires-d00a2e83ce",
+      "difficulte": "Moyen",
+      "enonce": "Soient E et F deux ensembles et f : E \\rightarrow F une application. On d\\'efinit une relation binaire R sur E par : \\forall (x, y) \\in E^2, xRy \\Leftrightarrow f(x) = f(y). D\\'emontrer que R est une relation d'\\'equivalence sur E.",
+      "choix": [
+        "R est une relation d'\\'equivalence car elle est r\\'eflexive, sym\\'etrique et transitive.",
+        "R est une relation d'\\'equivalence car elle est r\\'eflexive, antisym\\'etrique et transitive.",
+        "R est une relation d'\\'equivalence car elle est sym\\'etrique, antisym\\'etrique et transitive.",
+        "R est une relation d'\\'equivalence car elle est r\\'eflexive, sym\\'etrique et antisym\\'etrique."
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour montrer que R est une relation d'\\'equivalence, il faut d\\'emontrer que R est r\\'eflexive, sym\\'etrique et transitive. R est r\\'eflexive car pour tout x \\in E, f(x) = f(x). R est sym\\'etrique car si f(x) = f(y), alors f(y) = f(x). R est transitive car si f(x) = f(y) et f(y) = f(z), alors f(x) = f(z).",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "id": "Chapitre 10 _ Relations binaires-2ede6dac70",
+      "difficulte": "Moyen",
+      "enonce": "Soient E et F deux ensembles et f : E \\rightarrow F une application injective. On suppose que sur l'ensemble F est d\\'efinie une relation d'ordre T. On d\\'efinit une relation binaire S sur E par : \\forall (x, y) \\in E^2, xSy \\Leftrightarrow f(x)T f(y). D\\'emontrer que S est une relation d'ordre sur E.",
+      "choix": [
+        "S est une relation d'ordre car elle est r\\'eflexive, sym\\'etrique et transitive.",
+        "S est une relation d'ordre car elle est r\\'eflexive, antisym\\'etrique et transitive.",
+        "S est une relation d'ordre car elle est sym\\'etrique, antisym\\'etrique et transitive.",
+        "S est une relation d'ordre car elle est r\\'eflexive, sym\\'etrique et antisym\\'etrique."
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour montrer que S est une relation d'ordre, il faut d\\'emontrer que S est r\\'eflexive, antisym\\'etrique et transitive. S est r\\'eflexive car T est r\\'eflexive. S est antisym\\'etrique car si f(x)T f(y) et f(y)T f(x), alors x = y car f est injective. S est transitive car si f(x)T f(y) et f(y)T f(z), alors f(x)T f(z).",
+      "source_pages": [
+        5
+      ]
+    }
+  ],
+  "sha256": "2ff7bb079c3f42a01b5a5b1f712cfb0bf4d8212b079072760f02e363b37e6626"
+}

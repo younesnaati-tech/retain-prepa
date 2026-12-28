@@ -1,0 +1,656 @@
+{
+  "pack_id": "mpsi-c52625006e",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 12 _ Suites",
+  "source_pdf": "Chapitre 12 _ Suites.pdf",
+  "questions": [
+    {
+      "id": "Chapitre 12 _ Suites-b1aa079f86",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite réelle $(u_n)$ définie par $u_n = \\frac{n^2 + 1}{n^2 - 1}$. Quelle est la limite de cette suite quand $n$ tend vers l'infini ?",
+      "choix": [
+        "$1$",
+        "$-1$",
+        "$0$",
+        "$\\infty$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour calculer la limite de la suite $(u_n)$, on simplifie le quotient en divisant le numérateur et le dénominateur par $n^2$. On obtient $u_n = \\frac{1 + \\frac{1}{n^2}}{1 - \\frac{1}{n^2}}$. Quand $n$ tend vers l'infini, $\\frac{1}{n^2}$ tend vers $0$, donc la limite de $u_n$ est $1$.",
+      "points_cles_pieges": "Les options $-1$, $0$ et $\\infty$ sont des pièges car elles ne correspondent pas à la limite du quotient simplifié.",
+      "tags": [
+        "Limite d'une suite",
+        "Limites usuelles",
+        "Opérations sur les limites"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-5cc18ec848",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite réelle $(u_n)$ définie par $u_n = \\frac{1}{n} + \\frac{1}{n+1} + \\cdots + \\frac{1}{2n}$. Quelle est la limite de cette suite quand $n$ tend vers l'infini ?",
+      "choix": [
+        "$\\ln(2)$",
+        "$0$",
+        "$1$",
+        "$\\infty$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite $(u_n)$ peut être interprétée comme une somme de Riemann approchant l'intégrale $\\int_{1}^{2} \\frac{1}{x} dx = \\ln(2)$. Par conséquent, la limite de $(u_n)$ quand $n$ tend vers l'infini est $\\ln(2)$.",
+      "points_cles_pieges": "Les options $0$, $1$ et $\\infty$ sont des pièges car elles ne correspondent pas à l'intégrale de la fonction $\\frac{1}{x}$ sur l'intervalle $[1, 2]$.",
+      "tags": [
+        "Sommes de Riemann",
+        "Limites usuelles",
+        "Intégrales"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-afd71432d2",
+      "difficulte": "Facile",
+      "enonce": "Soit la suite réelle $(u_n)$ définie par $u_n = \\frac{1}{n}$. Quelle est la limite de cette suite quand $n$ tend vers l'infini ?",
+      "choix": [
+        "$0$",
+        "$1$",
+        "$\\infty$",
+        "$-1$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite $(u_n)$ est une suite de type $\\frac{1}{n}$ qui tend vers $0$ quand $n$ tend vers l'infini.",
+      "points_cles_pieges": "Les options $1$, $\\infty$ et $-1$ sont des pièges car elles ne correspondent pas à la limite d'une suite de type $\\frac{1}{n}$.",
+      "tags": [
+        "Limite d'une suite",
+        "Limites usuelles",
+        "Opérations sur les limites"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-4cec819838",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite (un)n⩾0 définie par un = cos(2πn! / p!) pour un entier p fixé. La suite (un)n⩾0 est-elle stationnaire ?",
+      "choix": [
+        "Oui, pour tout n ⩾ p, un = cos(2πp! / p!)",
+        "Non, la suite n'est jamais stationnaire",
+        "Oui, pour tout n ⩾ p+1, un = cos(2πp! / p!)",
+        "Oui, pour tout n ⩾ p-1, un = cos(2πp! / p!)"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour n ⩾ p, n! = p! et donc cos(2πn! / p!) = cos(2πp! / p!) = cos(2π) = 1. La suite est donc constante à partir de n = p.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-7c098310c4",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite (un)n⩾0 définie par un+1 = 3un - 4 avec u0 = 5. Quel est le terme général de cette suite ?",
+      "choix": [
+        "un = 3^n + 4",
+        "un = 3^n - 4",
+        "un = 3^n + 1",
+        "un = 3^n - 1"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La suite est arithmético-géométrique avec a = 3 et b = -4. On trouve c = 2 (solution de x = 3x - 4). On pose vn = un - 2, donc vn+1 = 3vn. Le terme général est vn = 3^n * v0 = 3^n * (5 - 2) = 3^n * 3 = 3^(n+1). Donc un = vn + 2 = 3^n - 4.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-826268b654",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite (un)n⩾0 définie par un+1 = qun avec q $\\neq$ 1. Quel est le terme général de cette suite ?",
+      "choix": [
+        "un = q^n * u0",
+        "un = q^n * (u0 - 1)",
+        "un = q^n * (u0 + 1)",
+        "un = q^n * u1"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite est géométrique de raison q. Le terme général est un = q^(n-n0) * u0. Comme n0 = 0, on a un = q^n * u0.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-c387f8c2fc",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite$(u_n)$définie par$u_{n+2} = 3u_{n+1} - 2u_n$pour tout$n \\in \\mathbb{N}$. L'équation caractéristique associée est :",
+      "choix": [
+        "$x^2 - 3x + 2 = 0$",
+        "$x^2 + 3x - 2 = 0$",
+        "$x^2 - 2x + 3 = 0$",
+        "$x^2 + 2x - 3 = 0$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "L'équation caractéristique associée à une suite récurrente linéaire d'ordre 2 est obtenue en remplaçant $u_{n+2}$, $u_{n+1}$ et $u_n$ par $x^2$, $x$ et $1$ respectivement. Donc, pour $u_{n+2} = 3u_{n+1} - 2u_n$, l'équation caractéristique est $x^2 - 3x + 2 = 0$.",
+      "points_cles_pieges": "Les options incorrectes sont des permutations des coefficients de l'équation caractéristique.",
+      "tags": [
+        "Suites",
+        "Récurrence linéaire",
+        "Equation caractéristique"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-0d2610fc42",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite$(u_n)$définie par$u_{n+2} = 2u_{n+1} + u_n$pour tout$n \\in \\mathbb{N}$. Si l'équation caractéristique associée a une racine double$r$, alors la forme générale de la suite$(u_n)$est :",
+      "choix": [
+        "$u_n = λ r^n$",
+        "$u_n = λ r^n + μ n r^n$",
+        "$u_n = λ r^n + μ r^{n+1}$",
+        "$u_n = λ r^n + μ r^{n-1}$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Si l'équation caractéristique a une racine double $r$, alors la forme générale de la suite $(u_n)$ est $u_n = λ r^n + μ n r^n$. Cette forme est donnée par le théorème 7 du texte.",
+      "points_cles_pieges": "Les options incorrectes sont des permutations de la forme générale de la suite.",
+      "tags": [
+        "Suites",
+        "Récurrence linéaire",
+        "Equation caractéristique",
+        "Racine double"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-ca4f81e8a9",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite$(u_n)$définie par$u_{n+2} = u_{n+1} + u_n$pour tout$n \\in \\mathbb{N}$. Si l'équation caractéristique associée a deux racines distinctes$r_1$et$r_2$, alors la forme générale de la suite$(u_n)$est :",
+      "choix": [
+        "$u_n = λ r_1^n + μ r_2^n$",
+        "$u_n = λ r_1^n + μ r_2^{n+1}$",
+        "$u_n = λ r_1^{n+1} + μ r_2^n$",
+        "$u_n = λ r_1^{n-1} + μ r_2^n$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Si l'équation caractéristique a deux racines distinctes $r_1$ et $r_2$, alors la forme générale de la suite $(u_n)$ est $u_n = λ r_1^n + μ r_2^n$. Cette forme est donnée par le théorème 7 du texte.",
+      "points_cles_pieges": "Les options incorrectes sont des permutations de la forme générale de la suite.",
+      "tags": [
+        "Suites",
+        "Récurrence linéaire",
+        "Equation caractéristique",
+        "Racines distinctes"
+      ],
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-2e5cda2085",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite (un) définie par un = n^2. Quelle est la limite de cette suite quand n tend vers +$\\infty$ ?",
+      "choix": [
+        "0",
+        "1",
+        "+$\\infty$",
+        "-$\\infty$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La suite (n^2) tend vers +$\\infty$ car pour tout M > 0, il existe un rang n0 tel que pour tout n $\\ge$ n0, n^2 $\\ge$ M.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-e55b106342",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite (un) définie par un = (-1)^n. Quelle est la nature de cette suite ?",
+      "choix": [
+        "Convergente",
+        "Divergente",
+        "Bornée",
+        "Ni convergente ni divergente"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La suite (-1)^n est divergente car elle ne converge pas vers une limite finie. Elle oscille entre -1 et 1.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-2abde4d773",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite (un) définie par un = n^3 / 2^n. Quelle est la limite de cette suite quand n tend vers +$\\infty$ ?",
+      "choix": [
+        "0",
+        "+$\\infty$",
+        "1",
+        "-$\\infty$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite n^3 / 2^n tend vers 0 car la croissance exponentielle de 2^n domine celle de n^3.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-746b7c3f5a",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_n = \\frac{n \\sin(n)}{n + 2^n}$. Montrer que $(u_n)$ tend vers 0.",
+      "choix": [
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{n + 2^n}$ et $\\frac{n}{n + 2^n} \\to 0$",
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{2^n}$ et $\\frac{n}{2^n} \\to 0$",
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{1}{2^n}$ et $\\frac{1}{2^n} \\to 0$",
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{n}$ et $\\frac{n}{n} \\to 1$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "On majorise $|u_n|$ par $\\frac{n}{2^n}$ qui tend vers 0. En effet, $|\\sin(n)| \\leq 1$ donc $|u_n| \\leq \\frac{n}{n + 2^n} \\leq \\frac{n}{2^n}$. Comme $\\frac{n}{2^n} \\to 0$, on conclut que $u_n \\to 0$.",
+      "points_cles_pieges": "Les options 0 et 2 sont des tentatives de majoration incorrectes, l'option 3 est une majoration triviale mais inutile.",
+      "tags": [
+        "Suite",
+        "Convergence",
+        "Majoration"
+      ],
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-eafa85ba3d",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite $(v_n)$ définie par $v_n = \\sum_{k=n+1}^{2n} \\frac{(-1)^k}{k^2}$. Montrer que $(v_n)$ tend vers 0.",
+      "choix": [
+        "$v_n \\to 0$ car $|v_n| \\leq \\sum_{k=n+1}^{2n} \\frac{1}{k^2}$ et $\\sum_{k=n+1}^{2n} \\frac{1}{k^2} \\to 0$",
+        "$v_n \\to 0$ car $|v_n| \\leq \\sum_{k=n+1}^{2n} \\frac{1}{k}$ et $\\sum_{k=n+1}^{2n} \\frac{1}{k} \\to 0$",
+        "$v_n \\to 0$ car $|v_n| \\leq \\sum_{k=n+1}^{2n} \\frac{1}{n^2}$ et $\\sum_{k=n+1}^{2n} \\frac{1}{n^2} \\to 0$",
+        "$v_n \\to 0$ car $|v_n| \\leq \\sum_{k=n+1}^{2n} \\frac{1}{k^3}$ et $\\sum_{k=n+1}^{2n} \\frac{1}{k^3} \\to 0$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "On majorise $|v_n|$ par $\\sum_{k=n+1}^{2n} \\frac{1}{k^2}$ qui tend vers 0. En effet, $|(-1)^k| = 1$ donc $|v_n| \\leq \\sum_{k=n+1}^{2n} \\frac{1}{k^2}$. Comme $\\sum_{k=n+1}^{2n} \\frac{1}{k^2} \\to 0$, on conclut que $v_n \\to 0$.",
+      "points_cles_pieges": "Les options 1 et 3 sont des tentatives de majoration incorrectes, l'option 2 est une majoration triviale mais inutile.",
+      "tags": [
+        "Suite",
+        "Convergence",
+        "Majoration",
+        "Somme"
+      ],
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-c6ec6bfe0e",
+      "difficulte": "Facile",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_n = \\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{k}$. Montrer que $(u_n)$ tend vers 0.",
+      "choix": [
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n}$ et $\\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n} \\to 0$",
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{k^2}$ et $\\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{k^2} \\to 0$",
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{k}$ et $\\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{k} \\to 0$",
+        "$u_n \\to 0$ car $|u_n| \\leq \\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n^2}$ et $\\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n^2} \\to 0$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "On majorise $|u_n|$ par $\\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n}$ qui tend vers 0. En effet, $\\frac{1}{k} \\leq \\frac{1}{n}$ pour $k \\geq n+1$ donc $|u_n| \\leq \\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n}$. Comme $\\frac{n}{2^n} \\sum_{k=n+1}^{n^2} \\frac{1}{n} \\to 0$, on conclut que $u_n \\to 0$.",
+      "points_cles_pieges": "Les options 1 et 3 sont des tentatives de majoration incorrectes, l'option 2 est une majoration triviale mais inutile.",
+      "tags": [
+        "Suite",
+        "Convergence",
+        "Majoration",
+        "Somme"
+      ],
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-1f9f578cf3",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite $(x_n)$ définie implicitement par l'équation $x_n \\text{ln}(x_n) = 1$ pour tout $n \\text{ } orall n \\text{ } \\text{N}^*$. Montrer que pour tout $n \\text{ } orall n \\text{ } \\text{N}^*$, $x_n > 1$.",
+      "choix": [
+        "$x_n < 1$",
+        "$x_n > 1$",
+        "$x_n = 1$",
+        "$x_n$ peut être égal à 1 ou égal à -1"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour montrer que $x_n > 1$, on considère l'équation $x_n \\text{ln}(x_n) = 1$. Si $x_n \\text{ln}(x_n) = 1$, alors $ \\text{ln}(x_n) = \\frac{1}{x_n}$. Comme $ \\text{ln}(x_n)$ est strictement croissant et $ \\text{ln}(1) = 0$, pour que $ \\text{ln}(x_n) > 0$, il faut que $x_n > 1$.",
+      "points_cles_pieges": "Les options incorrectes peuvent être confondues avec des valeurs particulières de $x_n$ qui ne satisfont pas l'équation donnée.",
+      "tags": [
+        "Suites",
+        "Définition implicite",
+        "Monotonie"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-cff46c0d89",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_0 = e^2$ et $u_{n+1} = \\text{ln}(u_n)$. Pourquoi cette suite ne définit-elle pas une suite réelle ?",
+      "choix": [
+        "La fonction $ \\text{ln}(x)$ n'est pas définie pour $x < 0$",
+        "La suite $(u_n)$ est décroissante",
+        "La suite $(u_n)$ est croissante",
+        "La suite $(u_n)$ n'est pas monotone"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $ \\text{ln}(x)$ n'est définie que pour $x > 0$. Comme $u_0 = e^2 > 0$, la suite $(u_n)$ est bien définie pour $n = 0$. Cependant, si $u_n > 0$, alors $u_{n+1} = \\text{ln}(u_n) > 0$ ne garantit pas que $u_{n+2} = \\text{ln}(u_{n+1})$ est défini pour tous les $n$. Si $u_n$ devient négatif, $ \\text{ln}(u_n)$ n'est pas défini.",
+      "points_cles_pieges": "Les autres options peuvent être confondues avec des propriétés de la suite $(u_n)$ qui ne sont pas pertinentes pour la définition de la suite.",
+      "tags": [
+        "Suites",
+        "Définition par relation de récurrence",
+        "Intervalle de définition"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-8eeed07662",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite$(u_n)$définie par$u_0 \\text{ } orall u_0 \\text{ } [-2, +\\in fty[$et$u_{n+1} = \\text{sqrt}(2 + u_n)$. Montrer que$(u_n)$est croissante.",
+      "choix": [
+        "$(u_n)$ est croissante",
+        "$(u_n)$ est décroissante",
+        "$(u_n)$ est constante",
+        "$(u_n)$ n'est pas monotone"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour montrer que$(u_n)$est croissante, on considère la fonction$f(x) = \\text{sqrt}(2 + x)$. Comme$f(x)$est strictement croissante sur$[-2, +\\in fty[$, on a$u_{n+1} = f(u_n) > u_n$pour tout$n$. Donc$(u_n)$est croissante.",
+      "points_cles_pieges": "Les autres options peuvent être confondues avec des propriétés de la suite $(u_n)$ qui ne sont pas pertinentes pour la monotonie.",
+      "tags": [
+        "Suites",
+        "Monotonie",
+        "Fonction croissante"
+      ],
+      "source_pages": [
+        11
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-dac72eb9f6",
+      "difficulte": "Moyen",
+      "enonce": "Soit f : [0, 1] $\\to$ R continue. Calculer la limite suivante : \\lim_{n \\to +\\infty} \\frac{1}{n} \\sum_{k=1}^{n} \\sqrt{\\frac{k}{n}}.",
+      "choix": [
+        "\\int_{0}^{1} \\sqrt{t} \\, dt",
+        "\\int_{0}^{1} t \\, dt",
+        "\\int_{0}^{1} \\frac{1}{\\sqrt{t}} \\, dt",
+        "\\int_{0}^{1} \\frac{1}{t} \\, dt"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La limite est égale à \\int_{0}^{1} \\sqrt{t} \\, dt en utilisant le corollaire du théorème de convergence des sommes de Riemann.",
+      "source_pages": [
+        13
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-d8d78264e0",
+      "difficulte": "Difficile",
+      "enonce": "Soit (u_n) une suite réelle admettant une limite L. Si (u_{2n}) et (u_{2n+1}) sont deux suites extraites de (u_n) qui convergent vers L, alors (u_n) converge vers L. Quelle est la proposition qui affirme ce résultat ?",
+      "choix": [
+        "Proposition 42",
+        "Proposition 44",
+        "Théorème 45",
+        "Proposition 46"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La proposition 44 affirme que si une suite réelle admet deux suites extraites qui convergent vers la même limite, alors la suite converge vers cette limite.",
+      "source_pages": [
+        13
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-d0d5f33b9b",
+      "difficulte": "Facile",
+      "enonce": "Soit (u_n) une suite réelle. Quelle est la définition d'une suite extraite de (u_n) ?",
+      "choix": [
+        "Une suite (v_n) telle que v_n = u_{n^2}",
+        "Une suite (v_n) telle que v_n = u_{n+1}",
+        "Une suite (v_n) telle que v_n = u_{\\phi(n)} où \\phi : \\mathbb{N} \\to \\mathbb{N} est strictement croissante",
+        "Une suite (v_n) telle que v_n = u_{2n}"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "Une suite extraite de (u_n) est définie comme une suite (v_n) telle que v_n = u_{\\phi(n)} où \\phi : \\mathbb{N} \\to \\mathbb{N} est strictement croissante.",
+      "source_pages": [
+        13
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-beb032d4fe",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_{n+2} = au_{n+1} + bu_n$ avec $a, b \\neq 0$ et $r_1, r_2$ les racines distinctes de l'équation caractéristique. On suppose que $u_0 = 1$ et $u_1 = 2$. Quelle est la valeur de $u_2$ ?",
+      "choix": [
+        "$a + 2b$",
+        "$2a + b$",
+        "$a + b$",
+        "$a + 2$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après l'équation de récurrence $u_{n+2} = au_{n+1} + bu_n$, on a $u_2 = au_1 + bu_0 = a \\times 2 + b \\times 1 = 2a + b.$",
+      "points_cles_pieges": "Les options $a + 2b$, $a + b$ et $a + 2$ sont des tentatives d'erreurs communes.",
+      "tags": [
+        "suites",
+        "equation_caracteristique",
+        "reccurence"
+      ],
+      "source_pages": [
+        16
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-d2ea52fcdb",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_{n+2} = au_{n+1} + bu_n$ avec $a, b \\neq 0$ et $r_1, r_2$ les racines distinctes de l'équation caractéristique. On suppose que $u_0 = 1$ et $u_1 = 2$. Quelle est l'expression de $u_n$ pour $n \\neq 0$ ?",
+      "choix": [
+        "$u_n = r_1^n + r_2^n$",
+        "$u_n = \\frac{r_1^n - r_2^n}{r_1 - r_2}$",
+        "$u_n = \\frac{r_1^n + r_2^n}{r_1 + r_2}$",
+        "$u_n = \\frac{r_1^n - r_2^n}{r_1 + r_2}$"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après la preuve du théorème, on a $u_n = \\lambda r_1^n + \\mu r_2^n$ où $\\lambda$ et $\\mu$ sont déterminés par les conditions initiales $u_0 = 1$ et $u_1 = 2$. En résolvant le système, on trouve $\\lambda = \\frac{u_1 - r_1 u_0}{r_2 - r_1}$ et $\\mu = \\frac{u_0 - u_1 + r_1 u_0}{r_2 - r_1}$. En simplifiant, on obtient $u_n = \\frac{r_1^n - r_2^n}{r_1 - r_2}$.",
+      "points_cles_pieges": "Les autres options ne respectent pas les conditions initiales ou la forme générale de la solution.",
+      "tags": [
+        "suites",
+        "équation caractéristique",
+        "racines distinctes"
+      ],
+      "source_pages": [
+        16
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-3adc4038b4",
+      "difficulte": "Facile",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_{n+2} = au_{n+1} + bu_n$ avec $a, b \\neq 0$ et $r_1, r_2$ les racines distinctes de l'équation caractéristique. On suppose que $u_0 = 1$ et $u_1 = 2$. Quelle est la condition nécessaire pour que la suite $(u_n)$ converge vers 0 ?",
+      "choix": [
+        "$|r_1| < 1$ et $|r_2| < 1$",
+        "$|r_1| < 1$ ou $|r_2| < 1$",
+        "$|r_1| > 1$ et $|r_2| > 1$",
+        "$|r_1| = 1$ et $|r_2| = 1$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour que la suite $(u_n)$ converge vers 0, il faut que les racines $r_1$ et $r_2$ de l'équation caractéristique aient des modules strictement inférieurs à 1. C'est la condition nécessaire pour que $r_1^n$ et $r_2^n$ tendent vers 0.",
+      "points_cles_pieges": "Les conditions $|r_1| < 1$ ou $|r_2| < 1$ ne suffisent pas pour garantir la convergence vers 0 de la suite. Si $|r_1| > 1$ et $|r_2| > 1$, la suite diverge. Si $|r_1| = 1$ et $|r_2| = 1$, la suite ne converge pas nécessairement vers 0.",
+      "tags": [
+        "suites",
+        "equation_caracteristique",
+        "convergence"
+      ],
+      "source_pages": [
+        16
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-cdfeaa005d",
+      "difficulte": "Moyen",
+      "enonce": "Soit q \\in ]-1, 1[ et q \\neq 0. On considère la suite (u_n) de terme général u_n = n a q^n. Quelle est la limite de cette suite ?",
+      "choix": [
+        "0",
+        "1",
+        "a",
+        "\\infty"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite (u_n) est de la forme naq^n. On a |naq^n| = na|q|^n. Comme |q| < 1, la suite (|q|^n) tend vers 0. Par conséquent, la suite (naq^n) tend vers 0.",
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-487d5ea5d7",
+      "difficulte": "Difficile",
+      "enonce": "Soit (I_n) une suite de segments emboîtés telle que I_n = [a_n, b_n] avec a_n \\leq a_{n+1} \\leq b_{n+1} \\leq b_n. Si la suite (b_n - a_n) tend vers 0, alors l'intersection \\bigcap_{n \\geq 1} I_n est",
+      "choix": [
+        "un singleton",
+        "un segment",
+        "un intervalle ouvert",
+        "vide"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "L'intersection des segments emboîtés (I_n) est un singleton si la longueur des segments tend vers 0. En effet, les suites (a_n) et (b_n) convergent vers des limites respectives \\alpha et \\beta avec \\alpha = \\beta.",
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-834e4c4f23",
+      "difficulte": "Moyen",
+      "enonce": "Considérons la suite de segments emboîtés construits par le procédé de Cantor sur [0, 1]. Si on découpe chaque segment en trois parties et on retire la partie centrale, quelle est la nature de l'intersection des segments restants ?",
+      "choix": [
+        "un singleton",
+        "un ensemble dénombrable",
+        "un ensemble non dénombrable",
+        "un segment"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "L'intersection des segments restants après avoir retiré la partie centrale de chaque segment est un ensemble non dénombrable. C'est une conséquence du théorème des segments emboîtés et de la non-dénombrabilité de l'ensemble des réels.",
+      "source_pages": [
+        18
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-6b428e4f41",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_n = \\frac{a^n}{n!}$ pour $a \\geq 1$. Quelle est la valeur maximale de cette suite ?",
+      "choix": [
+        "\\frac{a^k}{k!} où $k = \\lfloor a \\rfloor$",
+        "\\frac{a^k}{k!} où $k = \\lceil a \\rceil$",
+        "\\frac{a^k}{k!} où $k = \\lfloor a \\rfloor + 1$",
+        "\\frac{a^k}{k!} où $k = \\lfloor a \\rfloor - 1$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite atteint son maximum pour $k = \\lfloor a \\rfloor$. Pour $k > \\lfloor a \\rfloor$, le rapport $\\frac{u_{k+1}}{u_k} = \\frac{a}{k+1} < 1$ car $a \\leq k+1$. Pour $k < \\lfloor a \\rfloor$, le rapport $\\frac{u_{k+1}}{u_k} = \\frac{a}{k+1} > 1$ car $a > k+1$. Donc, la suite est croissante jusqu'à $k = \\lfloor a \\rfloor$ puis décroissante.",
+      "points_cles_pieges": "Les options proposées sont proches, il faut bien distinguer entre $\\lfloor a \\rfloor$ et $\\lceil a \\rceil$. Le piège est de confondre croissance et décroissance de la suite.",
+      "tags": [
+        "suites",
+        "maximum",
+        "factorielle",
+        "partie entiere"
+      ],
+      "source_pages": [
+        19
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-b1e49c5870",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_0 = \\alpha(1 - \\alpha)$ et $u_{n+1} = (1 - \\alpha)u_n + \\alpha(1 - \\alpha)$ pour $\\alpha \\in ]0, 1[$. Quelle est la limite de cette suite ?",
+      "choix": [
+        "$\\alpha(1 - \\alpha)$",
+        "$1 - \\alpha$",
+        "$\\alpha$",
+        "$1$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La suite est définie par une relation de récurrence linéaire. En résolvant cette relation, on trouve que $u_n = \\alpha(1 - \\alpha)$ pour tout $n$. Donc, la limite est $\\alpha(1 - \\alpha)$. La suite est constante.",
+      "source_pages": [
+        19
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-bb1d284c25",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite $(u_n)$ définie par $u_{n+2} - 2\\cos(\\theta)u_{n+1} + u_n = 0$ pour $\\theta \\notin \\pi\\mathbb{Z}$. Quelle est la forme factorisée du terme général de la suite ?",
+      "choix": [
+        "$u_n = A \\cos(n\\theta) + B \\sin(n\\theta)$",
+        "$u_n = A \\cos(n\\theta) + B \\sin(n\\theta + \\phi)$",
+        "$u_n = A \\cos(n\\theta + \\phi) + B \\sin(n\\theta + \\phi)$",
+        "$u_n = A \\cos(n\\theta) + B \\sin(n\\theta - \\phi)$"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La relation de récurrence est une équation caractéristique du type $r^2 - 2\\cos(\\theta)r + 1 = 0$. Les racines sont $r = e^{i\\theta}$ et $r = e^{-i\\theta}$. La solution générale est donc $u_n = A e^{in\\theta} + B e^{-in\\theta} = A \\cos(n\\theta) + B \\sin(n\\theta)$.",
+      "source_pages": [
+        19
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-4943a92de1",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite$(u_n)$définie par$u_0 \\in \\mathbb{R}$et$u_{n+1} = \\frac{1}{3}(4 - u_n^2)$pour tout$n \\in \\mathbb{N}$. Quelle est la limite de cette suite si elle converge ?",
+      "choix": [
+        "La suite ne converge pas.",
+        "La limite est 1.",
+        "La limite est 2.",
+        "La limite est -1."
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour trouver la limite de la suite, on suppose qu'elle converge vers $L$. Alors, $L = \\frac{1}{3}(4 - L^2)$. En résolvant cette équation, on trouve $L = 1$ ou $L = 2$. On doit vérifier la stabilité de ces points fixe pour conclure.",
+      "points_cles_pieges": "Il faut vérifier la stabilité des points fixes.",
+      "tags": [
+        "suites",
+        "limite",
+        "point fixe"
+      ],
+      "source_pages": [
+        21
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-876f4d4f8c",
+      "difficulte": "Difficile",
+      "enonce": "Soit la suite$(x_n)$définie par$x_n$la solution positive de$e^x - x = n$. Quelle est la limite de$x_n$lorsque$n \\to +\\in fty$?",
+      "choix": [
+        "La limite est 0.",
+        "La limite est 1.",
+        "La limite est +$\\infty$.",
+        "La limite est n."
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "En utilisant la relation$e^{x_n} - x_n = n$et en considérant la croissance de la fonction$e^x - x$, on peut montrer que$x_n \\to +\\in fty$lorsque$n \\to +\\in fty$.",
+      "points_cles_pieges": "Il faut comprendre la croissance de la fonction $e^x - x$.",
+      "tags": [
+        "suites",
+        "limite",
+        "croissance"
+      ],
+      "source_pages": [
+        21
+      ]
+    },
+    {
+      "id": "Chapitre 12 _ Suites-5e53c5e91a",
+      "difficulte": "Moyen",
+      "enonce": "Soit la suite$(u_n)$définie par$u_n = \\frac{n-1}{n^2 + k^2}$pour$k = 0$à$n-1$. Quelle est la limite de la somme$S_n = \\frac{1}{n} \\frac{n-1}{n^2 + k^2}$lorsque$n \\to +\\in fty$?",
+      "choix": [
+        "La limite est 0.",
+        "La limite est 1.",
+        "La limite est $\\infty$.",
+        "La limite est égale à π/4."
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La somme $S_n$ peut être vue comme une somme de Riemann approchant l'intégrale $ \\frac{1}{π} \\frac{1}{1 + x^2} dx$ sur $[0, 1]$, qui vaut $ \\frac{1}{π} an^{-1}(1) = \\frac{1}{π} \\frac{π}{4} = \\frac{1}{4}$. Cependant, la limite de $S_n$ est 0 car chaque terme de la somme tend vers 0.",
+      "points_cles_pieges": "Il faut comprendre que chaque terme de la somme tend vers 0.",
+      "tags": [
+        "suites",
+        "limite",
+        "somme de Riemann"
+      ],
+      "source_pages": [
+        21
+      ]
+    }
+  ],
+  "sha256": "ee39ae50cd58567ec5b2db80a0dea8d7ba000f0e49b8496c8a93418f3cd52d8f"
+}
