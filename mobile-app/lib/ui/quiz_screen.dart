@@ -109,6 +109,7 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selected;
 
   int _score = 0;
+  int _answeredCount = 0;
 
   bool _loading = true;
 
@@ -286,6 +287,8 @@ class _QuizScreenState extends State<QuizScreen> {
 
       _score = 0;
 
+      _answeredCount = 0;
+
       _reviewMode = false;
 
       _reportedFinished = false;
@@ -327,10 +330,8 @@ class _QuizScreenState extends State<QuizScreen> {
       _selected = i;
 
       if (isCorrect) {
-
-        _score += 1;
-
-      } else if (!_missed.any(
+      _score += 1;
+    } else if (!_missed.any(
 
         (m) => m.questionHash == q.questionHash && m.id == q.id,
 
@@ -498,6 +499,8 @@ class _QuizScreenState extends State<QuizScreen> {
 
       _score = 0;
 
+      _answeredCount = 0;
+
       _reviewMode = false;
 
       _reportedFinished = false;
@@ -523,6 +526,8 @@ class _QuizScreenState extends State<QuizScreen> {
       _selected = null;
 
       _score = 0;
+
+      _answeredCount = 0;
 
       _reviewMode = true;
 
@@ -790,21 +795,11 @@ class _QuizScreenState extends State<QuizScreen> {
 
             borderRadius: BorderRadius.circular(999),
 
-            child: LinearProgressIndicator(
-
-              minHeight: 8,
-
-              value: completed,
-
-              backgroundColor: theme.colorScheme.surfaceContainerHighest,
-
-              valueColor: AlwaysStoppedAnimation<Color>(
-
-                theme.colorScheme.primary,
-
-              ),
-
-            ),
+            child: _QuizSegmentedBar(
+            correct: _score,
+            wrong: (_answeredCount - _score).clamp(0, total),
+            total: total,
+          ),
 
           ),
 
@@ -938,7 +933,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
                     const SizedBox(height: 6),
 
-                    Text(q.explication),
+                    Text(_formatMathText(q.explication)),
 
                   ],
 
@@ -1256,4 +1251,71 @@ class _QuizScreenState extends State<QuizScreen> {
 
   }
 
+}
+
+
+String _formatMathText(String raw) {
+  var s = raw;
+  s = s.replaceAllMapped(RegExp(r'\\int_([^\s^]+)\^([^\s$]+)'), (m) => '∫_${m.group(1)}^${m.group(2)}');
+  s = s.replaceAllMapped(RegExp(r'\\frac\{([^{}]+)\}\{([^{}]+)\}'), (m) => '(${m.group(1)})/(${m.group(2)})');
+  s = s.replaceAll(r'\le', '≤');
+  s = s.replaceAll(r'\ge', '≥');
+  s = s.replaceAll(r'\ne', '≠');
+  s = s.replaceAll(r'\times', '×');
+  s = s.replaceAll(r'\cdot', '·');
+  s = s.replaceAll(r'\infty', '∞');
+  s = s.replaceAll(r'\to', '→');
+  s = s.replaceAll(r'\mathbb{R}', 'ℝ');
+  s = s.replaceAll(r'\mathbb{N}', 'ℕ');
+  s = s.replaceAll(r'\mathbb{Z}', 'ℤ');
+  s = s.replaceAll(r'\mathbb{Q}', 'ℚ');
+  s = s.replaceAll(r'$$', '');
+  s = s.replaceAll(r'$', '');
+  s = s.replaceAll(RegExp(r'[ \t]{2,}'), ' ');
+  return s.trim();
+}
+
+class _QuizSegmentedBar extends StatelessWidget {
+  const _QuizSegmentedBar({
+    required this.correct,
+    required this.wrong,
+    required this.total,
+  });
+
+  final int correct;
+  final int wrong;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final neutral = isDark ? const Color(0xFF2A3244) : const Color(0xFFE2E8F0);
+    const green = Color(0xFF22C55E);
+    const red = Color(0xFFEF4444);
+
+    if (total <= 0) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(999),
+        child: Container(height: 6, color: neutral),
+      );
+    }
+
+    final safeCorrect = correct.clamp(0, total);
+    final safeWrong = wrong.clamp(0, (total - safeCorrect).clamp(0, total));
+    final remaining = (total - safeCorrect - safeWrong).clamp(0, total);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(999),
+      child: SizedBox(
+        height: 6,
+        child: Row(
+          children: [
+            if (safeCorrect > 0) Expanded(flex: safeCorrect, child: Container(color: green)),
+            if (safeWrong > 0) Expanded(flex: safeWrong, child: Container(color: red)),
+            if (remaining > 0) Expanded(flex: remaining, child: Container(color: neutral)),
+          ],
+        ),
+      ),
+    );
+  }
 }

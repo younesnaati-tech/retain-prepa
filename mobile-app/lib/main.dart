@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:path_provider/path_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'data/asset_pack_store.dart';
 import 'home_screen.dart';
@@ -28,6 +29,11 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   }
 
   Future<void> _loadProgress() async {
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      final resolved = '${dir.path}${Platform.pathSeparator}retain_mpsi_progress.json';
+      _progressStore = ProgressStore(resolved);
+    } catch (_) {}
     final data = await _progressStore.loadRaw();
     final missedRaw = data['missed'];
     final resultsRaw = data['results'];
@@ -166,20 +172,28 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   final Map<String, PackResult> _bestResults = {};
   bool _useBestScore = true;
   final Set<String> _missedQuestionIds = {};
-  final ProgressStore _progressStore = ProgressStore('retain_mpsi_progress.json');
-  late final ReviewQueueStore _reviewQueueStore = ReviewQueueStore(_progressStore);
+  ProgressStore _progressStore = ProgressStore('retain_mpsi_progress.json');
+  ReviewQueueStore? _reviewQueueStoreCache;
+  String? _reviewQueueStorePath;
+  ReviewQueueStore get _reviewQueueStore {
+    final currentPath = _progressStore.filePath;
+    if (_reviewQueueStoreCache == null || _reviewQueueStorePath != currentPath) {
+      _reviewQueueStoreCache = ReviewQueueStore(_progressStore);
+      _reviewQueueStorePath = currentPath;
+    }
+    return _reviewQueueStoreCache!;
+  }
 
   static const String _packManifestAsset = 'assets/packs/manifest.json';
-  static const String _packsBaseUrl = 'http://127.0.0.1:8765';
+  static const String _packsBaseUrl = 'https://github.com/younesnaati-tech/retain-prepa/releases/download/packs-latest';
 
   final AssetPackStore _store = AssetPackStore(
     assetPaths: const [
-      'assets/packs/mpsi-0a6fee024a.json',
-      'assets/packs/mpsi-31c3178cd6.json',
-      'assets/packs/mpsi-9733de1895.json',
-      'assets/packs/mpsi-chap2-curated.json',
-      'assets/packs/mpsi-ffa0933df8.json',
-      'assets/packs/mpsi-optique-fixture.json',
+      'assets/packs/mpsi-10948df05f.json',
+      'assets/packs/mpsi-32c0db5774.json',
+      'assets/packs/mpsi-3be05e96c9.json',
+      'assets/packs/mpsi-6d11bbb788.json',
+      'assets/packs/mpsi-b2e43a831e.json',
     ],
     remoteBaseUrl: _packsBaseUrl,
   );
@@ -225,6 +239,103 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
   Future<List<PackSummary>> _loadSummaries() async {
     try {
+      final mergedById = <String, PackSummary>{};
+
+      // 1. Charger les metadonnees depuis les assets bundles (manifest + JSON)
+      try {
+        final rawAssetManifest = await rootBundle.loadString(_packManifestAsset);
+        final decodedAsset = jsonDecode(rawAssetManifest);
+        if (decodedAsset is Map) {
+          final assetPacks = decodedAsset['packs'];
+          if (assetPacks is List) {
+            for (final item in assetPacks) {
+              if (item is! Map) continue;
+              final fileName = (item['file'] ?? '').toString().trim();
+              if (fileName.isEmpty) continue;
+              final packId = (item['pack_id'] ?? fileName.replaceAll('.json', '')).toString();
+              var matiere = (item['matiere'] ?? '').toString().trim();
+              var chapitre = (item['chapitre'] ?? '').toString().trim();
+              var count = (item['count'] as num?)?.toInt() ?? 0;
+
+              try {
+                final rawJson = await rootBundle.loadString('assets/packs/$fileName');
+                final pj = jsonDecode(rawJson);
+                if (pj is Map) {
+                  matiere = (pj['matiere'] ?? matiere).toString().trim();
+                  chapitre = (pj['chapitre'] ?? chapitre).toString().trim();
+                  final qs = pj['questions'];
+                  if (qs is List) count = qs.length;
+                }
+              } catch (_) {}
+
+              mergedById[packId] = PackSummary(
+                packId: packId,
+                matiere: matiere.isEmpty ? 'Maths' : matiere,
+                chapitre: chapitre.isEmpty ? packId : chapitre,
+                questionCount: count,
+              );
+            }
+          }
+        }
+      } catch (_) {}
+
+      // 2. Enrichir / fusionner avec le dossier OTA local (<documents>/packs)
+      try {
+        final docsDir = await getApplicationDocumentsDirectory();
+        final packsDir = Directory('${docsDir.path}/packs');
+        final localManifestFile = File('${packsDir.path}/manifest.json');
+        final filesToRead = <String>{};
+
+        if (await localManifestFile.exists()) {
+          final decodedLocal = jsonDecode(await localManifestFile.readAsString());
+          if (decodedLocal is Map && decodedLocal['packs'] is List) {
+            for (final item in (decodedLocal['packs'] as List)) {
+              if (item is String && item.trim().isNotEmpty) {
+                filesToRead.add(item.trim());
+              } else if (item is Map) {
+                final fn = (item['file'] ?? '').toString().trim();
+                if (fn.isNotEmpty) filesToRead.add(fn);
+              }
+            }
+          }
+        }
+
+        if (await packsDir.exists()) {
+          await for (final ent in packsDir.list(followLinks: false)) {
+            if (ent is File && ent.path.endsWith('.json') && !ent.path.endsWith('manifest.json')) {
+              filesToRead.add(ent.uri.pathSegments.last);
+            }
+          }
+        }
+
+        for (final fileName in filesToRead) {
+          final f = File('${packsDir.path}/$fileName');
+          if (!await f.exists()) continue;
+          final pj = jsonDecode(await f.readAsString());
+          if (pj is! Map) continue;
+          final packId = (pj['pack_id'] ?? pj['id'] ?? fileName.replaceAll('.json', '')).toString();
+          final existing = mergedById[packId];
+          final matiere = (pj['matiere'] ?? existing?.matiere ?? 'Maths').toString().trim();
+          final chapitre = (pj['chapitre'] ?? existing?.chapitre ?? packId).toString().trim();
+          final qs = pj['questions'];
+          final count = qs is List ? qs.length : (existing?.questionCount ?? 0);
+
+          mergedById[packId] = PackSummary(
+            packId: packId,
+            matiere: matiere.isEmpty ? 'Maths' : matiere,
+            chapitre: chapitre.isEmpty ? packId : chapitre,
+            questionCount: count,
+          );
+        }
+      } catch (e) {
+        debugPrint('LOCAL_PACKS_SUMMARY_ERR: $e');
+      }
+
+      if (mergedById.isNotEmpty) {
+        return mergedById.values.toList();
+      }
+
+      // 3. Fallback manifest distant si aucun pack local/asset
       final decoded = await _loadManifestJson();
       if (decoded == null) return const [];
       final packs = decoded['packs'];
@@ -232,33 +343,10 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
       final summaries = <PackSummary>[];
       for (final item in packs) {
-        if (item is String) {
-          final rawPack = await _httpGetText(item);
-          if (rawPack != null) {
-            final json = jsonDecode(rawPack);
-            if (json is Map<String, dynamic>) {
-              final packId = (json['pack_id'] ?? json['id'] ?? item).toString();
-              final matiere = (json['matiere'] ?? 'Maths').toString();
-              final chapitre = (json['chapitre'] ?? packId).toString();
-              final questions = json['questions'];
-              final count = questions is List ? questions.length : 0;
-              summaries.add(
-                PackSummary(
-                  packId: packId,
-                  matiere: matiere,
-                  chapitre: chapitre,
-                  questionCount: count,
-                ),
-              );
-            }
-          }
-          continue;
-        }
         if (item is! Map) continue;
         final fileName = (item['file'] ?? '').toString().trim();
         if (fileName.isEmpty) continue;
-        final packId =
-            (item['pack_id'] ?? fileName.replaceAll('.json', '')).toString();
+        final packId = (item['pack_id'] ?? fileName.replaceAll('.json', '')).toString();
         final matiere = (item['matiere'] ?? 'Maths').toString();
         final chapitre = (item['chapitre'] ?? packId).toString();
         final count = (item['count'] as num?)?.toInt() ?? 0;
@@ -272,8 +360,8 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
         );
       }
       return summaries;
-    } catch (e, st) {
-      debugPrint('MANIFEST_SUMMARY_ERR: $e\n$st');
+    } catch (e) {
+      debugPrint('MANIFEST_SUMMARY_ERR: $e');
       return const [];
     }
   }
@@ -358,8 +446,12 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
               results: _results,
               bestResults: _bestResults,
               useBestScore: _useBestScore,
-              initialManifestUrl: '$_packsBaseUrl/manifest.json',
-              onPacksUpdated: () => setState(() => _summariesFuture = _loadSummaries()),
+              initialManifestUrl: _packsBaseUrl,
+              onPacksUpdated: () {
+                final nextFuture = _loadSummaries();
+                if (!mounted) return;
+                setState(() { _summariesFuture = nextFuture; });
+              },
               onToggleUseBestScore: (v) => setState(() => _useBestScore = v),
               missedQuestionIds: _missedQuestionIds,
               onStartQuiz: (matiere, chapitre, {maxQuestions}) =>

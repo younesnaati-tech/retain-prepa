@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'settings_screen.dart';
+import 'models/pack_sort.dart';
+import 'widgets/pack_sort_bar.dart';
 
 class PackSummary {
   final String packId;
@@ -8,12 +10,18 @@ class PackSummary {
   final String chapitre;
   final int questionCount;
 
-  const PackSummary({
+    final int difficulty;
+  final DateTime? importedAt;
+  final int? chapterNumber;
+const PackSummary({
     required this.packId,
     required this.matiere,
     required this.chapitre,
     required this.questionCount,
-  });
+      this.difficulty = 0,
+    this.importedAt,
+    this.chapterNumber,
+});
 }
 
 class PackResult {
@@ -191,11 +199,6 @@ class HomeScreen extends StatelessWidget {
         .where((e) => !e.key.startsWith('all::') && e.value.total > 0)
         .map((e) => e.value)
         .toList();
-    final globalRatio = allResults.isEmpty
-        ? 0.0
-        : (allResults.fold<int>(0, (s, r) => s + r.score) /
-                allResults.fold<int>(0, (s, r) => s + r.total))
-            .clamp(0.0, 1.0);
 
     int tierFor(_MergedChapter item) {
       final matched = [
@@ -232,13 +235,13 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Retain MPSI · Accueil'),
+        title: const Text('Retain MPSI', maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis),
         actions: [
           if (missedQuestionIds.isNotEmpty)
             TextButton.icon(
               onPressed: onStartCatchup,
               icon: const Icon(Icons.replay),
-              label: Text('Rattrapage (${missedQuestionIds.length})'),
+              label: Text('Rev. (${missedQuestionIds.length})', maxLines: 1, softWrap: false),
             ),
           IconButton(
             icon: const Icon(Icons.settings),
@@ -318,13 +321,18 @@ class HomeScreen extends StatelessWidget {
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        allResults.isEmpty ? '—' : '${(globalRatio * 100).round()} %',
+                        grouped.isEmpty ? '—' : '${((completedChapters / grouped.length) * 100).round()} %',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  LinearProgressIndicator(value: allResults.isEmpty ? 0 : globalRatio),
+                  _SegmentedScoreBar(
+  correct: allResults.fold<int>(0, (s, r) => s + r.score),
+  wrong: allResults.fold<int>(0, (s, r) => s + (r.total - r.score).clamp(0, r.total)),
+  total: allResults.fold<int>(0, (s, r) => s + r.total),
+  height: 8,
+),
                 ],
               ),
             ),
@@ -366,26 +374,75 @@ class HomeScreen extends StatelessWidget {
                             ),
                             body: TabBarView(
                               children: [
-                                ListView.builder(
-                                  padding: const EdgeInsets.all(16),
-                                  itemCount: subjectChapters.length,
-                                  itemBuilder: (_, i) {
-                                    final item = subjectChapters[i];
-                                    final prog = progressFor(item);
-                                    return Card(
-                                      child: ListTile(
-                                        title: Text(item.chapitre),
-                                        subtitle: Text('${item.questionCount} questions · ${prog.statusLabel}'),
-                                        trailing: const Icon(Icons.play_arrow),
-                                        onTap: () {
-                                          Navigator.of(context).pop();
-                                          onStartQuiz(item.matiere, item.chapitre);
-                                        },
-                                      ),
+                                StatefulBuilder(
+                                builder: (tabCtx, setLocalState) {
+                                  final sortByMatiere = <String, PackSortOption>{
+                                    'Maths': const PackSortOption(by: PackSortBy.chapterNumber),
+                                    'Physique': const PackSortOption(by: PackSortBy.chapterNumber),
+                                  };
+                                  final opt = sortByMatiere[m] ?? const PackSortOption(by: PackSortBy.importedAt);
+                                  final packMetaByChapter = <String, PackSummary>{
+                                    for (final pk in packs)
+                                      if (_norm(pk.matiere) == _norm(m)) pk.chapitre: pk,
+                                  };
+                                  final sortItems = subjectChapters.map((g) {
+                                    final pk = packMetaByChapter[g.chapitre];
+                                    return PackSortItem(
+                                      packId: g.chapitre,
+                                      matiere: g.matiere,
+                                      chapitre: g.chapitre,
+                                      questionCount: g.questionCount,
+                                      difficulty: pk?.difficulty ?? 0,
+                                      importedAt: pk?.importedAt,
+                                      chapterNumber: pk?.chapterNumber,
+                                      successRatio: progressFor(g).avgRatio,
                                     );
-                                  },
-                                ),
-                                Padding(
+                                  }).toList();
+                                  final hasChapters = sortItems.any(
+                                    (it) => extractChapterNumber(it.chapitre, explicitNumber: it.chapterNumber) != null,
+                                  );
+                                  final sorted = sortPacks(sortItems, opt);
+                                  final groupByChap = {for (final g in subjectChapters) g.chapitre: g};
+                                  final orderedGroups = [
+                                    for (final s in sorted)
+                                      if (groupByChap[s.chapitre] != null) groupByChap[s.chapitre]!,
+                                  ];
+                                  return Column(
+                                    children: [
+                                      Material(
+                                        type: MaterialType.transparency,
+                                        child: PackSortBar(
+                                                                                option: opt,
+                                                                                hasAnyChapterNumber: hasChapters,
+                                                                                onChanged: (next) => setLocalState(() => sortByMatiere[m] = next),
+                                                                              ),
+                                      ),
+                                      Expanded(
+                                        child: ListView.builder(
+                                          padding: const EdgeInsets.all(16),
+                                          itemCount: orderedGroups.length,
+                                          itemBuilder: (_, i) {
+                                            final item = orderedGroups[i];
+                                            final prog = progressFor(item);
+                                            return Card(
+                                              child: ListTile(
+                                                title: Text(item.chapitre),
+                                                subtitle: Text('${item.questionCount} questions · ${prog.statusLabel}'),
+                                                trailing: const Icon(Icons.play_arrow),
+                                                onTap: () {
+                                                  Navigator.of(context).pop();
+                                                  onStartQuiz(item.matiere, item.chapitre);
+                                                },
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                              Padding(
                                   padding: const EdgeInsets.all(24),
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -499,9 +556,14 @@ class HomeScreen extends StatelessWidget {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${item.questionCount} questions ? $pctText'),
+                          Text('${item.questionCount} questions · $pctText'),
                           const SizedBox(height: 6),
-                          LinearProgressIndicator(value: prog.avgRatio ?? 0),
+                          _SegmentedScoreBar(
+  correct: prog.scoreSum,
+  wrong: prog.avgRatio == null ? 0 : (prog.totalSum - prog.scoreSum).clamp(0, prog.totalSum),
+  total: prog.totalSum > 0 ? prog.totalSum : item.questionCount,
+  height: 6,
+),
                         ],
                       ),
                       trailing: PopupMenuButton<String>(
@@ -534,6 +596,56 @@ class HomeScreen extends StatelessWidget {
               },
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _SegmentedScoreBar extends StatelessWidget {
+  const _SegmentedScoreBar({
+    required this.correct,
+    required this.wrong,
+    required this.total,
+this.height = 6,
+  });
+
+  final int correct;
+  final int wrong;
+  final int total;
+final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final neutralColor = isDark ? const Color(0xFF2A3244) : const Color(0xFFE2E8F0);
+    const greenColor = Color(0xFF22C55E);
+    const redColor = Color(0xFFEF4444);
+
+    if (total <= 0 || (correct <= 0 && wrong <= 0)) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(999),
+        child: Container(height: height, color: neutralColor),
+      );
+    }
+
+    final safeCorrect = correct.clamp(0, total);
+    final safeWrong = wrong.clamp(0, (total - safeCorrect).clamp(0, total));
+    final remaining = (total - safeCorrect - safeWrong).clamp(0, total);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(999),
+      child: SizedBox(
+        height: height,
+        child: Row(
+          children: [
+            if (safeCorrect > 0)
+              Expanded(flex: safeCorrect, child: Container(color: greenColor)),
+            if (safeWrong > 0)
+              Expanded(flex: safeWrong, child: Container(color: redColor)),
+            if (remaining > 0)
+              Expanded(flex: remaining, child: Container(color: neutralColor)),
+          ],
+        ),
       ),
     );
   }

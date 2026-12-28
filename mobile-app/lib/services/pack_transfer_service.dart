@@ -20,14 +20,14 @@ class PackTransferService {
     if (value.isEmpty) {
       value = defaultManifestUrl;
     }
-    value = value.replaceAll(RegExp(r'(manifest\.json)+$'), 'manifest.json');
+    value = value.replaceAll(RegExp(r'(?:/manifest\.json)+/?$', caseSensitive: false), '/manifest.json');
     final parsed = Uri.parse(value);
     if (parsed.host.isEmpty || (parsed.scheme != 'https' && parsed.scheme != 'http')) {
       throw FormatException('URL manifest invalide: $value');
     }
-    final cleanPath = parsed.path.endsWith('/manifest.json')
-        ? parsed.path
-        : '${parsed.path.replaceFirst(RegExp(r'/+$'), '')}/manifest.json';
+    var cleanPath = parsed.path.replaceAll(RegExp(r'(/manifest\.json)+/?$', caseSensitive: false), '');
+    cleanPath = cleanPath.replaceFirst(RegExp(r'/+$'), '');
+    cleanPath = '$cleanPath/manifest.json';
     return parsed.replace(path: cleanPath);
   }
 
@@ -114,17 +114,17 @@ class PackTransferService {
 Future _resolveIpv4ViaDohDetailed(String host) async {
   final endpoints = [
     {
-      'uri': Uri.parse('https://8.8.8.8/resolve?name=' + host + '&type=A'),
+      'uri': Uri.parse('https://8.8.8.8/resolve?name=$host&type=A'),
       'hostHeader': 'dns.google',
       'allowIpCert': true,
     },
     {
-      'uri': Uri.parse('https://1.1.1.1/dns-query?name=' + host + '&type=A'),
+      'uri': Uri.parse('https://1.1.1.1/dns-query?name=$host&type=A'),
       'hostHeader': 'cloudflare-dns.com',
       'allowIpCert': true,
     },
     {
-      'uri': Uri.parse('https://dns.google/resolve?name=' + host + '&type=A'),
+      'uri': Uri.parse('https://dns.google/resolve?name=$host&type=A'),
       'hostHeader': 'dns.google',
       'allowIpCert': false,
     },

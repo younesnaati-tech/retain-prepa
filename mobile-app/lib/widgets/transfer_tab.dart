@@ -7,7 +7,7 @@ class TransferTab extends StatefulWidget {
 
   const TransferTab({
     super.key,
-    this.initialManifestUrl = '',
+    this.initialManifestUrl = PackTransferService.defaultManifestUrl,
     this.onPacksUpdated,
   });
 
@@ -23,7 +23,10 @@ class _TransferTabState extends State<TransferTab> {
   @override
   void initState() {
     super.initState();
-    _urlController = TextEditingController(text: widget.initialManifestUrl);
+    final rawSeed = widget.initialManifestUrl.trim();
+    final isLocal = rawSeed.contains('127.0.0.1') || rawSeed.contains('localhost');
+    final seedUrl = (rawSeed.isEmpty || isLocal) ? 'https://github.com/younesnaati-tech/retain-prepa/releases/download/packs-latest/manifest.json' : rawSeed;
+    _urlController = TextEditingController(text: seedUrl);
   }
 
   @override
@@ -73,7 +76,7 @@ class _TransferTabState extends State<TransferTab> {
           enabled: !_isSyncing,
           decoration: const InputDecoration(
             labelText: 'URL du manifest.json',
-            hintText: 'https://.../manifest.json',
+            hintText: 'https://github.com/younesnaati-tech/retain-prepa/releases/download/packs-latest/manifest.json',
             border: OutlineInputBorder(),
           ),
         ),
