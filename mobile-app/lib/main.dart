@@ -1,6 +1,7 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:path_provider/path_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'data/asset_pack_store.dart';
@@ -29,11 +30,13 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   }
 
   Future<void> _loadProgress() async {
-    try {
-      final dir = await getApplicationDocumentsDirectory();
-      final resolved = '${dir.path}${Platform.pathSeparator}retain_mpsi_progress.json';
-      _progressStore = ProgressStore(resolved);
-    } catch (_) {}
+    if (!kIsWeb) {
+      try {
+        final dir = await getApplicationDocumentsDirectory();
+        final resolved = '${dir.path}${Platform.pathSeparator}retain_mpsi_progress.json';
+        _progressStore = ProgressStore(resolved);
+      } catch (_) {}
+    }
     final data = await _progressStore.loadRaw();
     final missedRaw = data['missed'];
     final resultsRaw = data['results'];
@@ -280,7 +283,8 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       } catch (_) {}
 
       // 2. Enrichir / fusionner avec le dossier OTA local (<documents>/packs)
-      try {
+      if (!kIsWeb) {
+        try {
         final docsDir = await getApplicationDocumentsDirectory();
         final packsDir = Directory('${docsDir.path}/packs');
         final localManifestFile = File('${packsDir.path}/manifest.json');
@@ -491,3 +495,5 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 );
   }
 }
+
+

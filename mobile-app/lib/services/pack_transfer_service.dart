@@ -1,8 +1,9 @@
-import 'dart:typed_data';
+﻿import 'dart:typed_data';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -69,6 +70,11 @@ class PackTransferService {
   }
 
   Future<int> syncPacks({void Function(String status)? onProgress}) async {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'La synchronisation OTA sur disque n\'est pas disponible sur le Web. Les packs sont embarques dans le build.',
+      );
+    }
     final dir = await _packsDir();
     final baseManifestUri = normalizeManifestUri(manifestUrl.toString());
     final manifest = await fetchRemoteManifest();
