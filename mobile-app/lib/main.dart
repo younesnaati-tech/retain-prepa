@@ -43,14 +43,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
     final missedRaw = data['missed'];
     final resultsRaw = data['results'];
     if (!mounted) return;
-    for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
     setState(() {
       if (rawHidden is List) {
         _hiddenPackIds
@@ -94,14 +86,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   }) async {
     final idsLower = packIds.map((e) => e.toLowerCase()).toSet();
     final fallbackKey = '${matiere.toLowerCase()}::${chapitre.toLowerCase()}';
-    for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
     setState(() {
       _bestResults.removeWhere((k, v) {
         final kl = k.toLowerCase();
@@ -166,14 +150,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
   Future<void> _restoreHiddenPacks() async {
     if (_hiddenPackIds.isEmpty) return;
-    for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
     setState(() {
       _hiddenPackIds.clear();
       _summariesFuture = _loadSummaries();
@@ -182,14 +158,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   }
 
   Future<void> _resetAllProgress() async {
-    for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
     setState(() {
       _results.clear();
       _bestResults.clear();
@@ -202,14 +170,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
     final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
     final resMap = (decoded['results'] as Map<String, dynamic>? ?? {});
     final missedList = (decoded['missed'] as List<dynamic>? ?? []);
-    for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
     setState(() {
       _results.clear();
       _bestResults.clear();
@@ -301,14 +261,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
     final targetLower = packId.toLowerCase();
     _hiddenPackIds.removeWhere((id) => id.toLowerCase() == targetLower);
     await _saveProgress();
-    if (!mounted) return;
-    for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
     if (!mounted) return;
     setState(() {
       _summariesFuture = _loadSummaries();
@@ -525,15 +477,7 @@ if (mergedById.isNotEmpty) {
             final isAllSubject = !catchup && (chapitre == null || chapitre.trim().isEmpty);
             final id = isAllSubject ? "all::$m" : (packId ?? "$m::$c");
 
-            for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
-    setState(() {
+            setState(() {
               _results[id] = PackResult(
                 packId: id,
                 matiere: m,
@@ -566,15 +510,7 @@ if (mergedById.isNotEmpty) {
                   .where((s) => s.isNotEmpty)
                   .toSet();
               if (!mounted) return;
-              for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
-    setState(() {
+              setState(() {
                 _missedQuestionIds
                   ..clear()
                   ..addAll(pendingIds);
@@ -609,15 +545,7 @@ if (mergedById.isNotEmpty) {
               onPacksUpdated: () {
                 final nextFuture = _loadSummaries();
                 if (!mounted) return;
-                for (final id in ids) {
-      try {
-        await _importedPackStore.deletePack(id);
-      } catch (e) {
-        debugPrint('DELETE_IMPORTED_PACK_ERR ($id): $e');
-      }
-    }
-    if (!mounted) return;
-    setState(() { _summariesFuture = nextFuture; });
+                setState(() { _summariesFuture = nextFuture; });
               },
               onToggleUseBestScore: (v) => setState(() => _useBestScore = v),
               missedQuestionIds: _missedQuestionIds,
