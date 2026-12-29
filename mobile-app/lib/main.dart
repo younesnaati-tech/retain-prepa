@@ -192,11 +192,13 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
   final AssetPackStore _store = AssetPackStore(
     assetPaths: const [
-      'assets/packs/mpsi-10948df05f.json',
       'assets/packs/mpsi-32c0db5774.json',
       'assets/packs/mpsi-3be05e96c9.json',
-      'assets/packs/mpsi-6d11bbb788.json',
-      'assets/packs/mpsi-b2e43a831e.json',
+      'assets/packs/mpsi-4793489aa2.json',
+      'assets/packs/mpsi-86230531cb.json',
+      'assets/packs/mpsi-892516c538.json',
+      'assets/packs/mpsi-8973fb8a23.json',
+      'assets/packs/mpsi-c52625006e.json',
     ],
     remoteBaseUrl: _packsBaseUrl,
   );
@@ -206,6 +208,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   String scopedQuestionId(String packId, Object rawId) => '$packId:$rawId';
 
   Future<String?> _httpGetText(String path) async {
+    if (kIsWeb) return null;
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 2);
     try {
       final req = await client.getUrl(Uri.parse('$_packsBaseUrl/$path'));
@@ -496,5 +499,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 );
   }
 }
+
 
 
