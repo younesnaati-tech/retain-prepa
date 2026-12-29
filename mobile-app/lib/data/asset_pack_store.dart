@@ -1,8 +1,9 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'models.dart';
+import 'imported_pack_store.dart';
 import 'pack_store.dart';
 
 class AssetPackStore implements PackStore {
@@ -87,6 +88,20 @@ class AssetPackStore implements PackStore {
       } catch (_) {
         // Ignore un asset absent ou mal forme en dev
       }
+    }
+
+    try {
+      final importedMaps = await ImportedPackStore().loadAllPacks();
+      for (final rawMap in importedMaps) {
+        try {
+          final pack = QCMPack.fromJson(Map<String, dynamic>.from(rawMap));
+          merged[pack.id] = pack;
+        } catch (e) {
+          debugPrint('STORE_IMPORTED_PACK_ERR: $e');
+        }
+      }
+    } catch (e) {
+      debugPrint('STORE_IMPORTED_ERR: $e');
     }
 
     if (merged.isNotEmpty) return merged.values.toList();
