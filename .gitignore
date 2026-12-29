@@ -33,3 +33,9 @@ mobile-app/windows/
 # Artefacts / caches locaux
 *.pyc
 .pytest_cache/
+
+# Archives locales et backups
+_backups/
+rag-engine/app/_backups/
+mobile-app/_bak_archive/
+mobile-app/assets/packs/_backups/
