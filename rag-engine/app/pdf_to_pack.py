@@ -218,6 +218,8 @@ def repair_latex_commands(text: str) -> str:
     text = re.sub(r"(?<!\\)\brac\{", r"\\frac{", text)
     text = re.sub(r"(?<!\\)\bext\{", r"\\text{", text)
     text = re.sub(r"(?<!\\)\bhicksim\b", r"\\thicksim", text)
+    text = re.sub(r"\\\\+['\u2019]([a-zA-Zà-öø-ÿ])", r"'\1", text)
+    text = text.replace("\x08", r"\b").replace("\x0c", r"\f")
     text = _MISSING_SLASH_RE.sub(r"\\\1", text)
     text = re.sub(r"\\displaystyle\s+", r"\\displaystyle ", text)
     return text

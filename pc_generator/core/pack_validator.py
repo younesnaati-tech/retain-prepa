@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import re
@@ -84,6 +84,8 @@ def validate_pack(
         )
 
     serialized = json.dumps(data, ensure_ascii=False)
+    if re.search(r"\\+['\u2019][a-zA-Zà-öø-ÿ]|[\x00-\x08\x0b\x0c\x0e-\x1f]", serialized):
+        errors.append("Echappement ou caractere de controle invalide detecte dans le pack.")
     mojibake_hits = len(MOJIBAKE_RE.findall(serialized))
     if mojibake_hits > 0:
         msg = f"Mojibake detecte ({mojibake_hits} occurrence(s))."

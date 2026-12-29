@@ -37,6 +37,19 @@ Règles strictes :
 - Chaque distracteur doit être plausible et mathématiquement distinct.
 """
 
+_INVALID_JSON_ESC_RE = re.compile(r'(?<!\\)\\(?![\\"/bfnrtu])')
+_BROKEN_FR_ESC_RE = re.compile(r"\\+['\u2019]([a-zA-Zà-öø-ÿ])")
+
+def _repair_json_escapes(raw: str) -> str:
+    cleaned = _BROKEN_FR_ESC_RE.sub(r"'\1", raw)
+    cleaned = cleaned.replace("\x08", r"\b").replace("\x0c", r"\f")
+    return _INVALID_JSON_ESC_RE.sub(r"\\\\", cleaned)
+
+def parse_llm_json(raw_json: str) -> dict:
+    try:
+        return json.loads(raw_json)
+    except json.JSONDecodeError:
+        return json.loads(_repair_json_escapes(raw_json))
 def call_local_llm(endpoint: str, model: str, prompt: str, timeout: int = 360) -> str:
     payload = {
         "model": model,
@@ -88,7 +101,7 @@ def main() -> None:
         )
         print(f"[chunk {c_idx}/{len(chunks)}] model={args.model} timeout={args.timeout}s...", flush=True)
         raw_json = call_local_llm(args.endpoint, args.model, user_prompt, timeout=args.timeout)
-        parsed = json.loads(raw_json)
+        parsed = parse_llm_json(raw_json)
         questions.extend(parsed.get("questions", []))
     deduped = []
     seen_enonces = set()
