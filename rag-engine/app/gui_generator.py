@@ -1,4 +1,4 @@
-﻿import json
+import json
 import math
 import queue
 import subprocess
@@ -145,6 +145,27 @@ def record_pack_history(pack_path: Path, *, matiere: str, chapitre: str, model: 
     }
     items = sorted(by_id.values(), key=lambda x: str(x.get("created_at", "")), reverse=True)
     HISTORY_PATH.write_text(json.dumps({"updated_at": now_iso, "items": items}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def ask_extend_timeout_gui(win, current_timeout: int, step_seconds: int = 300) -> bool:
+    if win is None:
+        return False
+    done = threading.Event()
+    decision = {"extend": False}
+
+    def _ask():
+        try:
+            msg = (
+                f"Le delai de {current_timeout} s a ete depasse.\n\n"
+                f"Voulez-vous continuer malgre tout et rajouter {step_seconds} s "
+                f"(nouveau total : {current_timeout + step_seconds} s) ?"
+            )
+            decision["extend"] = bool(messagebox.askyesno("Timeout depasse", msg, parent=win))
+        finally:
+            done.set()
+
+    win.after(0, _ask)
+    done.wait()
+    return decision["extend"]
 class QcmGui(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
@@ -325,13 +346,44 @@ class QcmGui(tk.Tk):
                         env={**__import__('os').environ, 'PYTHONUNBUFFERED': '1'},
                     )
                     self.current_proc = proc
-                    if proc.stdout:
-                        for line in proc.stdout:
-                            if getattr(self, "stop_event", None) and self.stop_event.is_set():
-                                proc.terminate()
-                                break
-                            self.log_queue.put(line.rstrip())
-                    rc = proc.wait()
+                    import time
+                    timeout_limit = 300.0
+                    start_ts = time.monotonic()
+
+                    def _reader():
+                        if not proc.stdout:
+                            return
+                        for _line in proc.stdout:
+                            self.log_queue.put(_line.rstrip())
+
+                    reader_t = threading.Thread(target=_reader, daemon=True)
+                    reader_t.start()
+
+                    while True:
+                        if getattr(self, "stop_event", None) and self.stop_event.is_set():
+                            proc.terminate()
+                            break
+                        elapsed = time.monotonic() - start_ts
+                        remaining = timeout_limit - elapsed
+                        if remaining <= 0:
+                            used_sec = int(round(elapsed))
+                            step_sec = max(300, used_sec)
+                            self.log_queue.put(f"[TIMEOUT] Delai de {int(timeout_limit)} s atteint ({used_sec} s ecoules).")
+                            if ask_extend_timeout_gui(self, int(timeout_limit), step_seconds=step_sec):
+                                timeout_limit += step_sec
+                                self.log_queue.put(f"[TIMEOUT] Prolongation acceptee : nouveau plafond {int(timeout_limit)} s.")
+                                continue
+                            proc.terminate()
+                            self.log_queue.put("[TIMEOUT] Arret demande par l'utilisateur.")
+                            break
+                        try:
+                            proc.wait(timeout=min(remaining, 0.5))
+                            break
+                        except subprocess.TimeoutExpired:
+                            continue
+
+                    reader_t.join(timeout=2.0)
+                    rc = proc.returncode if proc.returncode is not None else proc.wait()
                     self.current_proc = None
                     self.log_queue.put(f"[EXIT] {pdf_path.name} -> code {rc}")
                     self._set_progress((idx + 1) * 100.0, total_steps)
