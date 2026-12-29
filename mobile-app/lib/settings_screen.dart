@@ -264,104 +264,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: const Text('Purger aussi les erreurs de rattrapage du chapitre'),
             contentPadding: EdgeInsets.zero,
           ),
-          if (widget.onDeletePacks != null && widget.packs.isNotEmpty) ...[
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            'Supprimer des QCM au choix',
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            setState(() {
-                              if (_selectedPackIds.length == widget.packs.length) {
-                                _selectedPackIds.clear();
-                              } else {
-                                _selectedPackIds
-                                  ..clear()
-                                  ..addAll(widget.packs.map((p) => p.packId));
-                              }
-                            });
-                          },
-                          child: Text(_selectedPackIds.length == widget.packs.length ? 'Tout désélectionner' : 'Tout sélectionner'),
-                        ),
-                      ],
-                    ),
-                    CheckboxListTile(
-                      value: _deleteAlsoProgress,
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Effacer aussi la progression et les erreurs liées'),
-                      onChanged: (v) => setState(() => _deleteAlsoProgress = v ?? true),
-                    ),
-                    for (final p in widget.packs)
-                      CheckboxListTile(
-                        value: _selectedPackIds.contains(p.packId),
-                        dense: true,
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(' — '),
-                        subtitle: Text(' questions ()'),
-                        onChanged: (checked) {
-                          setState(() {
-                            if (checked == true) {
-                              _selectedPackIds.add(p.packId);
-                            } else {
-                              _selectedPackIds.remove(p.packId);
-                            }
-                          });
-                        },
-                      ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        FilledButton.icon(
-                          icon: const Icon(Icons.delete_outline),
-                          label: Text('Supprimer ()'),
-                          onPressed: _selectedPackIds.isEmpty
-                              ? null
-                              : () async {
-                                  final ok = await _confirm(
-                                    'Supprimer des QCM',
-                                    'Masquer  pack(s) sélectionné(s) ?',
-                                  );
-                                  if (!ok) return;
-                                  final ids = _selectedPackIds.toList();
-                                  await _runBusy(
-                                    () => widget.onDeletePacks!(ids, clearProgress: _deleteAlsoProgress),
-                                    ' pack(s) supprimé(s).',
-                                  );
-                                  if (mounted) setState(() => _selectedPackIds.clear());
-                                },
-                        ),
-                        if (widget.hiddenPackCount > 0 && widget.onRestoreHiddenPacks != null)
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.restore),
-                            label: Text('Restaurer ()'),
-                            onPressed: () async {
-                              await _runBusy(
-                                widget.onRestoreHiddenPacks!,
-                                'Packs masqués restaurés.',
-                              );
-                            },
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
           for (final c in widget.chapters) ...[
             Builder(
               builder: (_) {
@@ -387,6 +289,131 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
           ],
+          const SizedBox(height: 16),
+          if (widget.onDeletePacks != null && widget.packs.isNotEmpty) ...[
+            Card(
+              margin: EdgeInsets.zero,
+              child: ExpansionTile(
+                initiallyExpanded: false,
+                leading: const Icon(Icons.visibility_off_outlined),
+                title: const Text('Masquer des packs (QCM au choix)'),
+                subtitle: Text(
+                  widget.hiddenPackCount > 0
+                      ? '${widget.packs.length} visibles · ${widget.hiddenPackCount} masqué(s)'
+                      : '${widget.packs.length} pack(s) disponible(s)',
+                ),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: CheckboxListTile(
+                                value: _deleteAlsoProgress,
+                                dense: true,
+                                controlAffinity: ListTileControlAffinity.leading,
+                                contentPadding: EdgeInsets.zero,
+                                title: const Text('Effacer la progression liée'),
+                                onChanged: (v) => setState(() => _deleteAlsoProgress = v ?? true),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                setState(() {
+                                  if (_selectedPackIds.length == widget.packs.length) {
+                                    _selectedPackIds.clear();
+                                  } else {
+                                    _selectedPackIds
+                                      ..clear()
+                                      ..addAll(widget.packs.map((p) => p.packId));
+                                  }
+                                });
+                              },
+                              child: Text(
+                                _selectedPackIds.length == widget.packs.length
+                                    ? 'Aucun'
+                                    : 'Tout',
+                              ),
+                            ),
+                          ],
+                        ),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 240),
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: widget.packs.length,
+                            itemBuilder: (_, idx) {
+                              final p = widget.packs[idx];
+                              final checked = _selectedPackIds.contains(p.packId);
+                              return CheckboxListTile(
+                                value: checked,
+                                dense: true,
+                                contentPadding: EdgeInsets.zero,
+                                title: Text(' · '),
+                                subtitle: Text(' Q · '),
+                                onChanged: (v) {
+                                  setState(() {
+                                    if (v == true) {
+                                      _selectedPackIds.add(p.packId);
+                                    } else {
+                                      _selectedPackIds.remove(p.packId);
+                                    }
+                                  });
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            FilledButton.tonalIcon(
+                              icon: const Icon(Icons.visibility_off),
+                              label: Text('Masquer ()'),
+                              onPressed: (_busy || _selectedPackIds.isEmpty)
+                                  ? null
+                                  : () async {
+                                      final ok = await _confirm(
+                                        'Masquer des packs',
+                                        'Masquer  pack(s) sélectionné(s) ?',
+                                      );
+                                      if (!ok) return;
+                                      final ids = _selectedPackIds.toList();
+                                      await _runBusy(
+                                        () => widget.onDeletePacks!(ids, clearProgress: _deleteAlsoProgress),
+                                        ' pack(s) masqué(s).',
+                                      );
+                                      if (mounted) setState(() => _selectedPackIds.clear());
+                                    },
+                            ),
+                            if (widget.hiddenPackCount > 0 && widget.onRestoreHiddenPacks != null)
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.restore),
+                                label: Text('Restaurer ()'),
+                                onPressed: _busy
+                                    ? null
+                                    : () async {
+                                        await _runBusy(
+                                          widget.onRestoreHiddenPacks!,
+                                          'Packs masqués restaurés.',
+                                        );
+                                      },
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ],
         ],
             ),
             TransferTab(
@@ -399,6 +426,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
+
+
+
+
+
+
+
 
 
 
