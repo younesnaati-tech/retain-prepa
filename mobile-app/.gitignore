@@ -1,0 +1,22 @@
+﻿
+# Local backups & tooling
+assets/packs/_bak/
+*.bak
+# Flutter / Dart
+.dart_tool/
+build/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Local backups & tooling
+assets/packs/_bak/
+*.bak
+
+*.bak*
+assets/packs/_backups/
+
+*.bak*
+assets/packs/_backups/
+
+_bak_archive/
