@@ -39,3 +39,14 @@ _backups/
 rag-engine/app/_backups/
 mobile-app/_bak_archive/
 mobile-app/assets/packs/_backups/
+# Flutter / mobile-app generated & platform scaffolding
+mobile-app/.dart_tool/
+mobile-app/build/
+mobile-app/.flutter-plugins
+mobile-app/.flutter-plugins-dependencies
+mobile-app/.packages
+mobile-app/.github/
+mobile-app/android/
+mobile-app/ios/
+mobile-app/*.iml
+mobile-app/android/*.iml
