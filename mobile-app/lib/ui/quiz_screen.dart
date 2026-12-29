@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
 
@@ -424,6 +424,28 @@ class _QuizScreenState extends State<QuizScreen> {
   String _qKey(Question q, int fallbackIdx) => '${q.id}::$fallbackIdx';
 
 
+
+  void _flushOnExit() {
+    if (_reportedFinished || _answeredCount <= 0 || _questions.isEmpty) return;
+    _reportedFinished = true;
+    final missedIds = _missed
+        .map((m) => m.questionHash.isNotEmpty ? m.questionHash : '${m.id}')
+        .toList();
+    widget.onSessionFinished?.call(
+      _resolvedPackId,
+      _resolvedMatiere,
+      _resolvedChapitre,
+      _score,
+      _answeredCount,
+      missedIds,
+    );
+  }
+
+  @override
+  void dispose() {
+    _flushOnExit();
+    super.dispose();
+  }
 
   void _rebuildChoiceOrders(List<Question> qs, {bool newSeed = false}) {
 
@@ -1319,3 +1341,4 @@ class _QuizSegmentedBar extends StatelessWidget {
     );
   }
 }
+
