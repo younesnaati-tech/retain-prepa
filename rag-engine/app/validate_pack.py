@@ -15,6 +15,30 @@ _FLATTENED_SUM_RE = re.compile(r"(?<!\w)[XY]\s+[a-zA-Z0-9_]+\s*∈\s*[a-zA-Z0-9_
 def _canon_q(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").replace("\u00a0", " ").strip().lower())
 
+# --- OCR_ARTIFACT_GATE_START ---
+def check_ocr_and_latex_artifacts(pack: dict) -> list:
+    issues = []
+    bad_tokens = ("Ø\\", "υ(", "Ø\\mathbb")
+    for qi, q in enumerate(pack.get("questions", [])):
+        for field in ("enonce", "explication", "points_cles_pieges"):
+            val = q.get(field) or ""
+            if any(tok in val for tok in bad_tokens):
+                issues.append({
+                    "level": "ERROR",
+                    "code": "OCR_ARTIFACT",
+                    "question_index": qi,
+                    "message": f"{field}: artefact OCR detecte",
+                })
+            if val.count("$") % 2 != 0:
+                issues.append({
+                    "level": "WARN",
+                    "code": "LATEX_UNBALANCED_DOLLAR",
+                    "question_index": qi,
+                    "message": f"{field}: nombre impair de '$'",
+                })
+    return issues
+# --- OCR_ARTIFACT_GATE_END ---
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     check_hash = "--check-hash" in sys.argv[1:]
@@ -66,6 +90,21 @@ def main() -> int:
             return 1
         seen_q.add(key)
 
+    artifact_issues = check_ocr_and_latex_artifacts(data)
+    has_artifact_error = False
+    for issue in artifact_issues:
+        lvl = issue.get("level", "WARN")
+        qi = issue.get("question_index", "?")
+        code = issue.get("code", "ARTIFACT")
+        msg = issue.get("message", "")
+        if lvl == "ERROR":
+            has_artifact_error = True
+            print(f"[ERR] Q#{qi} [{code}]: {msg}")
+        else:
+            print(f"[WARN] Q#{qi} [{code}]: {msg}")
+    if has_artifact_error:
+        return 1
+
     print(f"[OK] {path.name} valide ({len(questions)} questions).")
     return 0
 
@@ -73,27 +112,3 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-
-# --- OCR_ARTIFACT_GATE_START ---
-def check_ocr_and_latex_artifacts(pack: dict) -> list:
-    issues = []
-    bad_tokens = ("Ø\\", "υ(", "Ø\\mathbb")
-    for qi, q in enumerate(pack.get("questions", [])):
-        for field in ("enonce", "explication", "points_cles_pieges"):
-            val = q.get(field) or ""
-            if any(tok in val for tok in bad_tokens):
-                issues.append({
-                    "level": "ERROR",
-                    "code": "OCR_ARTIFACT",
-                    "question_index": qi,
-                    "message": f"{field}: artefact OCR detecte",
-                })
-            if val.count("$") % 2 != 0:
-                issues.append({
-                    "level": "WARN",
-                    "code": "LATEX_UNBALANCED_DOLLAR",
-                    "question_index": qi,
-                    "message": f"{field}: nombre impair de '$'",
-                })
-    return issues
-# --- OCR_ARTIFACT_GATE_END ---

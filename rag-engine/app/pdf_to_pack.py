@@ -387,8 +387,25 @@ def reject_reason(q: object) -> str | None:
     q["choix"] = repaired_choices
     return None
 
+# --- SANITIZE_PDF_TEXT_START ---
+import unicodedata as _unicodedata
+
+_OCR_FIXES = (
+    (r"Ø\\mathbb\{R\}", r"\\mathbb{R}"),
+    (r"Ø(?=\\)", ""),
+    (r"υ\s*\(", r"\\lfloor "),
+)
+
+def sanitize_pdf_text(text: str) -> str:
+    s = _unicodedata.normalize("NFKC", text or "")
+    for pattern, repl in _OCR_FIXES:
+        s = re.sub(pattern, repl, s)
+    s = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", s)
+    return s
+# --- SANITIZE_PDF_TEXT_END ---
+
 def _clean_page_text(raw: str) -> str:
-    txt = (raw or "").replace("\u00a0", " ").replace("\r", "\n")
+    txt = sanitize_pdf_text(raw or "").replace("\u00a0", " ").replace("\r", "\n")
     lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in txt.splitlines()]
     lines = [ln for ln in lines if ln and not re.fullmatch(r"[-–—_=*·•]{3,}", ln)]
     return "\n".join(lines)
@@ -655,20 +672,3 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-
-# --- SANITIZE_PDF_TEXT_START ---
-import unicodedata as _unicodedata
-
-_OCR_FIXES = (
-    (r"Ø\\mathbb\{R\}", r"\\mathbb{R}"),
-    (r"Ø(?=\\)", ""),
-    (r"υ\s*\(", r"\\lfloor "),
-)
-
-def sanitize_pdf_text(text: str) -> str:
-    s = _unicodedata.normalize("NFKC", text or "")
-    for pattern, repl in _OCR_FIXES:
-        s = re.sub(pattern, repl, s)
-    s = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", s)
-    return s
-# --- SANITIZE_PDF_TEXT_END ---
