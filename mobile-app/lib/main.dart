@@ -330,8 +330,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
             chapitre: chapitre.isEmpty ? packId : chapitre,
             questionCount: count,
           );
-        }
-      } catch (e) {
+              } catch (e) {
         debugPrint('LOCAL_PACKS_SUMMARY_ERR: $e');
       }
 
@@ -495,5 +494,6 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 );
   }
 }
+
 
 
