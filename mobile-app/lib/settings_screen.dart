@@ -1,4 +1,6 @@
-﻿import 'dart:convert';
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'home_screen.dart';
 import 'widgets/transfer_tab.dart';
@@ -29,6 +31,7 @@ class SettingsScreen extends StatefulWidget {
   final Future<void> Function() onResetAll;
   final String Function() exportProgressJson;
   final Future<void> Function(String rawJson) onImportProgressJson;
+  final Future<void> Function(String rawJson)? onImportPackJson;
   final bool useBestScore;
   final ValueChanged<bool>? onToggleUseBestScore;
   final String initialManifestUrl;
@@ -48,6 +51,7 @@ class SettingsScreen extends StatefulWidget {
     required this.onResetAll,
     required this.exportProgressJson,
     required this.onImportProgressJson,
+    this.onImportPackJson,
     this.useBestScore = true,
     this.onToggleUseBestScore,
     this.initialManifestUrl = '',
@@ -120,6 +124,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }, 'Progression de la sélection supprimée.');
   }
 
+  Future<void> _pickAndImportPackJson() async {
+    if (widget.onImportPackJson == null || _busy) return;
+    final files = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const ['json'],
+    );
+    if (files.isEmpty) return;
+    final file = files.first;
+    final Uint8List bytes = await file.xFile.readAsBytes();
+    if (bytes.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Impossible de lire le fichier JSON (fichier vide).')),
+      );
+      return;
+    }
+    try {
+      final rawJson = utf8.decode(bytes);
+      await _runBusy(() => widget.onImportPackJson!(rawJson), 'Pack JSON importe.');
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Import pack impossible : $e')),
+      );
+    }
+  }
   Future<void> _openImportDialog() async {
     final controller = TextEditingController(text: widget.exportProgressJson());
     final raw = await showDialog<String>(
@@ -182,6 +212,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Card(
             child: ListTile(
               title: const Text('Résumé des données'),
+              trailing: widget.onImportPackJson == null
+                  ? null
+                  : FilledButton.tonalIcon(
+                      onPressed: _busy ? null : _pickAndImportPackJson,
+                      icon: const Icon(Icons.upload_file),
+                      label: const Text('Importer pack'),
+                    ),
               subtitle: Text(
                 '${widget.packs.length} packs · $totalQuestions questions · $completedResults résultat(s) · ${widget.missedQuestionIds.length} en rattrapage',
               ),

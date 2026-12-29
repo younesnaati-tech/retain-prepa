@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'settings_screen.dart';
 import 'models/pack_sort.dart';
@@ -94,6 +94,7 @@ class HomeScreen extends StatelessWidget {
   final Future<void> Function() onClearMissedOnly;
   final Future<void> Function() onResetAll;
   final Future<void> Function(String rawJson) onImportProgressJson;
+  final Future<void> Function(String rawJson)? onImportPackJson;
   final int hiddenPackCount;
   final Future<void> Function(List<String> packIds, {bool clearProgress})? onDeletePacks;
   final Future<void> Function()? onRestoreHiddenPacks;
@@ -114,6 +115,7 @@ class HomeScreen extends StatelessWidget {
     required this.onClearMissedOnly,
     required this.onResetAll,
     required this.onImportProgressJson,
+    this.onImportPackJson,
     this.hiddenPackCount = 0,
     this.onDeletePacks,
     this.onRestoreHiddenPacks,
@@ -301,6 +303,7 @@ class HomeScreen extends StatelessWidget {
                     onResetAll: onResetAll,
                     exportProgressJson: exportJson,
                     onImportProgressJson: onImportProgressJson,
+                    onImportPackJson: onImportPackJson,
                     hiddenPackCount: hiddenPackCount,
                     onDeletePacks: onDeletePacks,
                     onRestoreHiddenPacks: onRestoreHiddenPacks,

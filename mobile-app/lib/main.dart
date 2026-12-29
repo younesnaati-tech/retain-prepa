@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -9,6 +9,7 @@ import 'home_screen.dart';
 import 'theme/app_theme.dart';
 import 'ui/quiz_screen.dart';
 import 'data/progress_store.dart';
+import 'data/imported_pack_store.dart';
 import 'data/review_queue_store.dart';
 
 void main() {
@@ -245,6 +246,18 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
   late Future<List<PackSummary>> _summariesFuture = _loadSummaries();
   final Set<String> _hiddenPackIds = <String>{};
+  final ImportedPackStore _importedPackStore = ImportedPackStore();
+
+  Future<void> _importPackJson(String rawJson) async {
+    final packId = await _importedPackStore.savePackJson(rawJson);
+    final targetLower = packId.toLowerCase();
+    _hiddenPackIds.removeWhere((id) => id.toLowerCase() == targetLower);
+    await _saveProgress();
+    if (!mounted) return;
+    setState(() {
+      _summariesFuture = _loadSummaries();
+    });
+  }
 
   String scopedQuestionId(String packId, Object rawId) => '$packId:$rawId';
 
@@ -380,7 +393,29 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       }
       }
 
-      if (mergedById.isNotEmpty) {
+            // 2b. Fusionner les packs JSON importes (Web + Android) avant filtrage _hiddenPackIds
+      try {
+        final importedPacks = await _importedPackStore.loadAllPacks();
+        for (final pj in importedPacks) {
+          final packId = (pj['pack_id'] ?? pj['id'] ?? '').toString().trim();
+          if (packId.isEmpty) continue;
+          final existing = mergedById[packId];
+          final matiereRaw = (pj['matiere'] ?? existing?.matiere ?? 'Maths').toString().trim();
+          final chapitreRaw = (pj['chapitre'] ?? existing?.chapitre ?? packId).toString().trim();
+          final qs = pj['questions'];
+          final count = qs is List ? qs.length : (existing?.questionCount ?? 0);
+          mergedById[packId] = PackSummary(
+            packId: packId,
+            matiere: matiereRaw.isEmpty ? 'Maths' : matiereRaw,
+            chapitre: chapitreRaw.isEmpty ? packId : chapitreRaw,
+            questionCount: count,
+          );
+        }
+      } catch (e) {
+        debugPrint('IMPORTED_PACKS_SUMMARY_ERR: ');
+      }
+
+if (mergedById.isNotEmpty) {
         if (_hiddenPackIds.isNotEmpty) {
         final hiddenLower = _hiddenPackIds.map((e) => e.toLowerCase()).toSet(); mergedById.removeWhere((k, _) => _hiddenPackIds.contains(k) || hiddenLower.contains(k.toLowerCase()));
       }
@@ -513,6 +548,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
               onClearMissedOnly: _clearMissedOnly,
               onResetAll: _resetAllProgress,
               onImportProgressJson: _importProgressJson,
+            onImportPackJson: _importPackJson,
               hiddenPackCount: _hiddenPackIds.length,
               onDeletePacks: _deletePacks,
               onRestoreHiddenPacks: _restoreHiddenPacks,
