@@ -38,10 +38,16 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       } catch (_) {}
     }
     final data = await _progressStore.loadRaw();
+    final rawHidden = data['hiddenPackIds'];
     final missedRaw = data['missed'];
     final resultsRaw = data['results'];
     if (!mounted) return;
     setState(() {
+      if (rawHidden is List) {
+        _hiddenPackIds
+          ..clear()
+          ..addAll(rawHidden.map((e) => e.toString().trim()).where((e) => e.isNotEmpty));
+      }
       if (missedRaw is List) {
         _missedQuestionIds
           ..clear()
@@ -376,7 +382,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 
       if (mergedById.isNotEmpty) {
         if (_hiddenPackIds.isNotEmpty) {
-        mergedById.removeWhere((k, _) => _hiddenPackIds.contains(k));
+        final hiddenLower = _hiddenPackIds.map((e) => e.toLowerCase()).toSet(); mergedById.removeWhere((k, _) => _hiddenPackIds.contains(k) || hiddenLower.contains(k.toLowerCase()));
       }
       return mergedById.values.toList();
       }
