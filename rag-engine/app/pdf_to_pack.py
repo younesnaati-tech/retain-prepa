@@ -654,3 +654,21 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# --- SANITIZE_PDF_TEXT_START ---
+import unicodedata as _unicodedata
+
+_OCR_FIXES = (
+    (r"Ø\\mathbb\{R\}", r"\\mathbb{R}"),
+    (r"Ø(?=\\)", ""),
+    (r"υ\s*\(", r"\\lfloor "),
+)
+
+def sanitize_pdf_text(text: str) -> str:
+    s = _unicodedata.normalize("NFKC", text or "")
+    for pattern, repl in _OCR_FIXES:
+        s = re.sub(pattern, repl, s)
+    s = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", s)
+    return s
+# --- SANITIZE_PDF_TEXT_END ---
