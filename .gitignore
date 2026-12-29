@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 venv/
 .venv/
@@ -21,3 +21,15 @@ rag-engine/packs_out/
 ota_release/
 quarantine_packs/
 rag-engine/app/pack_history.json
+
+# Archives locales de packs
+mobile-app/assets/_archive_packs/
+
+# Dossiers de cibles Flutter non utilises sur le depot principal
+mobile-app/linux/
+mobile-app/macos/
+mobile-app/windows/
+
+# Artefacts / caches locaux
+*.pyc
+.pytest_cache/
