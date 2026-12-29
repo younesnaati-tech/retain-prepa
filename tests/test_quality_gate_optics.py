@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import inspect
 import sys
@@ -87,3 +87,16 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+import unittest
+
+
+class TestQualityGateOptics(unittest.TestCase):
+    def test_descartes_plus_sign_rejected_case(self) -> None:
+        test_descartes_plus_sign_rejected()
+
+    def test_missing_overline_warns_but_passes_case(self) -> None:
+        test_missing_overline_warns_but_passes()
+
+    def test_valid_overline_and_dedup_case(self) -> None:
+        test_valid_overline_and_dedup()
