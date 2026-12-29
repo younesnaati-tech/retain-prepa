@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'settings_screen.dart';
 import 'models/pack_sort.dart';
@@ -358,6 +358,10 @@ class HomeScreen extends StatelessWidget {
                     final totalQ = packs
                         .where((pk) => _norm(pk.matiere) == _norm(m))
                         .fold<int>(0, (s, pk) => s + pk.questionCount);
+                    final sortByMatiere = <String, PackSortOption>{
+                      'Maths': const PackSortOption(by: PackSortBy.chapterNumber),
+                      'Physique': const PackSortOption(by: PackSortBy.chapterNumber),
+                    };
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => DefaultTabController(
@@ -376,10 +380,6 @@ class HomeScreen extends StatelessWidget {
                               children: [
                                 StatefulBuilder(
                                 builder: (tabCtx, setLocalState) {
-                                  final sortByMatiere = <String, PackSortOption>{
-                                    'Maths': const PackSortOption(by: PackSortBy.chapterNumber),
-                                    'Physique': const PackSortOption(by: PackSortBy.chapterNumber),
-                                  };
                                   final opt = sortByMatiere[m] ?? const PackSortOption(by: PackSortBy.importedAt);
                                   final packMetaByChapter = <String, PackSummary>{
                                     for (final pk in packs)
@@ -650,3 +650,4 @@ final double height;
     );
   }
 }
+
