@@ -592,10 +592,41 @@ class HomeScreen extends StatelessWidget {
                             if (ok == true) {
                               await onResetChapter(item.packIds, item.matiere, item.chapitre, clearMissed: true);
                             }
+                          } else if (val == 'delete' && onDeletePacks != null) {
+                            final ok = await showDialog<bool>(
+                              context: context,
+                              builder: (ctx) => AlertDialog(
+                                title: const Text('Supprimer ce QCM ?'),
+                                content: Text('« ${item.matiere} · ${item.chapitre} » sera masque de la liste et sa progression associee sera retiree. Tu pourras le restaurer dans Reglages.'),
+                                actions: [
+                                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+                                  FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Supprimer')),
+                                ],
+                              ),
+                            );
+                            if (ok == true) {
+                              await onDeletePacks!(item.packIds, clearProgress: true);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('QCM supprime : ${item.chapitre}')),
+                                );
+                              }
+                            }
                           }
                         },
-                        itemBuilder: (_) => const [
+                        itemBuilder: (_) => [
                           PopupMenuItem(value: 'reset', child: Text('Supprimer la progression')),
+                          if (onDeletePacks != null)
+                                                        PopupMenuItem<String>(
+                              value: 'delete',
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.delete_outline, size: 20),
+                                  const SizedBox(width: 12),
+                                  const Text('Supprimer ce QCM'),
+                                ],
+                              ),
+                            ),
                         ],
                       ),
                       onTap: () => onStartQuiz(item.matiere, item.chapitre),
@@ -659,5 +690,4 @@ final double height;
     );
   }
 }
-
 

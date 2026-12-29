@@ -59,6 +59,7 @@ class QuizScreen extends StatefulWidget {
     this.shuffleChoices = true,
 
     this.maxQuestions,
+    this.onDeletePacks,
 
   });
 
@@ -85,6 +86,7 @@ class QuizScreen extends StatefulWidget {
   final bool shuffleChoices;
 
   final int? maxQuestions;
+  final Future<void> Function(List<String> packIds, {bool clearProgress})? onDeletePacks;
 
 
 
@@ -632,6 +634,28 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
 
         actions: [
+          if (_resolvedPackId != null && widget.onDeletePacks != null)
+            IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: 'Supprimer ce QCM',
+              onPressed: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: const Text('Supprimer ce QCM ?'),
+                    content: const Text('Ce QCM sera masque de la liste et sa progression associee sera retiree.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+                      FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Supprimer')),
+                    ],
+                  ),
+                );
+                if (ok != true) return;
+                await widget.onDeletePacks!([_resolvedPackId!], clearProgress: true);
+                if (!context.mounted) return;
+                Navigator.of(context).pop(true);
+              },
+            ),
 
           IconButton(
 
