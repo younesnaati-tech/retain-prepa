@@ -94,6 +94,9 @@ class HomeScreen extends StatelessWidget {
   final Future<void> Function() onClearMissedOnly;
   final Future<void> Function() onResetAll;
   final Future<void> Function(String rawJson) onImportProgressJson;
+  final int hiddenPackCount;
+  final Future<void> Function(List<String> packIds, {bool clearProgress})? onDeletePacks;
+  final Future<void> Function()? onRestoreHiddenPacks;
 
   const HomeScreen({
     super.key,
@@ -111,6 +114,9 @@ class HomeScreen extends StatelessWidget {
     required this.onClearMissedOnly,
     required this.onResetAll,
     required this.onImportProgressJson,
+    this.hiddenPackCount = 0,
+    this.onDeletePacks,
+    this.onRestoreHiddenPacks,
   });
 
   String _norm(String s) => s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
@@ -295,6 +301,9 @@ class HomeScreen extends StatelessWidget {
                     onResetAll: onResetAll,
                     exportProgressJson: exportJson,
                     onImportProgressJson: onImportProgressJson,
+                    hiddenPackCount: hiddenPackCount,
+                    onDeletePacks: onDeletePacks,
+                    onRestoreHiddenPacks: onRestoreHiddenPacks,
                     useBestScore: useBestScore,
                     onToggleUseBestScore: onToggleUseBestScore,
                   ),
@@ -650,4 +659,5 @@ final double height;
     );
   }
 }
+
 

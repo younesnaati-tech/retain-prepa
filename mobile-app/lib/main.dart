@@ -109,6 +109,39 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
     await _saveProgress();
   }
 
+  Future<void> _deletePacks(List<String> packIds, {bool clearProgress = true}) async {
+    final ids = packIds.map((e) => e.trim()).where((e) => e.isNotEmpty).toSet();
+    if (ids.isEmpty) return;
+    final idsLower = ids.map((e) => e.toLowerCase()).toSet();
+    setState(() {
+      _hiddenPackIds.addAll(ids);
+      if (clearProgress) {
+        _results.removeWhere((k, v) =>
+          ids.contains(k) ||
+          idsLower.contains(k.toLowerCase()) ||
+          ids.contains(v.packId) ||
+          idsLower.contains(v.packId.toLowerCase())
+        );
+        _missedQuestionIds.removeWhere((qid) {
+          final idx = qid.indexOf(':');
+          if (idx <= 0) return false;
+          return idsLower.contains(qid.substring(0, idx).toLowerCase());
+        });
+      }
+      _summariesFuture = _loadSummaries();
+    });
+    await _saveProgress();
+  }
+
+  Future<void> _restoreHiddenPacks() async {
+    if (_hiddenPackIds.isEmpty) return;
+    setState(() {
+      _hiddenPackIds.clear();
+      _summariesFuture = _loadSummaries();
+    });
+    await _saveProgress();
+  }
+
   Future<void> _resetAllProgress() async {
     setState(() {
       _results.clear();
@@ -166,6 +199,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       };
     });
     await _progressStore.saveRaw({
+      'hiddenPackIds': _hiddenPackIds.toList(),
       'results': encodedResults,
       'missed': _missedQuestionIds.toList(),
     });
@@ -204,6 +238,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
   );
 
   late Future<List<PackSummary>> _summariesFuture = _loadSummaries();
+  final Set<String> _hiddenPackIds = <String>{};
 
   String scopedQuestionId(String packId, Object rawId) => '$packId:$rawId';
 
@@ -340,7 +375,10 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       }
 
       if (mergedById.isNotEmpty) {
-        return mergedById.values.toList();
+        if (_hiddenPackIds.isNotEmpty) {
+        mergedById.removeWhere((k, _) => _hiddenPackIds.contains(k));
+      }
+      return mergedById.values.toList();
       }
 
       // 3. Fallback manifest distant si aucun pack local/asset
@@ -469,6 +507,9 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
               onClearMissedOnly: _clearMissedOnly,
               onResetAll: _resetAllProgress,
               onImportProgressJson: _importProgressJson,
+              hiddenPackCount: _hiddenPackIds.length,
+              onDeletePacks: _deletePacks,
+              onRestoreHiddenPacks: _restoreHiddenPacks,
             );
           },
         ),
@@ -499,6 +540,9 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 );
   }
 }
+
+
+
 
 
 

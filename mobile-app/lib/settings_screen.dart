@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'home_screen.dart';
 import 'widgets/transfer_tab.dart';
@@ -33,6 +33,9 @@ class SettingsScreen extends StatefulWidget {
   final ValueChanged<bool>? onToggleUseBestScore;
   final String initialManifestUrl;
   final VoidCallback? onPacksUpdated;
+  final int hiddenPackCount;
+  final Future<void> Function(List<String> packIds, {bool clearProgress})? onDeletePacks;
+  final Future<void> Function()? onRestoreHiddenPacks;
 
   const SettingsScreen({
     super.key,
@@ -49,6 +52,9 @@ class SettingsScreen extends StatefulWidget {
     this.onToggleUseBestScore,
     this.initialManifestUrl = '',
     this.onPacksUpdated,
+    this.hiddenPackCount = 0,
+    this.onDeletePacks,
+    this.onRestoreHiddenPacks,
   });
 
   @override
@@ -57,6 +63,8 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   final Set<String> _selectedKeys = {};
+  final Set<String> _selectedPackIds = <String>{};
+  bool _deleteAlsoProgress = true;
   late bool _useBestScore = widget.useBestScore;
   bool _clearMissedOnSelectiveReset = true;
   bool _busy = false;
@@ -256,6 +264,104 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: const Text('Purger aussi les erreurs de rattrapage du chapitre'),
             contentPadding: EdgeInsets.zero,
           ),
+          if (widget.onDeletePacks != null && widget.packs.isNotEmpty) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Expanded(
+                          child: Text(
+                            'Supprimer des QCM au choix',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            setState(() {
+                              if (_selectedPackIds.length == widget.packs.length) {
+                                _selectedPackIds.clear();
+                              } else {
+                                _selectedPackIds
+                                  ..clear()
+                                  ..addAll(widget.packs.map((p) => p.packId));
+                              }
+                            });
+                          },
+                          child: Text(_selectedPackIds.length == widget.packs.length ? 'Tout désélectionner' : 'Tout sélectionner'),
+                        ),
+                      ],
+                    ),
+                    CheckboxListTile(
+                      value: _deleteAlsoProgress,
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Effacer aussi la progression et les erreurs liées'),
+                      onChanged: (v) => setState(() => _deleteAlsoProgress = v ?? true),
+                    ),
+                    for (final p in widget.packs)
+                      CheckboxListTile(
+                        value: _selectedPackIds.contains(p.packId),
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(' — '),
+                        subtitle: Text(' questions ()'),
+                        onChanged: (checked) {
+                          setState(() {
+                            if (checked == true) {
+                              _selectedPackIds.add(p.packId);
+                            } else {
+                              _selectedPackIds.remove(p.packId);
+                            }
+                          });
+                        },
+                      ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          icon: const Icon(Icons.delete_outline),
+                          label: Text('Supprimer ()'),
+                          onPressed: _selectedPackIds.isEmpty
+                              ? null
+                              : () async {
+                                  final ok = await _confirm(
+                                    'Supprimer des QCM',
+                                    'Masquer  pack(s) sélectionné(s) ?',
+                                  );
+                                  if (!ok) return;
+                                  final ids = _selectedPackIds.toList();
+                                  await _runBusy(
+                                    () => widget.onDeletePacks!(ids, clearProgress: _deleteAlsoProgress),
+                                    ' pack(s) supprimé(s).',
+                                  );
+                                  if (mounted) setState(() => _selectedPackIds.clear());
+                                },
+                        ),
+                        if (widget.hiddenPackCount > 0 && widget.onRestoreHiddenPacks != null)
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.restore),
+                            label: Text('Restaurer ()'),
+                            onPressed: () async {
+                              await _runBusy(
+                                widget.onRestoreHiddenPacks!,
+                                'Packs masqués restaurés.',
+                              );
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           for (final c in widget.chapters) ...[
             Builder(
               builder: (_) {
@@ -293,3 +399,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
+
+
+
+
