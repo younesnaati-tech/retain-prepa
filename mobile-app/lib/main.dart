@@ -283,8 +283,7 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
       } catch (_) {}
 
       // 2. Enrichir / fusionner avec le dossier OTA local (<documents>/packs)
-      if (!kIsWeb) {
-        try {
+      try {
         final docsDir = await getApplicationDocumentsDirectory();
         final packsDir = Directory('${docsDir.path}/packs');
         final localManifestFile = File('${packsDir.path}/manifest.json');
@@ -330,7 +329,8 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
             chapitre: chapitre.isEmpty ? packId : chapitre,
             questionCount: count,
           );
-              } catch (e) {
+        }
+      } catch (e) {
         debugPrint('LOCAL_PACKS_SUMMARY_ERR: $e');
       }
 
@@ -494,6 +494,4 @@ class _RetainMpsiAppState extends State<RetainMpsiApp> {
 );
   }
 }
-
-
 
