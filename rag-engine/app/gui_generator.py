@@ -196,12 +196,6 @@ class QcmGui(tk.Tk):
         self.lbl_ollama = ttk.Label(top, text="Ollama : verification...")
         self.lbl_ollama.pack(side="left", padx=12)
         ttk.Button(top, text="Ping Ollama", command=self.refresh_ollama).pack(side="left")
-        rec_row = ttk.Frame(self._tab_gen)
-        rec_row.pack(fill="x", padx=10, pady=(0, 6))
-        self.lbl_rec = ttk.Label(rec_row, text="Recommandation : selectionne un PDF pour lancer le scan.", wraplength=690)
-        self.lbl_rec.pack(side="left")
-        self.btn_apply_rec = ttk.Button(rec_row, text="Appliquer reco", command=self.apply_recommendation, state="disabled")
-        self.btn_apply_rec.pack(side="left", padx=(8, 0))
         form = ttk.Frame(self._tab_gen)
         form.pack(fill="x", **pad)
         ttk.Label(form, text="Matiere :").grid(row=0, column=0, sticky="w")
@@ -212,14 +206,28 @@ class QcmGui(tk.Tk):
         self.cmb_model = ttk.Combobox(form, width=24, values=["mpsi-qcm"])
         self.cmb_model.set("mpsi-qcm")
         self.cmb_model.grid(row=0, column=3, padx=6)
-        ttk.Label(form, text="Q / chunk :").grid(row=1, column=0, sticky="w", pady=4)
-        self.spn_q = ttk.Spinbox(form, from_=1, to=6, width=6)
+        ttk.Label(form, text="Page debut :").grid(row=1, column=0, sticky="w", pady=4)
+        self.ent_page_start = ttk.Entry(form, width=10)
+        self.ent_page_start.grid(row=1, column=1, sticky="w", padx=6)
+        ttk.Label(form, text="Page fin :").grid(row=1, column=2, sticky="w", pady=4)
+        self.ent_page_end = ttk.Entry(form, width=10)
+        self.ent_page_end.grid(row=1, column=3, sticky="w", padx=6)
+        rec_row = ttk.Frame(self._tab_gen)
+        rec_row.pack(fill="x", padx=10, pady=(2, 6))
+        self.lbl_rec = ttk.Label(rec_row, text="Recommandation : selectionne un PDF pour lancer le scan.", wraplength=690)
+        self.lbl_rec.pack(side="left")
+        self.btn_apply_rec = ttk.Button(rec_row, text="Appliquer reco", command=self.apply_recommendation, state="disabled")
+        self.btn_apply_rec.pack(side="left", padx=(8, 0))
+        params_row = ttk.Frame(self._tab_gen)
+        params_row.pack(fill="x", padx=10, pady=(0, 6))
+        ttk.Label(params_row, text="Q / chunk :").pack(side="left")
+        self.spn_q = ttk.Spinbox(params_row, from_=1, to=10, width=6)
         self.spn_q.set("2")
-        self.spn_q.grid(row=1, column=1, sticky="w", padx=6)
-        ttk.Label(form, text="Max chunks :").grid(row=1, column=2, sticky="w", pady=4)
-        self.spn_c = ttk.Spinbox(form, from_=1, to=30, width=6)
+        self.spn_q.pack(side="left", padx=(6, 18))
+        ttk.Label(params_row, text="Max chunks :").pack(side="left")
+        self.spn_c = ttk.Spinbox(params_row, from_=1, to=30, width=6)
         self.spn_c.set("3")
-        self.spn_c.grid(row=1, column=3, sticky="w", padx=6)
+        self.spn_c.pack(side="left", padx=(6, 0))
         self.var_copy = tk.BooleanVar(value=True)
         ttk.Checkbutton(self._tab_gen,
             text="Valider (--check-hash) et copier uniquement les packs valides vers mobile-app/assets/packs",
@@ -260,6 +268,14 @@ class QcmGui(tk.Tk):
             self.lbl_rec.config(text=f"Recommandation : {rec}")
         if hasattr(self, "btn_apply_rec"):
             self.btn_apply_rec.config(state="normal")
+
+    def get_pages_spec(self) -> str:
+        s = self.ent_page_start.get().strip() if hasattr(self, "ent_page_start") else ""
+        e = self.ent_page_end.get().strip() if hasattr(self, "ent_page_end") else ""
+        if s and e:
+            return f"{s}-{e}" if s != e else s
+        return s or e
+
     def apply_recommendation(self):
         rec = getattr(self, "last_rec", None)
         if not isinstance(rec, dict):
@@ -310,6 +326,7 @@ class QcmGui(tk.Tk):
         model = self.cmb_model.get().strip() if hasattr(self, "cmb_model") else "mpsi-qcm:latest"
         q_chunk = self.spn_q.get().strip() if hasattr(self, "spn_q") else "2"
         max_c = self.spn_c.get().strip() if hasattr(self, "spn_c") else "3"
+        pages_spec = self.get_pages_spec().strip() if hasattr(self, "get_pages_spec") else ""
         app_dir = Path(__file__).resolve().parent
         repo_root = app_dir.parents[1]
         pdf_script = app_dir / "pdf_to_pack.py"
@@ -334,6 +351,7 @@ class QcmGui(tk.Tk):
                         "--questions-per-chunk", q_chunk,
                         "--max-chunks", max_c,
                         "--out-dir", str(out_dir),
+                    ] + (["--pages", pages_spec] if pages_spec else []) + [
                     ]
                     self.log_queue.put("[CMD] " + " ".join(cmd))
                     proc = subprocess.Popen(

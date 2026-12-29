@@ -1,0 +1,161 @@
+{
+  "pack_id": "mpsi-8290715101",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 15 _ Dénombrement",
+  "source_pdf": "Chapitre 15 _ Dénombrement.pdf",
+  "questions": [
+    {
+      "id": "Chapitre 15 _ Dénombrement-9716e1c53c",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini et A et B deux parties de E telles que |A| = 5 et |B| = 7. Si A et B sont disjoints, quel est le cardinal de A ∪ B ?",
+      "choix": [
+        "12",
+        "15",
+        "5",
+        "7"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "D'après la proposition 2, si A et B sont deux parties disjointes d'un ensemble fini E, alors le cardinal de leur réunion est la somme de leurs cardinaux. Donc |A ∪ B| = |A| + |B| = 5 + 7 = 12.",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-8a9fab554f",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini et A et B deux parties de E telles que |A| = 5 et |B| = 7. Si A et B ne sont pas disjoints et |A ∩ B| = 2, quel est le cardinal de A ∪ B ?",
+      "choix": [
+        "10",
+        "12",
+        "5",
+        "7"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "D'après la proposition 4, si A et B sont deux parties d'un ensemble fini E, alors le cardinal de leur réunion est donné par |A ∪ B| = |A| + |B| - |A ∩ B|. Donc |A ∪ B| = 5 + 7 - 2 = 10.",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-5b2419a3a1",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini de cardinal 5 et p un entier naturel non nul tel que p = 3. Combien y a-t-il de p-uplets d'éléments de E ?",
+      "choix": [
+        "15",
+        "120",
+        "60",
+        "125"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Selon la proposition 10, le nombre de p-uplets d'éléments de E est np. Ici, n = 5 et p = 3, donc le nombre de p-uplets est 5^3 = 125.",
+      "source_pages": [
+        3
+      ],
+      "points_cles_pieges": "Il faut bien comprendre que chaque élément du p-uplet peut être choisi indépendamment des autres, ce qui donne np et non p! ou n!/(n-p)!",
+      "tags": [
+        "dénombrement",
+        "p-uplets",
+        "cardinal"
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-c01d86330a",
+      "difficulte": "Difficile",
+      "enonce": "Soit E un ensemble fini de cardinal 4 et p un entier naturel non nul tel que p = 3. Combien y a-t-il de p-uplets d'éléments de E distincts deux à deux ?",
+      "choix": [
+        "48",
+        "64",
+        "12",
+        "24"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Le nombre de p-uplets d'éléments de E distincts deux à deux est donné par le nombre de permutations de n éléments pris p à la fois, soit P(n, p) = n!/(n-p)!. Ici, n = 4 et p = 3, donc P(4, 3) = 4!/(4-3)! = 4*3*2 = 24.",
+      "source_pages": [
+        3
+      ],
+      "points_cles_pieges": "Il faut bien distinguer entre le nombre de p-uplets (np) et le nombre de p-uplets distincts deux à deux (P(n, p)).",
+      "tags": [
+        "dénombrement",
+        "p-uplets",
+        "permutations"
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-6cac7ecb17",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini de cardinal n. Combien y a-t-il de sous-ensembles de E contenant exactement p éléments, où p est un entier naturel tel que p $\\le$ n ?",
+      "choix": [
+        "\\binom{n}{p}",
+        "\\frac{n!}{(n-p)!}",
+        "\\frac{n!}{p!(n-p)!}",
+        "n!"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Le nombre de sous-ensembles de E contenant exactement p éléments est donné par le coefficient binomial \\binom{n}{p}. Il s'agit du nombre de façons de choisir p éléments parmi n.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-3821e3383a",
+      "difficulte": "Difficile",
+      "enonce": "Soit E un ensemble fini de cardinal n. Combien y a-t-il de couples (A, x) où A est une partie de E et x est un élément de E ?",
+      "choix": [
+        "n!",
+        "2^n \\cdot n",
+        "\\binom{n}{2}",
+        "n^2"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Pour chaque élément x de E, il y a 2^n parties A de E qui peuvent contenir x. Donc, le nombre total de couples (A, x) est 2^n \\cdot n.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-f8167cd9a7",
+      "difficulte": "Moyen",
+      "enonce": "Soit E un ensemble fini avec n éléments. On désigne par P(E) l'ensemble des parties de E. Déterminer le nombre de couples (A, B) $\\in$ (P(E))^2 tels que A ⊆ B.",
+      "choix": [
+        "3^n",
+        "2^{n(n+1)/2}",
+        "n^2",
+        "2^n"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Pour chaque élément de E, il y a deux possibilités : il appartient soit à A, soit à B mais pas à la fois (puisque A ⊆ B). Donc, il y a 2^n possibilités pour chaque élément, ce qui donne un total de 2^n couples (A, B).",
+      "source_pages": [
+        6
+      ],
+      "points_cles_pieges": "Les options 1 et 2 sont trompeuses car elles ne prennent pas en compte la condition A ⊆ B. L'option 3 est incorrecte car elle ne respecte pas la structure des ensembles de parties.",
+      "tags": [
+        "Dénombrement",
+        "Ensembles de parties",
+        "Inclusion"
+      ]
+    },
+    {
+      "id": "Chapitre 15 _ Dénombrement-6ce2a777e3",
+      "difficulte": "Difficile",
+      "enonce": "Soit E un ensemble fini avec n éléments. On désigne par P(E) l'ensemble des parties de E. Déterminer le nombre de triplets (A, B, C) $\\in$ (P(E))^3 tels que A, B et C soient deux à deux disjoints et vérifient A ∪ B ∪ C = E.",
+      "choix": [
+        "n^3",
+        "3^n",
+        "2^n",
+        "n!"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "Chaque élément de E doit être dans exactement un des ensembles A, B ou C. Il y a donc 3 choix pour chaque élément, ce qui donne un total de 3^n triplets. Cependant, comme A, B et C sont disjoints et leur union est E, chaque élément est dans un seul ensemble, ce qui donne 2^n possibilités (chaque élément peut être dans A, B, C ou aucun).",
+      "source_pages": [
+        6
+      ],
+      "points_cles_pieges": "Les options 1 et 3 sont trompeuses car elles ne prennent pas en compte la condition de disjonction et d'union totale. L'option 4 est incorrecte car elle ne respecte pas la structure des ensembles de parties.",
+      "tags": [
+        "Dénombrement",
+        "Ensembles de parties",
+        "Disjonction"
+      ]
+    }
+  ],
+  "sha256": "578abe9725616dd88ff58fa2e48768c46829c44af136cd6c0ee1af2154a6e7d4"
+}

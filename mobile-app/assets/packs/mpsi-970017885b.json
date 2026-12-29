@@ -1,0 +1,94 @@
+{
+  "pack_id": "mpsi-970017885b",
+  "matiere": "Maths",
+  "chapitre": "chap13_pages",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "chap13_pages-2e31200444",
+      "difficulte": "Moyen",
+      "enonce": "Soit f et g deux fonctions définies sur D telles que f ≡ g au voisinage d'un point a. Si f et g sont à valeurs positives, alors au voisinage de a, on a :",
+      "choix": [
+        "f^3 ≡ g^3",
+        "f^{-1} ≡ g^{-1}",
+        "f^{\\f\\frac{1}{2}} ≡ g^{\\f\\frac{1}{2}}",
+        "f^2 ≡ g^2"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "D'après la proposition 12, si f et g sont équivalentes au voisinage d'un point a et à valeurs positives, alors f^{\\f\\frac{1}{2}} et g^{\\f\\frac{1}{2}} sont équivalentes au voisinage de a. Les autres options ne sont pas correctes car elles ne respectent pas les conditions sur les valeurs des fonctions.",
+      "source_pages": [
+        6
+      ],
+      "points_cles_pieges": "Il est important de noter que les conditions sur les valeurs des fonctions doivent être respectées pour chaque exposant. Par exemple, f^{-1} n'est pas défini si f prend la valeur 0.",
+      "tags": [
+        "equivalence",
+        "fonctions",
+        "analyse asymptotique"
+      ]
+    },
+    {
+      "id": "chap13_pages-c57a7ad381",
+      "difficulte": "Moyen",
+      "enonce": "Soient deux fonctions $f $ et $g $ telles que $f(x) \\to 0$ et $g(x) \\to 0$ quand $x \\to a $. On suppose que $f(x) \\thicksim g(x)$ au voisinage de $a $. Quelle affirmation est vraie concernant les fonctions exponentielles $e^{f(x)}$ et $e^{g(x)}$ ?",
+      "choix": [
+        "$e^{f(x)} \\neq e^{g(x)}$ au voisinage de $a $",
+        "$e^{f(x)}$ et $e^{g(x)}$ ne sont pas comparables au voisinage de $a $",
+        "$e^{f(x)} \\thicksim e^{g(x)}$ au voisinage de $a $",
+        "$e^{f(x)} - e^{g(x)} \\to 0$ au voisinage de $a $"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "Si $f(x) \\thicksim g(x)$ au voisinage de $a $, alors $f(x) - g(x) \\to 0$ quand $x \\to a $. Par conséquent, $e^{f(x)} \\thicksim e^{g(x)}$ au voisinage de $a $ car $e^{f(x)} = e^{g(x) + (f(x) - g(x))} \\thicksim e^{g(x)}$ car $f(x) - g(x) \\to 0$.",
+      "points_cles_pieges": "Les options $e^{f(x)} \\neq e^{g(x)}$ et $e^{f(x)} - e^{g(x)} \\to 0$ sont trompeuses car elles ne prennent pas en compte la relation de similarité entre $f(x)$ et $g(x)$. L'option qui dit que les fonctions ne sont pas comparables est fausse car la similarité entre $f(x)$ et $g(x)$ permet de comparer $e^{f(x)}$ et $e^{g(x)}$. ",
+      "tags": [
+        "fonctions",
+        "equivalence",
+        "exponentielle",
+        "voisinage"
+      ],
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "id": "chap13_pages-d38701992e",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f(x) = sin(2x) et g(x) = 2x. On sait que sin(u) ∻ u au voisinage de 0. Quelle est la relation entre f(x) et g(x) au voisinage de 0 ?",
+      "choix": [
+        "f(x) = g(x)",
+        "f(x) ∻ g(x)",
+        "f(x) < g(x)",
+        "f(x) > g(x)"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après la proposition 13, si ϕ(t) tend vers α et sin(u) ∻ u au voisinage de 0, alors sin(2x) ∻ 2x au voisinage de 0.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "id": "chap13_pages-163d2be694",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $f(x) = \\sin(2x) - \\sinh(2x)$. Cherchez un équivalent de $f(x)$ en $0$.",
+      "choix": [
+        "$f(x) = o(x)$",
+        "$f(x) \\sim 2x $",
+        "$f(x) \\sim x $",
+        "$f(x) \\sim 3x $"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Pour trouver un équivalent de $f(x) = \\sin(2x) - \\sinh(2x)$ en $0$, on utilise le fait que $\\sin(2x) \\sim 2x $ et $\\sinh(2x) \\sim 2x $. On a alors $f(x) = x \\left( \\frac{\\sin(2x)}{x} - \\frac{\\sinh(2x)}{x} \\right)$. Le terme entre parenthèses tend vers $0$ en $0$, donc $f(x) = o(x)$. Il ne faut pas penser que $f(x) \\sim 0$ car cela signifierait que $f(x)$ est identiquement nulle au voisinage de $0$, ce qui est faux.",
+      "points_cles_pieges": "Les options $f(x) \\sim x$ et $f(x) \\sim 3x$ sont des pièges car elles sont incorrectes dans ce contexte. L'option $f(x) \\sim 2x$ est incorrecte car elle suggère une équivalence incorrecte.",
+      "tags": [
+        "equivalent",
+        "fonction",
+        "sinus",
+        "sinh",
+        "asymptotique"
+      ],
+      "source_pages": [
+        10
+      ]
+    }
+  ],
+  "sha256": "151b8040c636c5b199a1666b537d89ad677d92cc2e8df43d3c534c3f335dd22a"
+}

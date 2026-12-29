@@ -1,0 +1,85 @@
+{
+  "pack_id": "mpsi-d78e02b2e4",
+  "matiere": "Maths",
+  "chapitre": "chap13_pages",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "chap13_pages-c2259d9d16",
+      "difficulte": "Moyen",
+      "enonce": "Soit f et g deux fonctions définies sur D telles que f ≡ g au voisinage d'un point a. Si f et g sont à valeurs positives, alors au voisinage de a, on a :",
+      "choix": [
+        "f^{1/2} ≡ g^{1/2}",
+        "f^{1/2} $\\neq $ g^{1/2}",
+        "f^2 $\\neq $ g^2",
+        "f^2 ≡ g^2"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "D'après la proposition 12, si f et g sont à valeurs positives et équivalentes au voisinage de a, alors f^{α} et g^{α} sont équivalentes au voisinage de a pour tout α $\\in \\mathbb{R}$. En particulier, pour α = 1/2, on a f^{1/2} ≡ g^{1/2}.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "id": "chap13_pages-30a69eb5bb",
+      "difficulte": "Moyen",
+      "enonce": "Soient deux fonctions $f $ et $g $ telles que $f(x) \\sim g(x)$ lorsque $x \\to a $. Quelle est la condition nécessaire et suffisante pour que $e^{f(x)} \\sim e^{g(x)}$ lorsque $x \\to a $ ?",
+      "choix": [
+        "$f(x) - g(x) \\to +\\infty $",
+        "$f(x) - g(x) \\to -\\infty $",
+        "$f(x) - g(x) \\to 0$",
+        "$f(x) \\cdot g(x) \\to 1$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La condition nécessaire et suffisante pour que $e^{f(x)} \\sim e^{g(x)}$ lorsque $x \\to a $ est que $f(x) - g(x) \\to 0$. Cela découle directement du résultat énoncé dans l'extrait.",
+      "points_cles_pieges": "Il est important de noter que la composition par la fonction exponentielle ne conserve pas l'équivalence en général, sauf si la différence entre les fonctions tend vers zéro.",
+      "tags": [
+        "equivalence",
+        "fonction exponentielle",
+        "limite"
+      ],
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "id": "chap13_pages-47b412b89b",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f(x) = sin(2x) et g(x) = 2x. Selon la proposition 13, on a f(x) 〜 g(x) au voisinage de 0. Quelle est l'équivalent de sin(2x) au voisinage de 0 ?",
+      "choix": [
+        "sin(2x) 〜 x",
+        "sin(2x) 〜 2x",
+        "sin(2x) 〜 x^2",
+        "sin(2x) 〜 2x^2"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après la proposition 13, si ϕ(t) tend vers α et f(ϕ(t)) 〜 g(ϕ(t)) au voisinage d'α, alors sin(2x) 〜 2x au voisinage de 0 car 2x tend vers 0 lorsque x tend vers 0.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "id": "chap13_pages-334b4c151b",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f : x \\mapsto \\sin(2x) - \\sinh(2x). Cherchez un équivalent de f(x) en 0.",
+      "choix": [
+        "f(x) = o(x)",
+        "f(x) \\sim 2x",
+        "f(x) \\sim x",
+        "f(x) \\sim 3x"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction f(x) = \\sin(2x) - \\sinh(2x) est telle que \\sin(2x) \\sim 2x et \\sinh(2x) \\sim 2x en 0. Cependant, la soustraction directe de ces équivalents ne donne pas l'équivalent de f(x). En effet, \\frac{\\sin(2x)}{x} - \\frac{\\sinh(2x)}{x} tend vers 0 en 0, donc f(x) = o(x).",
+      "source_pages": [
+        10
+      ],
+      "points_cles_pieges": "Les options 'f(x) \\sim x' et 'f(x) \\sim 3x' sont des pièges basés sur des erreurs courantes en matière d'équivalents de fonctions. L'option 'f(x) \\sim 2x' est incorrecte car elle suggère une erreur similaire à la précédente.",
+      "tags": [
+        "equivalents",
+        "fonctions",
+        "analyse asymptotique"
+      ]
+    }
+  ],
+  "sha256": "177d9323e17e5579e382dba2ed142b512d1f8bdada0bb9ec59c757ad72dfc447"
+}

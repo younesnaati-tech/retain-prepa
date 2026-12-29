@@ -5,6 +5,10 @@ import re
 import urllib.request
 from pathlib import Path
 import pymupdf
+import sys as _sys
+if str(Path(__file__).resolve().parents[2]) not in _sys.path:
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pc_generator.core.pdf_page_selector import parse_page_ranges
 
 # === TOPIC_FILTER_START ===
 import unicodedata as _unicodedata
@@ -64,13 +68,16 @@ def _select_chunks_by_topic(chunks: list, topic: str | None, mode: str = "rerank
 
 
 
-def extract_pdf_chunks(pdf_path: Path, max_chars: int = 4500) -> list[tuple[int, str]]:
+def extract_pdf_chunks(pdf_path: Path, max_chars: int = 4500, pages_spec: str | None = None) -> list[tuple[int, str]]:
     doc = pymupdf.open(pdf_path)
     chunks: list[tuple[int, str]] = []
     buf = ""
     start_page = 1
 
-    for i, page in enumerate(doc, start=1):
+    selected_indices = parse_page_ranges(pages_spec, len(doc))
+    for idx in selected_indices:
+        i = idx + 1
+        page = doc[idx]
         text = re.sub(r"\s+", " ", page.get_text("text")).strip()
         if not text:
             continue
@@ -96,6 +103,43 @@ def compute_pdf_timeout(pdf_path: Path, base_timeout: float = 180.0, per_mb: flo
         size_mb = 0.0
     computed = max(float(base_timeout), float(min_timeout)) + max(0.0, size_mb) * float(per_mb)
     return min(float(max_timeout), max(float(min_timeout), computed))
+
+def _sanitize_latex_artifacts(text: str) -> str:
+    if not text:
+        return text
+    s = text
+    # Nettoie uniquement les corruptions connues de \infty sans toucher aux accolades
+    s = re.sub(r"\\{1,2}f\\{1,2}frac\{1\}\{1\}\s*o?", lambda _m: r"\infty", s)
+    s = re.sub(r"\\{1,2}frac\{1\}\{1\}\s*o\b", lambda _m: r"\infty", s)
+    for bad in (
+        "\\\\f\\\\frac{1}{x} o",
+        "\\\\f\\\\frac{1}{x}o",
+        "\\f\\frac{1}{x} o",
+        "\\f\\frac{1}{x}o",
+    ):
+        s = s.replace(bad, r"\infty")
+    return s
+
+
+
+def _clean_final_question_latex(q: dict) -> dict:
+    if not isinstance(q, dict):
+        return q
+    def _fix(s: str) -> str:
+        s = _sanitize_latex_artifacts(s)
+        s = re.sub(r"\\text\{\s*\\?in\s*fty\s*\}", r"\\infty", s)
+        s = re.sub(r"\+\s*\\text\{\s*\\?in\s*fty\s*\}", lambda _m: "+\\infty", s)
+        s = re.sub(r"\\text\{ln\}\(x\)", r"\\ln(x)", s)
+        s = re.sub(r"([A-Za-zÀ-ÿ])\$", r"\1 $", s)
+        s = re.sub(r"\$([A-Za-zÀ-ÿ]{2,})", lambda _m: "$ " + _m.group(1), s)
+        return re.sub(r"\s+", " ", s).strip()
+    for k in ("enonce", "explication"):
+        if isinstance(q.get(k), str):
+            q[k] = _fix(q[k])
+    if isinstance(q.get("choix"), list):
+        q["choix"] = [_fix(c) if isinstance(c, str) else c for c in q["choix"]]
+    return q
+
 def call_ollama_json(model: str, prompt: str, timeout: int = 300) -> dict:
     payload = {
         "model": model,
@@ -354,6 +398,38 @@ def _chunk_score(text: str) -> int:
     length_bonus = min(len(text) // 900, 4)
     return hits * 3 + length_bonus
 
+
+def _sync_manifest_on_publish(out_file: Path, pack: dict, compute_canonical_sha256) -> None:
+    import json
+    manifest_path = out_file.parent / "manifest.json"
+    if not manifest_path.exists():
+        return
+    sha = compute_canonical_sha256(pack)
+    entry = {
+        "file": out_file.name,
+        "pack_id": pack.get("pack_id", out_file.stem),
+        "matiere": pack.get("matiere", "Maths"),
+        "chapitre": pack.get("chapitre", out_file.stem),
+        "count": len(pack.get("questions", [])),
+        "bytes": out_file.stat().st_size,
+        "sha256": sha,
+    }
+    raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict):
+        items = raw.get("packs") if isinstance(raw.get("packs"), list) else []
+        items = [x for x in items if not (isinstance(x, dict) and x.get("file") == out_file.name)]
+        items.append(entry)
+        raw["packs"] = sorted(items, key=lambda x: str(x.get("file", "")))
+        payload = raw
+    else:
+        items = [x for x in raw if not (isinstance(x, dict) and x.get("file") == out_file.name)]
+        items.append(entry)
+        payload = sorted(items, key=lambda x: str(x.get("file", "")))
+    tmp = manifest_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(manifest_path)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pdf", required=True)
@@ -366,6 +442,8 @@ def main() -> int:
     parser.add_argument("--topic-mode", choices=["rerank", "strict"], default="rerank", help="Mode de filtrage par sujet")
     parser.add_argument("--min-topic-score", type=float, default=1.0, help="Score minimal en mode strict")
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument("--chunk-chars", type=int, default=2200, help="Taille max par chunk PDF")
+    parser.add_argument("--pages", type=str, default=None, help="Plages de pages PDF, ex: 1-3, 7, 12-15")
     args = parser.parse_args()
 
     pdf_path = Path(args.pdf)
@@ -373,7 +451,7 @@ def main() -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    all_chunks = extract_pdf_chunks(pdf_path)
+    all_chunks = extract_pdf_chunks(pdf_path, max_chars=getattr(args, 'chunk_chars', 2200), pages_spec=args.pages)
     if getattr(args, "topic", None):
         chunks = _select_chunks_by_topic(all_chunks, args.topic, mode=args.topic_mode, min_score=args.min_topic_score, max_chunks=args.max_chunks)
     else:
@@ -406,6 +484,12 @@ def main() -> int:
         qs = data.get("questions", []) if isinstance(data, dict) else []
         for q_i, q in enumerate(qs):
             q = normalize_question_schema(q)
+            if isinstance(q, dict):
+                if isinstance(q.get('choix'), list):
+                    q['choix'] = [_sanitize_latex_artifacts(c) if isinstance(c, str) else c for c in q['choix']]
+            for _k in ('enonce', 'explication'):
+                if isinstance(q, dict) and isinstance(q.get(_k), str):
+                    q[_k] = _sanitize_latex_artifacts(q[_k])
             reason = reject_reason(q)
             if reason is None and is_valid_question(q):
                 q.setdefault("id", f"c{idx}-q{q_i + 1}")
@@ -527,7 +611,15 @@ def main() -> int:
         "questions": all_questions,
         "sha256": digest,
     }
-    pack["sha256"] = hashlib.sha256(json.dumps({k: v for k, v in pack.items() if k != "sha256"}, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+    try:
+        from scripts.quality_gate import compute_canonical_sha256 as _compute_canonical_sha256
+        pack["sha256"] = _compute_canonical_sha256(pack)
+    except Exception:
+        try:
+            import pack_validator as _pv
+            pack["sha256"] = _pv.compute_canonical_sha256(pack)
+        except Exception:
+            pack["sha256"] = hashlib.sha256(json.dumps({k: v for k, v in pack.items() if k != "sha256"}, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
     digest = pack["sha256"]
 
     if rejected_questions:
@@ -541,7 +633,16 @@ def main() -> int:
     from pack_validator import publish_pack_if_valid
 
     out_file = out_dir / f"{pack_id}.json"
+    if isinstance(pack, dict) and isinstance(pack.get("questions"), list):
+        pack["questions"] = [_clean_final_question_latex(q) for q in pack["questions"]]
     ok, issues = publish_pack_if_valid(pack, out_file)
+    if ok:
+        try:
+            from pack_validator import compute_canonical_sha256 as _canon_sha
+            _sync_manifest_on_publish(out_file, pack, _canon_sha)
+            print(f"[manifest] Synchronise : {out_file.name}")
+        except Exception as exc:
+            print(f"[manifest] WARN sync impossible : {exc}")
     for it in issues:
         print(f"[{it.level}] q={it.question_index} {it.code}: {it.message}")
     if not ok:

@@ -28,6 +28,24 @@
       "sha256": "b59b6d6a7d8987eda948a8fac60098304a3a70056ca670c3e70cd9947b2d0bf4"
     },
     {
+      "file": "mpsi-4d51123cbb.json",
+      "pack_id": "mpsi-4d51123cbb",
+      "matiere": "Maths",
+      "chapitre": "chap13_pages",
+      "count": 5,
+      "bytes": 4223,
+      "sha256": "d13ca0e5ac46a529380e2316ce0737c0f7e0b52eb43366c487833cfb73a50475"
+    },
+    {
+      "file": "mpsi-8290715101.json",
+      "pack_id": "mpsi-8290715101",
+      "matiere": "Maths",
+      "chapitre": "Chapitre 15 _ Dénombrement",
+      "count": 8,
+      "bytes": 6968,
+      "sha256": "578abe9725616dd88ff58fa2e48768c46829c44af136cd6c0ee1af2154a6e7d4"
+    },
+    {
       "file": "mpsi-86230531cb.json",
       "pack_id": "mpsi-86230531cb",
       "matiere": "Maths",
@@ -62,6 +80,24 @@
       "count": 33,
       "bytes": 30510,
       "sha256": "4d9b9ac72f4ff434a0881e548f4db26f705c1c7e07dd916ded950fd2d1a7fdff"
+    },
+    {
+      "file": "mpsi-d78e02b2e4.json",
+      "pack_id": "mpsi-d78e02b2e4",
+      "matiere": "Maths",
+      "chapitre": "chap13_pages",
+      "count": 4,
+      "bytes": 3857,
+      "sha256": "177d9323e17e5579e382dba2ed142b512d1f8bdada0bb9ec59c757ad72dfc447"
+    },
+    {
+      "file": "mpsi-ef9faf1064.json",
+      "pack_id": "mpsi-ef9faf1064",
+      "matiere": "Maths",
+      "chapitre": "chap13_pages",
+      "count": 4,
+      "bytes": 3951,
+      "sha256": "ce6ce440c8dd348a32ae06920c7ce64c0b200f5d0a2424a19d404beeaa4ce4a7"
     }
   ]
 }

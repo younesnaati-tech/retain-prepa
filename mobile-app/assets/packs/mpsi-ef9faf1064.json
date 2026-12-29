@@ -1,0 +1,85 @@
+{
+  "pack_id": "mpsi-ef9faf1064",
+  "matiere": "Maths",
+  "chapitre": "chap13_pages",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "chap13_pages-f60f7537a4",
+      "difficulte": "Moyen",
+      "enonce": "Soit f et g deux fonctions définies sur D telles que f ≡ g au voisinage d'un point a. Si f et g sont à valeurs dans IR+, quelles sont les conditions pour que f^{\\f\\frac{1}{2}} ≡ g^{\\f\\frac{1}{2}} au voisinage de a ?",
+      "choix": [
+        "Les fonctions f et g doivent ne pas s'annuler.",
+        "Les fonctions f et g doivent être à valeurs dans IR*+.",
+        "Les fonctions f et g doivent être à valeurs dans IR+.",
+        "Il n'y a aucune condition supplémentaire."
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La proposition stipule que si f et g sont à valeurs dans IR+ et équivalentes au voisinage d'un point a, alors f^{\\f\\frac{1}{2}} et g^{\\f\\frac{1}{2}} sont aussi équivalentes au voisinage de a.",
+      "source_pages": [
+        6
+      ],
+      "points_cles_pieges": "Il est important de noter que la condition sur les valeurs prises par f et g varie en fonction de l'exposant α.",
+      "tags": [
+        "equivalence",
+        "fonctions",
+        "analyse asymptotique"
+      ]
+    },
+    {
+      "id": "chap13_pages-a2e86771f9",
+      "difficulte": "Moyen",
+      "enonce": "Soient deux fonctions f et g telles que f(x) ∼ g(x) quand x tend vers a. Quelle affirmation est vraie concernant les fonctions exponentielles e^f(x) et e^g(x) ?",
+      "choix": [
+        "e^f(x) - e^g(x) tend vers 0 quand x tend vers a",
+        "e^f(x) / e^g(x) tend vers 1 quand x tend vers a",
+        "e^f(x) ∼ e^g(x) quand x tend vers a",
+        "Il n'est pas possible en général de conclure sur l'équivalence entre e^f(x) et e^g(x)"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "La question porte sur la composition d'une fonction équivalente par l'exponentielle. En général, même si f(x) ∼ g(x) quand x tend vers a, il n'est pas possible de conclure que e^f(x) ∼ e^g(x) quand x tend vers a sans plus d'informations sur f et g. C'est une conséquence directe du texte qui précise que l'on ne peut pas composer un équivalent par une fonction en général.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "id": "chap13_pages-047397daac",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f(x) = sin(3x) et g(x) = 3x. Si on sait que sin(u) ∻ u au voisinage de 0, alors f(x) ∻ g(x) au voisinage de quel point?",
+      "choix": [
+        "1",
+        "0",
+        "$\\infty $",
+        "3"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "La proposition 13 indique que si φ(t) tend vers α au voisinage de a, alors f(φ(t)) ∻ g(φ(t)) au voisinage de a. Ici, φ(t) = 3t et α = 0.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "id": "chap13_pages-ccbd112e0a",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f : x \\mapsto \\sin(2x) - \\sinh(2x). Quel est l'équivalent de f(x) en 0 ?",
+      "choix": [
+        "f(x) = o(x)",
+        "f(x) \\sim 3x",
+        "f(x) \\sim 2x",
+        "f(x) \\sim 0"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction f(x) = \\sin(2x) - \\sinh(2x) est telle que \\sin(2x) \\sim 2x et \\sinh(2x) \\sim 2x en 0. Par conséquent, la différence entre ces deux équivalents est négligeable devant x, donc f(x) = o(x).",
+      "source_pages": [
+        10
+      ],
+      "points_cles_pieges": "Il est important de ne pas conclure que f(x) \\sim 0 car cela impliquerait que f est identiquement nulle au voisinage de 0, ce qui est faux.",
+      "tags": [
+        "equivalent",
+        "fonction",
+        "analyse asymptotique"
+      ]
+    }
+  ],
+  "sha256": "ce6ce440c8dd348a32ae06920c7ce64c0b200f5d0a2424a19d404beeaa4ce4a7"
+}

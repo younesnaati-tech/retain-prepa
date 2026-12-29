@@ -1,0 +1,101 @@
+{
+  "pack_id": "mpsi-4d51123cbb",
+  "matiere": "Maths",
+  "chapitre": "chap13_pages",
+  "source_pdf": "chap13_pages.pdf",
+  "questions": [
+    {
+      "id": "chap13_pages-4954260eef",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $ f(x) = x^3 + 2x^2 + x + 1$. Quelle est l'équivalence de $ f(x)$ au voisinage de $+\\infty $ ?",
+      "choix": [
+        "$ f(x) \\sim x \\to +\\infty x^2$",
+        "$ f(x) \\sim x \\to +\\infty x^3$",
+        "$ f(x) \\sim x \\to +\\infty 1$",
+        "$ f(x) \\sim x \\to +\\infty x $"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "Lorsqu'on cherche l'équivalence d'une fonction polynomiale au voisinage de $+\\infty $, on considère le terme de plus haut degré. Ici, le terme de plus haut degré est $ x^3$. Par conséquent, $ f(x) \\sim x \\to +\\infty x^3$.",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "chap13_pages-6794e5d231",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction $ f(x) = x^2 + x + \\frac{\\ln(x)}{x} + 1$. Quel est l'équivalent simple de $ f(x)$ en $+\\infty $?",
+      "choix": [
+        "$ x^2$",
+        "$1$",
+        "$\\frac{\\ln(x)}{x}$",
+        "$ x $"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "La fonction $ f(x) = x^2 + x + \\frac{\\ln(x)}{x} + 1$ est au voisinage de $+\\infty $ équivalente à son terme de plus haut degré. Le terme de plus haut degré est $ x^2$. Les autres termes sont de degrés inférieurs et tendent vers 0 par rapport à $ x^2$ lorsque $ x $ tend vers $+\\infty $.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "chap13_pages-8ade6ad253",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f(x) = (1 + x)^\\alpha - 1. Quel est l'équivalent de f(x) au voisinage de 0 ?",
+      "choix": [
+        "\\frac{x}{\\alpha}",
+        "\\alpha x",
+        "\\ln(1 + x)",
+        "x^\\alpha"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après la proposition 8, si f est dérivable en 0 et f'(0) = \\alpha, alors (1 + x)^\\alpha - 1 \\sim \\alpha x au voisinage de 0.",
+      "source_pages": [
+        3
+      ],
+      "points_cles_pieges": "Les options \\alpha x^ et \\ln(1 + x) sont des équivalents courants mais ne correspondent pas à l'équivalent de (1 + x)^\\alpha - 1.",
+      "tags": [
+        "equivalent",
+        "fonction",
+        "derivee"
+      ]
+    },
+    {
+      "id": "chap13_pages-a015ca72ad",
+      "difficulte": "Moyen",
+      "enonce": "Soit la fonction f(x) = cos(x) - 1. Quel est l'équivalent de f(x) au voisinage de 0 ?",
+      "choix": [
+        "x^2",
+        "-x^2",
+        "-\\frac{x^2}{2}",
+        "\\frac{x^2}{2}"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "D'après l'extrait, on a cos(x) - 1 ∼ x $\\to $ 0 -x^2/2. C'est un équivalent classique donné dans le texte.",
+      "source_pages": [
+        4
+      ],
+      "points_cles_pieges": "Les options \\frac{x^2}{2} et -x^2 sont des tentations car elles sont proches de l'équivalent correct mais ne correspondent pas exactement à ce qui est indiqué dans le texte.",
+      "tags": [
+        "equivalence",
+        "fonction",
+        "cosinus"
+      ]
+    },
+    {
+      "id": "chap13_pages-5bd610c90c",
+      "difficulte": "Moyen",
+      "enonce": "Soit f(x) = \\frac{x^3 + 2x^2 + 1}{x^2 + 3x + 2} et g(x) = \\frac{x^2 + 1}{x + 1}. Quel est l'équivalent de f(x)g(x) au voisinage de 0 ?",
+      "choix": [
+        "\\frac{x^3}{x^2}",
+        "\\frac{x}{1}",
+        "\\frac{1}{x}",
+        "\\frac{x^2}{x}"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "D'après la proposition 11, si f(x) ∼ \\frac{x^3}{x^2} et g(x) ∼ \\frac{x^2}{x}, alors f(x)g(x) ∼ \\frac{x^3}{x^2} \\cdot \\frac{x^2}{x} = \\frac{x^3}{x} = x^2. En simplifiant, on obtient f(x)g(x) ∼ x. Cependant, en simplifiant f(x) et g(x), on trouve f(x) ∼ x + 1 et g(x) ∼ x, donc f(x)g(x) ∼ x(x + 1) = x^2 + x. Au voisinage de 0, l'équivalent est x.",
+      "source_pages": [
+        5
+      ]
+    }
+  ],
+  "sha256": "d13ca0e5ac46a529380e2316ce0737c0f7e0b52eb43366c487833cfb73a50475"
+}
