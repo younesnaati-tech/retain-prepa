@@ -88,6 +88,14 @@ def extract_pdf_chunks(pdf_path: Path, max_chars: int = 4500) -> list[tuple[int,
     return chunks
 
 
+
+def compute_pdf_timeout(pdf_path: Path, base_timeout: float = 180.0, per_mb: float = 30.0, min_timeout: float = 180.0, max_timeout: float = 1800.0) -> float:
+    try:
+        size_mb = pdf_path.stat().st_size / (1024 * 1024)
+    except OSError:
+        size_mb = 0.0
+    computed = max(float(base_timeout), float(min_timeout)) + max(0.0, size_mb) * float(per_mb)
+    return min(float(max_timeout), max(float(min_timeout), computed))
 def call_ollama_json(model: str, prompt: str, timeout: int = 300) -> dict:
     payload = {
         "model": model,
@@ -361,6 +369,7 @@ def main() -> int:
     args = parser.parse_args()
 
     pdf_path = Path(args.pdf)
+    effective_timeout = compute_pdf_timeout(pdf_path, base_timeout=getattr(args, 'timeout', 180.0))
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -389,7 +398,7 @@ def main() -> int:
         if getattr(args, "topic", None):
             prompt += f"\nSujet cible: {args.topic} (priorise strictement cet axe)."
         try:
-            data = call_ollama_json(args.model, prompt)
+            data = call_ollama_json(args.model, prompt, timeout=effective_timeout)
         except Exception as exc:
             print(f"[WARN] Chunk #{idx} (p.{page_num}) ignore: {exc}")
             continue
@@ -423,7 +432,7 @@ def main() -> int:
                 "Retourne un JSON exact: {\"question\": {...}}\n"
                 f"QUESTION: {json.dumps(q_bad, ensure_ascii=False)}"
             )
-            fixed = call_ollama_json(args.model, fix_prompt)
+            fixed = call_ollama_json(args.model, fix_prompt, timeout=effective_timeout)
             cand = fixed.get("question", fixed) if isinstance(fixed, dict) else q_bad
             cand = normalize_question_schema(cand)
             cand.setdefault("source_pages", src_pages)
