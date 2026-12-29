@@ -19,6 +19,15 @@
       "sha256": "b439e8474004d6dea9997757802920accba9d7d8c81b335d2f88a9fd6f29902a"
     },
     {
+      "file": "mpsi-4793489aa2.json",
+      "pack_id": "mpsi-4793489aa2",
+      "matiere": "Maths",
+      "chapitre": "Chapitre 3 _ Exponentielle et trigonométrie",
+      "count": 5,
+      "bytes": 4944,
+      "sha256": "b59b6d6a7d8987eda948a8fac60098304a3a70056ca670c3e70cd9947b2d0bf4"
+    },
+    {
       "file": "mpsi-86230531cb.json",
       "pack_id": "mpsi-86230531cb",
       "matiere": "Maths",

@@ -1,0 +1,120 @@
+{
+  "pack_id": "mpsi-4793489aa2",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 3 _ Exponentielle et trigonométrie",
+  "source_pdf": "Chapitre 3 _ Exponentielle et trigonométrie.pdf",
+  "questions": [
+    {
+      "id": "Chapitre 3 _ Exponentielle et trigonométrie-6953ee513d",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x$ un réel non nul. Laquelle des fonctions suivantes est équivalente à $\\frac{\\sin(x)}{x}$ quand $x$ tend vers $0$ ?",
+      "choix": [
+        "$\\frac{1}{2}$",
+        "$\\cos(x)$",
+        "$1$",
+        "$x$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La limite de $\\frac{\\sin(x)}{x}$ quand $x$ tend vers $0$ est $1$. C'est une des limites fondamentales en analyse et en trigonométrie.",
+      "points_cles_pieges": "Les options $\\cos(x)$ et $\\frac{1}{2}$ sont des fonctions couramment utilisées en trigonométrie et peuvent tromper l'élève. L'option $x$ est une fonction linéaire qui ne convient pas en tant qu'équivalence pour $\\frac{\\sin(x)}{x}$ quand $x$ tend vers $0$.",
+      "tags": [
+        "exponentielle",
+        "trigonométrie",
+        "limites",
+        "fonctions_trigonométriques"
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 3 _ Exponentielle et trigonométrie-a1ba76072c",
+      "difficulte": "Moyen",
+      "enonce": "Soient $x$ et $y$ deux réels tels que $x \\leq y$. Si $a$ est un réel négatif, quelle est la relation entre $ax$ et $ay$ ?",
+      "choix": [
+        "$ax \\leq ay$",
+        "$ax = ay$",
+        "$ax < ay$",
+        "$ax \\geq ay$"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Si $a$ est un réel négatif, alors la multiplication par $a$ inverse l'inégalité. Donc si $x \\leq y$, alors $ax \\geq ay$.",
+      "source_pages": [
+        2
+      ],
+      "points_cles_pieges": "Les options $ax \\leq ay$ et $ax = ay$ sont trompeuses car elles ne tiennent pas compte du signe négatif de $a$. L'option $ax < ay$ est incorrecte car elle suppose une stricte inégalité.",
+      "tags": [
+        "Inégalités",
+        "Multiplication",
+        "Signe"
+      ]
+    },
+    {
+      "id": "Chapitre 3 _ Exponentielle et trigonométrie-4f92b7f0d1",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x$ un réel quelconque. Quelle est la valeur de $e^{x + y}$ pour $y = -x$ ?",
+      "choix": [
+        "$e^{-2x}$",
+        "$e^{2x}$",
+        "$e^{x-y}$",
+        "$e^0$"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "En utilisant la propriété de morphisme de l'exponentielle, on a $e^{x + y} = e^x e^y$. En substituant $y = -x$, on obtient $e^{x - x} = e^0 = 1$. Donc, la bonne réponse est $e^0$.",
+      "points_cles_pieges": "Les options $e^{2x}$ et $e^{-2x}$ sont des tentatives d'appliquer incorrectement la propriété de morphisme. L'option $e^{x-y}$ est incorrecte car elle ne simplifie pas correctement l'expression.",
+      "tags": [
+        "exponentielle",
+        " propriétes de l'exponentielle",
+        "morphisme"
+      ],
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "id": "Chapitre 3 _ Exponentielle et trigonométrie-0ea82215e2",
+      "difficulte": "Moyen",
+      "enonce": "Soient a et b deux réels tels que a < b. Pour tout x dans ]0, 1[, quelle des propositions suivantes est vraie?",
+      "choix": [
+        "xa $\\le$ xb",
+        "xa $\\ge$ xb",
+        "xa = xb",
+        "xa + xb = 0"
+      ],
+      "bonne_reponse_index": 1,
+      "explication": "D'après la proposition 24, si a < b, alors pour tout x dans ]0, 1[, on a xa $\\ge$ xb.",
+      "points_cles_pieges": "Les options 0 et 2 sont trompeuses car elles ne respectent pas la relation de comparaison entre a et b.",
+      "tags": [
+        "fonctions puissances",
+        "comparaison de puissances",
+        "trigonometrie"
+      ],
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "id": "Chapitre 3 _ Exponentielle et trigonométrie-bdb3155de2",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x \\neq 0$. Quelle est la valeur de $\\frac{e^x - e^{-x}}{2}$ ?",
+      "choix": [
+        "$\\cosh(x)$",
+        "$\\tanh(x)$",
+        "$\\sinh(x)$",
+        "$\\coth(x)$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La définition de la fonction sinus hyperbolique est donnée par $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$. Les autres options ne correspondent pas à cette définition.",
+      "points_cles_pieges": "Les options $\\cosh(x)$ et $\\tanh(x)$ peuvent être confondues avec $\\sinh(x)$ car elles ont des formules similaires.",
+      "tags": [
+        "exponentielle",
+        "trigonométrie_hyperbolique",
+        "fonctions_hyperboliques"
+      ],
+      "source_pages": [
+        16
+      ]
+    }
+  ],
+  "sha256": "a72f0f66134194787be4c9fbd52ae6ac5e38386a889bb7be32ce0a6f64fa8619"
+}
