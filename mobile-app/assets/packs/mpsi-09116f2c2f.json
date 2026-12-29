@@ -1,0 +1,137 @@
+{
+  "pack_id": "mpsi-09116f2c2f",
+  "matiere": "Maths",
+  "chapitre": "Chapitre 11 _ Nombres réels",
+  "source_pdf": "Chapitre 11 _ Nombres réels.pdf",
+  "questions": [
+    {
+      "id": "Chapitre 11 _ Nombres réels-595cf9e40a",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x $ un nombre réel. Quelle est la valeur de $\\lfloor x \\rfloor $ si $x = 3.7$?",
+      "choix": [
+        "$4$",
+        "$-3$",
+        "$3$",
+        "$3.7$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La partie entière de $3.7$ est le plus grand entier relatif inférieur à $3.7$, qui est $3$. Donc, $\\lfloor 3.7 \\rfloor = 3$.",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-3bfeaa0f33",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x $ un nombre réel. Si $\\lfloor x \\rfloor = 5$, quelle est la plus petite valeur possible de $x $?",
+      "choix": [
+        "$5.001$",
+        "$6$",
+        "$4.999$",
+        "$5$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "La partie entière de $x $ est $5$, donc $x $ est dans l'intervalle $[5, 6)$. La plus petite valeur possible de $x $ est donc $5$, mais comme $\\lfloor x \\rfloor = 5$ et non $6$, la plus petite valeur possible de $x $ est $5$ inclus, mais pas $6$. Donc, la plus petite valeur possible de $x $ est $4.999$ (juste au-dessus de $5$ mais encore dans l'intervalle $[5, 6)$).",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-e64a3b2ff9",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x \\neq 0$ un nombre réel. Si $x $ est un nombre décimal, alors il existe $p \\neq 0$ et $k \\neq 0$ tels que $x = \\frac{p}{10^k}$. Quelle est la condition nécessaire et suffisante pour que $x $ soit un nombre décimal ?",
+      "choix": [
+        "$p $ est un entier naturel et $k $ est un entier relatif.",
+        "$p $ est un entier naturel et $k $ est un entier naturel.",
+        "$p $ est un entier relatif et $k $ est un entier relatif.",
+        "$p $ est un entier relatif et $k $ est un entier naturel."
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "Selon la définition d'un nombre décimal, $p $ doit être un entier relatif (puisque $p \\neq 0$ et peut être négatif) et $k $ doit être un entier naturel (puisque $k \\neq 0$ et est positif).",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-42e6e6d20b",
+      "difficulte": "Moyen",
+      "enonce": "Soit $x = \\sqrt{2}$. Quelle est la valeur décimale par défaut de $x $ à la précision $10^{-3}$ ?",
+      "choix": [
+        "$1, 416$",
+        "$1, 413$",
+        "$1, 414$",
+        "$1, 415$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "Selon l'exemple fourni, la valeur décimale par défaut de $\\sqrt{2}$ à la précision $10^{-3}$ est $1, 414$. La valeur décimale par excès est $1, 415$. Donc, la valeur décimale par défaut est $1, 414$.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-5fbcfee931",
+      "difficulte": "Moyen",
+      "enonce": "Soit $A $ une partie de $\\mathbb{R}$ non vide et majorée. Si $M $ est la borne supérieure de $A $, alors pour tout $\\varepsilon > 0$, il existe $x \\in A $ tel que:",
+      "choix": [
+        "$M - \\varepsilon < x < M $",
+        "$M - \\varepsilon \\leqslant x \\leqslant M $",
+        "$M - \\varepsilon \\leqslant x < M $",
+        "$M - \\varepsilon < x \\leqslant M $"
+      ],
+      "bonne_reponse_index": 3,
+      "explication": "D'après la proposition 13, si $M $ est la borne supérieure de $A $, alors pour tout $\\varepsilon > 0$, il existe $x \\in A $ tel que $M - \\varepsilon < x \\leqslant M $. Cette propriété montre que l'on peut trouver un élément de $A $ aussi proche que l'on veut de $M $. Les autres options ne sont pas correctes car elles ne respectent pas la définition de la borne supérieure.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-81ff40c9b5",
+      "difficulte": "Moyen",
+      "enonce": "Soit $A $ une partie de $\\mathbb{R}$. Si $A $ est non vide et majorée, alors $A $ admet une borne supérieure dans $\\mathbb{R}$. Cette affirmation est:",
+      "choix": [
+        "Vraie, d'après le théorème 12",
+        "Vraie, d'après la proposition 11",
+        "Fausse, car $A $ peut ne pas être non vide",
+        "Fausse, car $A $ peut ne pas être majorée"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Le théorème 12 affirme que toute partie de $\\mathbb{R}$ non vide et majorée admet une borne supérieure dans $\\mathbb{R}$. Donc, l'affirmation est vraie. Les autres options sont incorrectes car elles ne respectent pas les conditions du théorème 12.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-1e29e90f32",
+      "difficulte": "Moyen",
+      "enonce": "Considérons l'ensemble $A = [0, 1[$. Justifier l'existence de $\\sup A $ puis la calculer.",
+      "choix": [
+        "$\\sup A = \\infty $",
+        "$\\sup A = 0$",
+        "$\\sup A = 1$",
+        "$\\sup A = \\frac{1}{2}$"
+      ],
+      "bonne_reponse_index": 2,
+      "explication": "L'ensemble $A = [0, 1[$ est majoré par 1. Tous les éléments de $A $ sont strictement inférieurs à 1, donc 1 est le plus petit majorant de $A $. Par conséquent, $\\sup A = 1$.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "id": "Chapitre 11 _ Nombres réels-31f0c1b3a5",
+      "difficulte": "Moyen",
+      "enonce": "Soient $A $ et $B $ deux parties non vides et majorées de $\\mathbb{R}$ telles que $A \\subset B $. Justifier que $\\sup A \\leq \\sup B $.",
+      "choix": [
+        "$\\sup A \\leq \\sup B $ car $A \\subset B $",
+        "$\\sup A = \\sup B $ car $A \\subset B $",
+        "$\\sup A $ et $\\sup B $ ne sont pas comparables",
+        "$\\sup A \\geq \\sup B $ car $A \\subset B $"
+      ],
+      "bonne_reponse_index": 0,
+      "explication": "Comme $A \\subset B $, tous les éléments de $A $ sont aussi des éléments de $B $. Donc, tout majorant de $B $ est aussi un majorant de $A $. Par conséquent, $\\sup B $ est un majorant de $A $ et $\\sup A $ est le plus petit majorant de $A $. Donc, $\\sup A \\leq \\sup B $.",
+      "source_pages": [
+        4
+      ]
+    }
+  ],
+  "sha256": "7fa0982aceba1326313fbb0a1f7a8dc3627f884e1d3d8f3fa77b570ea1b629b9"
+}
