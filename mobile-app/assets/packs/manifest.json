@@ -107,6 +107,15 @@
       "count": 4,
       "bytes": 3951,
       "sha256": "ce6ce440c8dd348a32ae06920c7ce64c0b200f5d0a2424a19d404beeaa4ce4a7"
+    },
+    {
+      "file": "mpsi-970017885b.json",
+      "pack_id": "mpsi-970017885b",
+      "matiere": "Maths",
+      "chapitre": "chap13_pages",
+      "count": 4,
+      "bytes": 4721,
+      "sha256": "cad48e4b0d0bbf8acfb0851db9114b64f9a387dd66b23660f7940d4b4387dba8"
     }
   ]
 }
