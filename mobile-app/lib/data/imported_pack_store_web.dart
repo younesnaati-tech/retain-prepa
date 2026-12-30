@@ -21,8 +21,12 @@ class ImportedPackStore {
     final rawJs = s.callMethod('getItem'.toJS, _storageKey.toJS);
     final raw = rawJs.isA<JSString>() ? (rawJs as JSString).toDart : null;
     if (raw == null || raw.isEmpty) return <String, dynamic>{};
-    final decoded = jsonDecode(raw);
-    return decoded is Map<String, dynamic> ? decoded : <String, dynamic>{};
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map<String, dynamic> ? decoded : <String, dynamic>{};
+    } catch (_) {
+      return <String, dynamic>{};
+    }
   }
 
   Map<String, dynamic> _validateAndNormalize(String rawJson) {
@@ -47,13 +51,25 @@ class ImportedPackStore {
     final map = _validateAndNormalize(rawJson);
     final packId = map['pack_id'] as String;
     final store = await _readMap();
+
+    final targetLower = packId.toLowerCase();
+    final staleKeys = store.keys
+        .where((k) => k.toString().toLowerCase() == targetLower && k != packId)
+        .toList();
+    for (final k in staleKeys) {
+      store.remove(k);
+    }
     store[packId] = map;
 
     final s = _storage();
     if (s == null) {
       throw StateError('localStorage indisponible sur ce navigateur.');
     }
-    s.callMethod('setItem'.toJS, _storageKey.toJS, jsonEncode(store).toJS);
+    try {
+      s.callMethod('setItem'.toJS, _storageKey.toJS, jsonEncode(store).toJS);
+    } catch (e) {
+      throw StateError('Echec ecriture localStorage: $e');
+    }
     return packId;
   }
 
@@ -77,7 +93,11 @@ class ImportedPackStore {
     }
     final s = _storage();
     if (s != null) {
-      s.callMethod('setItem'.toJS, _storageKey.toJS, jsonEncode(store).toJS);
+      try {
+        s.callMethod('setItem'.toJS, _storageKey.toJS, jsonEncode(store).toJS);
+      } catch (e) {
+        throw StateError('Echec ecriture localStorage: $e');
+      }
     }
     return true;
   }
