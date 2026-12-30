@@ -1,4 +1,4 @@
-﻿import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import '../services/pack_transfer_service.dart';
 
@@ -79,7 +79,7 @@ return ListView(
         child: Padding(
           padding: EdgeInsets.all(12),
           child: Text(
-            'Synchronisation OTA indisponible sur le Web : les packs JSON sont embarques dans ce build.',
+            'Synchronisation OTA indisponible sur le Web : utilisez l\'onglet Réglages pour importer un pack JSON local.',
           ),
         ),
       ),
