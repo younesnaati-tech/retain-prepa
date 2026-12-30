@@ -102,3 +102,32 @@ def validate_pack(
         unique_enonces=unique_count,
         mojibake_hits=mojibake_hits,
     )
+def _cli_main() -> int:
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Validate a QCM pack JSON file.")
+    parser.add_argument("pack_path", help="Path to the pack JSON file")
+    parser.add_argument("--min-questions", type=int, default=1)
+    parser.add_argument("--expected-questions", type=int, default=None)
+    args = parser.parse_args()
+
+    raw = Path(args.pack_path).read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        print("ERROR: UTF-8 BOM detected", file=sys.stderr)
+        return 2
+    report = validate_pack(
+        Path(args.pack_path),
+        min_questions=args.min_questions,
+        expected_questions=args.expected_questions,
+    )
+    print(f"valid={report.ok} questions={report.question_count} errors={len(report.errors)} warnings={len(report.warnings)}")
+    for err in report.errors:
+        print(f"ERR: {err}", file=sys.stderr)
+    for warn in report.warnings:
+        print(f"WARN: {warn}")
+    return 0 if report.ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(_cli_main())
