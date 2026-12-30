@@ -20,3 +20,5 @@ assets/packs/_backups/
 assets/packs/_backups/
 
 _bak_archive/
+ota_flutter.log
+assets/packs/rejected_drafts.json
